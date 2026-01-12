@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+
+    <meta name="description"
+        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+
+    <meta name="keywords"
+        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+
+    <link rel="icon" href="imgss/image.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100%;
+            height: 100%;
+            background-color: #151515; /* Mesma cor base do seu tema */
+            overflow-x: hidden;
+        }
+    </style>
+
+</head>
+
+<section id="ps-status-2026" class="section-ps-closed">
+    
+    <div class="particles-bg"></div>
+
+    <div class="container">
+        <div class="ps-closed-card" data-animation="fade-in">
+            
+            <div class="status-icon-wrapper">
+                <div class="icon-glow"></div>
+                <i class="fas fa-hourglass-half status-icon"></i>
+            </div>
+
+            <h2 class="ps-title">Processo Seletivo <span class="text-orange">2026</span></h2>
+            <h3 class="ps-subtitle">Preparando...</h3>
+
+            <div class="ps-description">
+                <p>
+                    O ciclo de recrutamento para o início de 2026 ainda não foi oficialmente aberto. 
+                    Estamos finalizando o cronograma para receber a próxima geração da <strong>E-Racing</strong>.
+                </p>
+            </div>
+            
+            <div class="social-reinforcement">
+                <p>Acompanhe os editais no Instagram:</p>
+                <a href="https://www.instagram.com/unicamperacing/" target="_blank" class="social-pill">
+                    <i class="fab fa-instagram"></i> @unicamperacing
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* --- CORREÇÃO GLOBAL (ESSENCIAL) --- */
+    * {
+        box-sizing: border-box; /* Garante que padding não estoure a largura */
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        width: 100%;
+        min-height: 100vh; /* Melhor que height: 100% para evitar cortes verticais */
+        background-color: #151515;
+        overflow-x: hidden; /* Evita rolagem lateral indesejada */
+        font-family: 'Titillium Web', sans-serif; /* Fallback global */
+    }
+
+    /* --- Variáveis --- */
+    :root {
+        --cor-fundo: #151515;
+        --cor-card: #1D1F21;
+        --cor-laranja: #DD663F;
+        --cor-laranja-brilho: #FC5E01;
+        --cor-texto-branco: #F3EDDD;
+        --cor-texto-cinza: #c9c3c2;
+        --fonte-principal: 'Titillium Web', sans-serif;
+    }
+
+    /* --- Layout da Seção --- */
+    .section-ps-closed {
+        position: relative;
+        min-height: 100vh; /* Ocupa a tela toda */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, #2a1a15 0%, #101010 80%);
+        padding: 40px 20px; /* Reduzi o padding vertical para mobile não cortar */
+        overflow: hidden;
+    }
+
+    /* --- Card Principal --- */
+    .ps-closed-card {
+        background-color: var(--cor-card, #1D1F21);
+        background: linear-gradient(145deg, #252525, #151515);
+        border: 1px solid rgba(221, 102, 63, 0.15);
+        border-radius: 16px;
+        padding: 60px 40px;
+        max-width: 750px;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+        color: var(--cor-texto-branco, #fff);
+    }
+
+    /* Linha neon no topo */
+    .ps-closed-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--cor-laranja, #DD663F), transparent);
+        box-shadow: 0 0 15px var(--cor-laranja, #DD663F);
+    }
+
+    /* --- Ícones e Animações --- */
+    .status-icon-wrapper {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .status-icon {
+        font-size: 3.5rem;
+        color: var(--cor-laranja, #DD663F);
+        z-index: 2;
+        filter: drop-shadow(0 0 10px rgba(221, 102, 63, 0.6));
+        animation: float-icon 4s ease-in-out infinite;
+    }
+
+    .icon-glow {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--cor-laranja, #DD663F);
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0.15;
+        animation: pulse-glow 3s infinite;
+    }
+
+    /* --- Tipografia --- */
+    .ps-title {
+        font-family: var(--fonte-principal);
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        line-height: 1.1;
+        color: #fff;
+        word-wrap: break-word; /* Evita que palavras longas cortem */
+    }
+
+    .text-orange {
+        color: var(--cor-laranja, #DD663F);
+        text-shadow: 0 0 15px rgba(221, 102, 63, 0.4);
+        display: inline-block; /* Mantém o ano junto ou quebra corretamente */
+    }
+
+    .ps-subtitle {
+        font-family: var(--fonte-principal);
+        font-size: 1.2rem;
+        color: var(--cor-texto-cinza, #ccc);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 40px;
+        margin-top: 10px;
+    }
+
+    .ps-description {
+        font-family: var(--fonte-principal);
+        font-size: 1.1rem;
+        color: #b0b0b0;
+        line-height: 1.6;
+        margin-bottom: 50px;
+        max-width: 90%; /* Garante margem interna de segurança */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ps-description strong {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    /* --- Redes Sociais --- */
+    .social-reinforcement p {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .social-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 600;
+        /* Correção para não estourar em telas minusculas */
+        max-width: 100%; 
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .social-pill:hover {
+        background: rgba(221, 102, 63, 0.1);
+        border-color: var(--cor-laranja, #DD663F);
+        color: var(--cor-laranja, #DD663F);
+        box-shadow: 0 0 15px rgba(221, 102, 63, 0.2);
+    }
+
+    /* --- Keyframes --- */
+    @keyframes float-icon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    @keyframes pulse-glow {
+        0%, 100% { opacity: 0.15; transform: scale(1); }
+        50% { opacity: 0.3; transform: scale(1.1); }
+    }
+
+    /* --- RESPONSIVIDADE MOBILE (AJUSTADA) --- */
+    @media (max-width: 768px) {
+        /* Reduzir padding da seção principal para caber mais conteúdo */
+        .section-ps-closed {
+            padding: 80px 15px; 
+            align-items: flex-start; /* Evita cortar o topo em telas muito baixas */
+            overflow-y: auto; /* Permite rolar se o conteúdo for maior que a tela */
+        }
+
+        /* Ajuste fino do Card */
+        .ps-closed-card {
+            padding: 40px 20px; /* Mais espaço interno para o texto */
+            margin-top: 20px;
+        }
+
+        /* Títulos menores */
+        .ps-title {
+            font-size: 2.2rem; /* Levemente maior que 2rem para destaque */
+            line-height: 1.2;
+        }
+        
+        .ps-subtitle {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* Descrição mais legível */
+        .ps-description {
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        /* Formulário Responsivo */
+        .notify-form {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .input-wrapper, .notify-btn {
+            width: 100%;
+            min-width: 0; /* Remove restrições de largura mínima que causam quebra */
+        }
+        
+        .input-icon {
+            left: 15px;
+        }
+
+        /* Ajuste do botão social */
+        .social-pill {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+        }
+    }
+    
+    /* Para telas MUITO pequenas (ex: iPhone SE, Galaxy Fold fechado) */
+    @media (max-width: 380px) {
+        .ps-title { font-size: 1.8rem; }
+        .ps-closed-card { padding: 30px 15px; }
+    }
+</style>
+
+<script>
+    function cadastrarInteresse() {
+        const emailInput = document.getElementById('email-interesse');
+        const btn = document.querySelector('.notify-btn');
+        const msgSucesso = document.getElementById('msg-sucesso');
+        const msgErro = document.getElementById('msg-erro');
+        
+        // ====================================================================
+        // COLOQUE SEU EMAIL AQUI (PARA ONDE OS DADOS VÃO)
+        // ====================================================================
+        const seuEmailDeDestino = "SEU_EMAIL_AQUI@gmail.com"; 
+        // ====================================================================
+
+        if(emailInput.value) {
+            // Efeito de carregamento
+            const textoOriginal = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.style.opacity = '0.8';
+            msgSucesso.style.display = 'none';
+            msgErro.style.display = 'none';
+
+            // ENVIO REAL USANDO FORMSUBMIT
+            fetch(`https://formsubmit.co/ajax/${seuEmailDeDestino}`, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: emailInput.value,
+                    _subject: "Novo Lead: Processo Seletivo E-Racing"
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Sucesso
+                btn.innerHTML = 'REGISTRADO!';
+                btn.style.background = '#2ecc71';
+                btn.style.opacity = '1';
+                btn.style.cursor = 'default';
+                btn.disabled = true;
+                
+                msgSucesso.style.display = 'block';
+                emailInput.value = '';
+                
+                console.log("Sucesso:", data);
+            })
+            .catch(error => {
+                // Erro
+                console.error("Erro:", error);
+                btn.innerHTML = textoOriginal; // Volta o botão ao normal
+                btn.style.opacity = '1';
+                msgErro.style.display = 'block';
+            });
+        }
+    }
+</script>

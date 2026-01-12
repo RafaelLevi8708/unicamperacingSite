@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+
+    <meta name="description"
+        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+
+    <meta name="keywords"
+        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+
+    <link rel="icon" href="imgss/image.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <style>
+        /* Define variáveis CSS globais (propriedades personalizadas) para fácil reutilização e consistência no design. */
+        :root {
+            /* Paleta de Cores Atualizada */
+            --cor-preto-principal: #1D1F21;
+            /* Cinza-Escuro */
+            --cor-preto-secundario: #1D1F21;
+            /* Cinza-Escuro */
+            --cor-preto-card: #1D1F21;
+            /* Cinza-Escuro */
+            --cor-laranja-destaque: #DD663F;
+            /* Laranja */
+            --cor-laranja-hover: #DD663F;
+            /* Laranja (Hover mais claro) */
+            --cor-laranja-neon: #FC5E01;
+            /* Laranja */
+            --cor-amarelo-neon: #FC5E01;
+            /* Cinza (Substituindo Amarelo) */
+            --cor-branco-texto: #F3EDDD;
+            /* Branco */
+            --cor-cinza-texto: #c9c3c2;
+            /* Cinza */
+            --cor-borda-sutil: #431c10;
+            /* Marrom */
+            /* Tipografia */
+            --fonte-titulo: 'Titillium Web', sans-serif;
+            --fonte-corpo: 'Titillium Web', sans-serif;
+            --font-heading: 'Titillium Web', sans-serif;
+             --font-body: 'Titillium Web', sans-serif;
+            /* Efeitos e Animações */
+            --glow-shadow: 0 0 15px rgba(221, 102, 63);
+            /* Sombra de brilho padrão. */
+            --glow-shadow-intense: 0 0 25px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+            /* Sombra de brilho mais intensa. */
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Transição rápida para interações. */
+            --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Transição de velocidade média. */
+        }
+
+        /* Seletor universal para resetar estilos padrão do navegador. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Habilita a rolagem suave ao clicar em links de âncora (ex: <a href="#sobre">). */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos base para todo o corpo da página. */
+        body {
+            background-color: var(--cor-preto-principal);
+            /* Cor de fundo principal. */
+            color: var(--cor-branco-texto);
+            /* Cor padrão do texto. */
+            font-family: var(--fonte-corpo);
+            /* Fonte padrão para o corpo do texto. */
+            line-height: 1.7;
+            /* Altura da linha para melhor legibilidade. */
+            overflow-x: hidden;
+            /* Impede a rolagem horizontal. */
+            /* Adiciona um efeito de scanline sutil ao fundo. */
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+        }
+
+        /* Classe de container para centralizar o conteúdo e limitar sua largura máxima. */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Estilos comuns para os títulos. */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Estilos específicos para o título principal (H1). */
+        h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            /* Gradiente no texto */
+            background: linear-gradient(45deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Filtro de brilho sutil, sem sombra preta dura */
+            filter: drop-shadow(0 0 10px rgba(221, 102, 63, 0.3)); 
+        }
+
+        /* Define a animação 'glow-pulse' para o H1. */
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5));
+            }
+
+            /* Estado inicial e final. */
+            50% {
+                filter: drop-shadow(0 0 40px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 60px rgba(208, 102, 61, 0.6));
+            }
+
+            /* Ponto médio da animação, com brilho máximo. */
+        }
+
+        /* Estilos para os títulos de seção (H2). */
+        h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            /* Filtro sutil apenas para brilho */
+            filter: drop-shadow(0 0 5px rgba(221, 102, 63, 0.2));
+        }
+
+        /* Cria uma linha decorativa animada abaixo dos títulos H2. */
+        h2::after {
+            content: '';
+            /* Conteúdo vazio, pois é um elemento puramente visual. */
+            position: absolute;
+            /* Posicionamento absoluto em relação ao H2. */
+            left: 50%;
+            /* Centraliza horizontalmente. */
+            transform: translateX(-50%);
+            /* Ajuste fino para centralização perfeita. */
+            bottom: -15px;
+            /* Posição abaixo do texto. */
+            width: 0px;
+            /* Largura inicial, para a animação. */
+            height: 4px;
+            /* Altura da linha. */
+            background: linear-gradient(90deg, transparent, var(--cor-laranja-destaque), transparent);
+            /* Gradiente da linha. */
+            box-shadow: 0 0 20px var(--cor-laranja-destaque);
+            /* Brilho na linha. */
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Transição suave para a largura. */
+            /* <-- Adicionado para garantir que a linha esteja abaixo do texto */
+        }
+
+        /* Quando a seção se torna visível (via JS), a linha abaixo do H2 se expande. */
+        section.visible h2::after {
+            width: 200px;
+        }
+
+        /* Estilos para subtítulos (H3). */
+        h3 {
+            font-size: 2rem;
+            color: var(--cor-laranja-destaque);
+            text-transform: uppercase;
+            text-shadow: none; /* Garante sem sombra */
+            letter-spacing: 2px;
+        }
+
+        /* Estilos para outros títulos (H4). */
+        h4 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            text-shadow: none; /* Garante sem sombra */
+        }
+
+        /* Estilos para parágrafos. */
+        p {
+            color: var(--cor-cinza-texto);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Estilos para links. */
+        a {
+            color: var(--cor-laranja-destaque);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        /* Efeito hover para links. */
+        a:hover {
+            color: var(--cor-laranja-hover);
+            text-shadow: 0 0 10px var(--cor-laranja-hover);
+        }
+
+        /* Estilos padrão para todas as seções principais da página. */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--cor-borda-sutil);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Container para as partículas de fundo. Posicionado para cobrir toda a seção. */
+        .particles-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Estilo individual de cada partícula. */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--cor-laranja-destaque);
+            border-radius: 50%;
+            animation: float-particle 10s linear infinite;
+        }
+
+        /* Animação para fazer as partículas flutuarem para cima. */
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            /* Começa fora da tela, abaixo. */
+            10% {
+                opacity: 1;
+            }
+
+            /* Aparece. */
+            90% {
+                opacity: 1;
+            }
+
+            /* Permanece visível. */
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+
+            /* Desaparece fora da tela, acima. */
+        }
+
+        /* --- Sistema de Animação de Scroll --- */
+        /* Estado inicial dos elementos que serão animados ao rolar a página. */
+        [data-animation] {
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* Posição inicial para a animação 'fade-in'. */
+        [data-animation="fade-in"] {
+            transform: translateY(40px);
+        }
+
+        /* Posição inicial para a animação 'slide-in-left'. */
+        [data-animation="slide-in-left"] {
+            transform: translateX(-80px);
+        }
+
+        /* Posição inicial para a animação 'slide-in-right'. */
+        [data-animation="slide-in-right"] {
+            transform: translateX(80px);
+        }
+
+        /* Posição inicial para a animação 'zoom-in'. */
+        [data-animation="zoom-in"] {
+            transform: scale(0.8);
+        }
+
+        /* Estado final (visível) dos elementos animados. O JS adiciona a classe '.visible'. */
+        .visible[data-animation] {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* Estilos para os botões principais de chamada para ação (Call to Action). */
+        .cta-button {
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon));
+            color: var(--cor-branco-texto);
+            padding: 18px 50px;
+            /* Preenchimento interno. */
+            text-decoration: none;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            border-radius: 50px;
+            /* Bordas arredondadas. */
+            transition: all var(--transition-fast);
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+            /* Borda transparente inicial. */
+            display: inline-block;
+            /* Para aplicar padding e margem corretamente. */
+            position: relative;
+            /* Para posicionar o pseudo-elemento '::before'. */
+            overflow: hidden;
+            /* Esconde o que exceder os limites do botão. */
+            z-index: 1;
+            /* Garante que o texto fique acima do '::before'. */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(208, 102, 61, 0.4);
+            /* Sombra suave. */
+        }
+
+        /* Pseudo-elemento para criar um efeito de 'ripple' (onda) no hover. */
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(251, 251, 251, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        /* Expande o círculo do 'ripple' quando o mouse passa por cima. */
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Efeitos de hover no botão: eleva, aumenta e adiciona brilho. */
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--glow-shadow-intense);
+            border-color: var(--cor-amarelo-neon);
+        }
+
+        /* --- Tela de Carregamento (Preloader) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Um fundo sólido escuro é mais profissional */
+    background: #151515; 
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Transição de fade-out quando sumir */
+    transition: opacity 0.8s ease, visibility 0.8s ease; 
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-logo {
+    margin-bottom: 30px;
+}
+
+.loading-logo img {
+    /* Animação suave de pulsação no logo */
+    animation: pulse-logo 1.5s ease-in-out infinite;
+}
+
+/* Animação de pulsação suave para o logo */
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Container da barra de progresso (o trilho) */
+.loading-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background: #333; /* Cor do trilho */
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Barra de progresso interna (a que cresce) */
+#loading-bar {
+    width: 0%; /* Começa em 0% */
+    height: 100%;
+    /* Usa as cores do seu site para a barra */
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 4px;
+    /* Transição suave para o crescimento da barra */
+    transition: width 0.2s ease-out; 
+}
+
+/* Texto da porcentagem */
+#loading-percentage {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-laranja-destaque);
+    letter-spacing: 2px;
+}
+/* --- Fim dos estilos do Preloader --- */
+
+        /* --- Cabeçalho e Navegação --- */
+        /* Estilo do cabeçalho fixo no topo. */
+        .header {
+            background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7));
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: all var(--transition-medium);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border-bottom: 2px solid transparent;
+            height: 90px;
+        }
+
+        /* Estilo do cabeçalho quando a página é rolada. */
+        .header.scrolled {
+            background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95));
+            height: 75px;
+            border-bottom-color: var(--cor-laranja-destaque);
+            box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3);
+        }
+
+        /* Container da barra de navegação (logo e menu). */
+        .navbar {
+            display: flex;
+            /* Alinha os itens horizontalmente. */
+            justify-content: space-between;
+            /* Espaça a logo e o menu. */
+            align-items: center;
+            /* Centraliza verticalmente. */
+            height: 100%;
+            /* Ocupa toda a altura do header. */
+            padding: 0 5%;
+            /* Espaçamento lateral. */
+            gap: 2rem;
+            /* Adiciona um espaço mínimo entre a logo e o menu. */
+        }
+
+        /* Estilo da logo. */
+        .logo {
+            height: 55px;
+            transition: all var(--transition-fast);
+        }
+
+        /* Diminui a logo quando a página é rolada. */
+        .header.scrolled .logo {
+            height: 50px;
+        }
+
+        /* Efeito hover na logo. */
+        .logo:hover {
+            transform: scale(1.15) rotate(-5deg);
+            filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5));
+        }
+
+        /* Lista de links do menu de navegação. */
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Estilo de cada link do menu. */
+        .nav-link {
+            color: var(--cor-branco-texto);
+            text-decoration: none;
+            font-family: var(--fonte-titulo);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 8px 0;
+            transition: color var(--transition-fast);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Linha decorativa animada abaixo do link do menu. */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 0 10px var(--cor-laranja-destaque);
+        }
+
+        /* Efeitos no link quando o mouse passa por cima ou quando está ativo. */
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--cor-laranja-destaque);
+            text-shadow: 0 0 10px rgba(208, 102, 61, 0.8);
+        }
+
+        /* Expande a linha abaixo do link no hover ou quando ativo. */
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Ícone do menu hamburguer para telas menores (inicialmente escondido). */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Barras que formam o ícone hamburguer. */
+        .bar {
+            display: block;
+            width: 28px;
+            height: 3px;
+            margin: 6px auto;
+            transition: all var(--transition-medium);
+            background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+            border-radius: 2px;
+            box-shadow: 0 0 5px var(--cor-laranja-destaque);
+        }
+
+        /* --- Rodapé --- */
+        .footer {
+            background-color: #151515;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 4px solid var(--cor-laranja-destaque);
+            box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3);
+        }
+
+        /* Links para redes sociais. */
+        .social-links a {
+            color: var(--cor-branco-texto);
+            font-size: 2rem;
+            margin: 0 20px;
+            display: inline-block;
+            transition: all var(--transition-fast);
+        }
+
+        /* Efeito de elevação e destaque no ícone social no hover. */
+        .social-links a:hover {
+            color: var(--cor-laranja-destaque);
+            transform: translateY(-8px) scale(1.2);
+            text-shadow: var(--glow-shadow);
+        }
+
+        .footer p {
+            margin-top: 30px;
+        }
+
+        /* --- Botão Voltar ao Topo --- */
+        /* Estilo do botão fixo no canto inferior direito. */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon));
+            color: #fbfbfb;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+            z-index: 999;
+            border: 2px solid var(--cor-amarelo-neon);
+        }
+
+        /* Estilo do botão quando visível (controlado por JS). */
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Efeito de rotação no botão no hover. */
+        #back-to-top:hover {
+            transform: scale(1.15) rotate(360deg);
+            box-shadow: var(--glow-shadow-intense);
+        }
+
+        /* --- Animações Genéricas --- */
+        /* Animação para elementos aparecerem de baixo para cima. */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Media Queries (Responsividade) --- */
+        /* Estilos para telas menores que 992px (tablets e desktops pequenos). */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 4rem;
+                letter-spacing: 4px;
+            }
+
+            h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        /* Estilos para telas menores que 768px (celulares). */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            /* Estilos para o menu de navegação móvel (hamburguer). */
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                height: 100vh;
+                gap: 0;
+                flex-direction: column;
+                background-color: rgba(21, 21, 21, 0.95);
+                backdrop-filter: blur(15px);
+                width: 100%;
+                text-align: center;
+                transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+                z-index: 1001;
+                justify-content: center;
+            }
+
+            /* Quando o menu está ativo, ele desliza para a tela. */
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                padding: 20px 0;
+                width: 100%;
+            }
+
+            /* Mostra o ícone hamburguer. */
+            .hamburger {
+                display: block;
+            }
+
+            /* Animação do ícone hamburguer para se transformar em um 'X'. */
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+
+        /* -------------------------------------------
+        NOVOS ESTILOS - PÁGINA DE HISTÓRIA
+        -------------------------------------------
+        */
+
+        /* Ajuste no padding da seção para não conflitar com o header */
+        #historia-detalhada {
+            padding-top: 150px;
+            /* Mais espaço no topo */
+            padding-bottom: 120px;
+            margin-bottom: 30px;
+            /* <-- ADICIONE ESTA LINHA */
+            border-bottom: none;
+            /* Sem borda no fim */
+        }
+
+        #historia-detalhada h2 {
+            text-align: center;
+            /* Títulos de ano alinhados à esquerda */
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            /* <-- ADICIONE ESTA LINHA */
+            margin-top: 50px;
+            /* <-- ADICIONE ESTA LINHA */
+            position: relative;
+        }
+
+        /* 1. Botões de navegação para trocar o filtro */
+        .history-nav {
+            text-align: center;
+            margin-bottom: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-button {
+            background: none;
+            border: 2px solid var(--cor-borda-sutil);
+            color: var(--cor-cinza-texto);
+            padding: 12px 25px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-family: var(--fonte-titulo);
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-button:hover {
+            border-color: var(--cor-laranja-destaque);
+            color: var(--cor-laranja-destaque);
+            transform: translateY(-3px);
+        }
+
+        .nav-button.active {
+            /* Botão ativo */
+            background: var(--cor-laranja-destaque);
+            border-color: var(--cor-laranja-destaque);
+            color: var(--cor-preto-principal);
+            box-shadow: var(--glow-shadow);
+            transform: translateY(-3px);
+        }
+
+        /* 2. As seções de conteúdo */
+        .history-content {
+            display: none;
+            /* ESCONDE TODAS por padrão */
+            animation: fadeInUp 0.6s ease-out;
+            /* Animação de entrada */
+        }
+
+        .history-content.active {
+            display: block;
+            /* MOSTRA apenas a ativa */
+        }
+
+        /* --- ADICIONE ESTA NOVA REGRA ABAIXO --- */
+        .history-content h3 {
+            text-align: center;
+            font-size: 2.2rem;
+            /* Dando um leve destaque */
+            margin-bottom: 30px;
+        }
+
+        /* --- FIM DA NOVA REGRA --- */
+
+        /* 3. Estilo dos artigos de "notícia" */
+        .history-article-grid {
+            display: grid;
+            /* Cria colunas automáticas com largura mínima de 350px */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 30px;
+            margin-top: 50px;
+            align-items: stretch; /* Faz todos os cards da linha terem a mesma altura */
+        }
+
+        .history-article {
+            background: rgba(29, 31, 33, 0.8); /* Fundo semi-transparente */
+            border: 1px solid var(--cor-borda-sutil);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column; /* Organiza Imagem em cima, texto embaixo */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .history-article:hover {
+            transform: translateY(-8px);
+            border-color: var(--cor-laranja-destaque);
+            box-shadow: 0 15px 30px rgba(221, 102, 63, 0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 250px; /* Altura fixa para todos */
+            background-color: #000;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--cor-laranja-destaque);
+        }
+
+        /* Ajuste da imagem/vídeo dentro da área fixa */
+        .article-image img,
+        .article-image video,
+        .article-image iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Corta as bordas para preencher sem esticar */
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .history-article:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 30px; /* Aumentei um pouco para dar respiro */
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            
+            /* --- AS 3 LINHAS MÁGICAS DA CENTRALIZAÇÃO --- */
+            justify-content: center; /* Centraliza Verticalmente (Cima/Baixo iguais) */
+            align-items: center;     /* Centraliza Itens (Botões, Listas) */
+            text-align: center;      /* Centraliza o Texto */
+            
+            height: 100%;            /* Garante que o container ocupe a altura total */
+        }
+
+        .article-content h4 {
+            color: var(--cor-laranja-destaque);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center; /* Centralizado conforme pedido */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+            text-shadow: none; /* Sem sombra preta */
+        }
+
+        /* Parágrafo do Card */
+        .article-content p {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 0;
+            text-align: justify; /* Texto justificado para ficar quadrado e bonito */
+        }
+
+        /* Listas dentro dos cards (Resultados) */
+        .article-content ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .article-content li {
+            font-size: 0.95rem;
+            color: var(--cor-branco-texto);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Ajuste específico para o Card de Protótipo Principal (O grande no topo de cada ano) */
+        .prototype-visual {
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .prototype-visual img {
+            max-height: 350px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain; /* Garante que o carro inteiro apareça */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        /* Botões dentro dos cards */
+        .card-btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Ajustes de responsividade para os novos itens */
+        @media (max-width: 992px) {
+            .history-article-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #historia-detalhada {
+                padding-top: 120px;
+                /* Espaço para header mobile */
+            }
+
+            #historia-detalhada h2 {
+                font-size: 2.2rem;
+            }
+
+            .nav-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* --- ESTILOS DO CARD DE PROTÓTIPO (Novo) --- */
+        .prototype-wrapper {
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .prototype-title-main {
+            text-align: center;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: var(--cor-laranja-destaque);
+            margin-bottom: 40px;
+            text-shadow: none; /* Sem sombra preta */
+            position: relative;
+        }
+        
+        /* Efeito de brilho laranja abaixo do título */
+        .prototype-title-main::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: radial-gradient(circle, var(--cor-laranja-destaque) 0%, transparent 100%);
+            box-shadow: 0 0 15px var(--cor-laranja-destaque);
+        }
+
+        .prototype-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap; /* Para ficar responsivo no celular */
+        }
+
+        /* Área da Imagem do Carro (Esquerda) */
+        .prototype-visual {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .prototype-visual img {
+            width: 100%;
+            max-width: 450px;
+            filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
+            transition: transform 0.5s ease;
+        }
+
+        .prototype-visual:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Card de Informações (Direita) */
+        .prototype-info-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(29, 31, 33, 0.6); /* Fundo escuro levemente transparente */
+            border: 1px solid var(--cor-borda-sutil);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .prototype-info-card h4, 
+        .history-article h4,
+        .year-badge,
+        .main-title {
+            font-family: var(--fonte-titulo) !important;
+        }
+
+        .prototype-info-card h4 {
+            font-size: 2rem;
+            color: var(--cor-laranja-destaque);
+            margin-bottom: 15px;
+        }
+
+        .prototype-description {
+            color: var(--cor-cinza-texto);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Lista de Estatísticas */
+        .specs-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #444; /* Linha pontilhada escura */
+            font-family: var(--fonte-titulo);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .spec-value {
+            color: var(--cor-laranja-destaque);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .prototype-container {
+                flex-direction: column;
+            }
+            .prototype-visual img {
+                max-width: 100%;
+            }
+            .prototype-title-main {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* --- ESTILOS DOS CRÉDITOS (RODAPÉ) --- */
+
+        .credits {
+            margin-top: 15px;
+            font-size: 0.85rem; /* Um pouco menor que o texto padrão para ficar sutil */
+            color: var(--cor-cinza-texto); /* Usa a cor cinza do seu tema */
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        /* O Link dos Nomes */
+        .dev-link {
+            color: var(--cor-cinza-texto); /* Começa cinza (oculto) */
+            text-decoration: none;
+            font-weight: 700; /* Negrito para destacar levemente */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        /* Efeito Hover (Quando passa o mouse) */
+        .dev-link:hover {
+            color: var(--cor-laranja-destaque); /* Vira laranja */
+            text-shadow: 0 0 10px rgba(221, 102, 63, 0.6); /* Brilho neon */
+            cursor: pointer;
+        }
+
+        /* Sublinhado animado que aparece no hover */
+        .dev-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--cor-laranja-destaque);
+            transition: width 0.3s ease;
+        }
+
+        .dev-link:hover::after {
+            width: 100%;
+        }
+
+        /* Estilo do separador "| DevOps" */
+        .division-tag {
+            font-size: 0.8rem;
+            color: #666; /* Um cinza mais escuro para dar menos destaque que os nomes */
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+
+    </style>
+</head>
+
+<body>
+
+    <div id="preloader">
+    <div class="loading-logo">
+        <img src="imgss/image.png" alt="Logo E-Racing" height="70">
+    </div>
+    <div class="loading-bar-container">
+        <div id="loading-bar"></div>
+    </div>
+    <div id="loading-percentage">0%</div>
+</div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home">
+                <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+                <li class="nav-item"><a href="historia.html" class="nav-link active">Trajetória</a></li>
+                <li class="nav-item"><a href="index.html#equipe" class="nav-link">Equipe</a></li>
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+                <li class="nav-item"><a href="explore.html" class="nav-link">Explore o Carro</a></li>
+                <li class="nav-item"><a href="index.html#noticias" class="nav-link">Notícias</a></li>
+                <li class="nav-item"><a href="index.html#patrocinadores" class="nav-link">Patrocinadores</a></li>
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+                <li class="nav-item"><a href="index.html#contato" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="historia-detalhada">
+            <div class="particles-bg"></div>
+            <div class="container">
+
+                <h2 data-animation="fade-in">Nossa Trajetória</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0px auto 60px auto;" data-animation="fade-in" 
+                    data-animation-delay="0.2s">
+                    Reviva os momentos mais marcantes da nossa história. Navegue pelos anos para ver os detalhes, ou
+                    escolha "Ver Todos" para um resumo geral.
+                </p>
+
+                <nav class="history-nav" data-animation="fade-in" data-animation-delay="0.4s">
+                    <button class="nav-button" data-target="all">Ver Todos</button>
+                    <button class="nav-button" data-target="2012">2012</button>
+                    <button class="nav-button" data-target="2013">2013</button>
+                    <button class="nav-button" data-target="2014">2014</button>
+                    <button class="nav-button" data-target="2015">2015</button>
+                    <button class="nav-button" data-target="2016">2016</button>
+                    <button class="nav-button" data-target="2017">2017</button>
+                    <button class="nav-button" data-target="2018">2018</button>
+                    <button class="nav-button" data-target="2019">2019</button>
+                    <button class="nav-button" data-target="2020">2020</button>
+                    <button class="nav-button" data-target="2021">2021</button>
+                    <button class="nav-button" data-target="2022">2022</button>
+                    <button class="nav-button" data-target="2023">2023</button>
+                    <button class="nav-button" data-target="2024">2024</button>
+                    <button class="nav-button" data-target="2025">2025</button>
+                    <button class="nav-button" data-target="2026">2026</button>
+                </nav>
+
+                <div id="all" class="history-content">
+                    <h3>Resumo</h3>
+                    <p>
+                        Fundada em 2012 na Unicamp, a E-Racing consolidou-se como uma força pioneira na mobilidade elétrica de alto desempenho. 
+                        O que começou como um desafio acadêmico evoluiu para uma inovação, onde projetamos e construímos protótipos 
+                        que definiram novos padrões na Fórmula SAE Brasil e Internacional. De recordes mundiais a projetos autônomos, 
+                        cada ano revelando um novo capítulo de superação. Assim, navegue pela nossa cronologia abaixo e explore essa evolução.
+                    </p>
+                </div>
+
+                <div id="2012" class="history-content">
+                    <h2>2012: O Surgimento da Equipe</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2012: O PIONEIRO</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2012/Brasil2012.jpg" alt="Protótipo E2012 na pista"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2012 - Direct Drive</h4>
+                                <p class="prototype-description">
+                                    Nascido da parceria com o Instituto Eldorado. Um carro revolucionário sem caixa de transmissão, com motor "oco" e diferencial integrado.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Motor:</span>
+                                        <span class="spec-value">YASA (25kg, 134cv)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Torque:</span>
+                                        <span class="spec-value">750 Nm (Direct Drive)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Baterias:</span>
+                                        <span class="spec-value">LiFePO4 (400A descarga)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Recorde Mundial:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">985.4 Pontos</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2012/20130306_114641.jpg" alt="Os 8 fundadores da Unicamp E-Racing">
+                            </div>
+                            <div class="article-content">
+                                <h4>O Surgimento (2011)</h4>
+                                <p>
+                                    Tudo começou em 2010/2011, incentivados por Ricardo Takahira (SAE Brasil). Sem recursos iniciais, mas com a experiência da Fórmula a Combustão, 8 alunos aceitaram o desafio de fundar a equipe em outubro de 2011.
+                                </p>
+                                <div style="margin-top: 15px; font-size: 0.85rem; color: var(--cor-cinza-texto); border-top: 1px solid var(--cor-borda-sutil); padding-top: 10px;">
+                                    <strong style="color: var(--cor-laranja-destaque);">Fundadores:</strong><br>
+                                    Alexandre Ayres, Bruno Delatti, Diego Bravo, Felipe Fantelli, Filipe Reis, Rafael Terra, Walace Giallonardo e Willen Ballaniucque.
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>A Virada Tecnológica</h4>
+                                <p>
+                                    Sem oficina ou ferramentas, a equipe buscou o <strong>Instituto de Pesquisas Eldorado</strong>. A condição para o apoio foi clara: usar tecnologia de ponta.
+                                </p>
+                                <p style="font-size: 0.9rem; margin-top: 10px;">
+                                    Recebemos um protótipo de motor YASA (fluxo axial) de apenas 25kg e 134cv. Sua configuração oca permitiu instalar um diferencial LSD dentro dele, criando um sistema "Direct Drive" único.
+                                </p>
+                                <a href="https://g1.globo.com/sp/campinas-regiao/noticia/2012/11/alunos-da-unicamp-montam-ferrari-com-motor-eletrico-para-competicao.html" target="_blank" class="cta-button" style="padding: 10px 20px; font-size: 0.9rem; text-align: center; margin-top: 15px;">
+                                    Ler Matéria no G1
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Campeões no Brasil (2012)</h4>
+                                <p>
+                                    A estreia foi avassaladora. Com chassi tubular de aço 1020 e orientação do Prof. Ennio Peres, o E2012 dominou a competição nacional.
+                                </p>
+                                <ul style="list-style: none; color: var(--cor-cinza-texto); margin-top: 10px; font-size: 0.9rem;">
+                                    <li>🏆 <strong>1º Geral:</strong> 670,79 pontos</li>
+                                    <li>⚡ <strong>1º Lugar:</strong> Enduro, Projeto, Eficiência</li>
+                                    <li>🏎️ <strong>1º Lugar:</strong> Autocross, Skidpad, Aceleração</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>A Lenda de Lincoln (2013)</h4>
+                                <p>
+                                    Classificados para o mundial nos EUA, a preparação foi intensa (inglês, validações, treino). O resultado foi histórico: a maior pontuação da FSAE desde 1981.
+                                </p>
+                                <div style="background: rgba(221, 102, 63, 0.1); border-left: 3px solid var(--cor-laranja-destaque); padding: 10px; margin-top: 10px;">
+                                    <h5 style="color: #fff; font-size: 1.1rem; margin-bottom: 5px;">985.4 / 1000 Pontos</h5>
+                                    <p style="margin: 0; font-size: 0.85rem;">
+                                        1º em Design, Custos, Aceleração, Skidpad, Autocross, Enduro e Eficiência.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <video controls>
+                                    <source src="historia/2012/20130306_114936.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Registro Histórico</h4>
+                                <p>Veja o E2012 em ação. A validação do conceito que surpreendeu o Brasil.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2013" class="history-content">
+                    <h2>2013: O Recorde Mundial</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2013: A REVOLUÇÃO RÁPIDA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2013/E2013.jpg" alt="Protótipo E2013 Campeão Brasileiro"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2013 - O "Sprint Car"</h4>
+                                <p class="prototype-description">
+                                    Construído em apenas 4,5 meses. Sem reaproveitar peças do E2012 (que estava nos EUA), o E2013 inovou com novo motor YASA 750 e a introdução da aerodinâmica.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Motor:</span>
+                                        <span class="spec-value">YASA 750 (Nova Geração)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Desenvolvimento:</span>
+                                        <span class="spec-value">4,5 Meses</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Destaque:</span>
+                                        <span class="spec-value">1º Pacote Aerodinâmico</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Status:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Campeão Invicto (BR)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2013/Equipe 2013.png" alt="Equipe Campeã em Lincoln 2013">
+                            </div>
+                            <div class="article-content">
+                                <h4>A Conquista da América (Junho/2013)</h4>
+                                <p>
+                                    Enquanto o E2013 era projetado, o E2012 fazia história nos EUA. A equipe alcançou a maior pontuação da história da FSAE até então: <strong>985,4 de 1000 pontos</strong>.
+                                </p>
+                                <div style="margin-top: 10px; font-size: 0.85rem; color: var(--cor-laranja-destaque);">
+                                    🥇 1º Lugar Geral e em 7 de 8 provas (Design, Custo, Aceleração, Skid-pad, Autocross, Enduro e Eficiência).
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>4 Meses e Meio</h4>
+                                <p>
+                                    Com o E2012 retido nos EUA para a competição, a equipe não podia esperar seu retorno. A solução foi radical: construir um carro 100% novo para o Brasil. 
+                                    A parceria com o <strong>Instituto Eldorado</strong> foi crucial, fornecendo o novo motor YASA 750 e baterias para viabilizar a empreitada.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2013/CAM00449.jpg" alt="Montagem da suspensão">
+                            </div>
+                            <div class="article-content">
+                                <h4>Engenharia sob Pressão</h4>
+                                <p>
+                                    Durante os testes intensos (160km rodados), uma falha por fadiga quebrou um cubo de roda dianteiro. 
+                                    Em uma demonstração de capacidade técnica, a equipe reprojetou, usinou e montou uma peça reforçada em apenas <strong>2 dias</strong>, garantindo a segurança e a participação do carro.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Finalista: Prêmio REI 2013</h4>
+                                <p>
+                                    O reconhecimento ultrapassou a academia. A Unicamp E-Racing foi finalista do prestigiado prêmio da <strong>Automotive Business</strong>, competindo em inovação ao lado de gigantes como BMW Série 3 e Hyundai HB20.
+                                </p>
+                                <a href="historia/2013/O Estado de São Paulo - Jornal do Carro - 18.09 - Baratinha elétrica de universitários é nota dez.pdf" target="_blank" class="cta-button" style="margin-top: 15px; font-size: 0.8rem; text-align: center; padding: 10px 20px;">
+                                    <i class="fas fa-newspaper"></i> Ver Matéria do Estadão
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <iframe src="https://www.youtube.com/embed/B0p-NPJ3OPM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="article-content">
+                                <h4>Performance Extrema</h4>
+                                <p>Veja a performance que garantiu o título invicto no Brasil. O pacote aerodinâmico colou o carro no chão.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2014" class="history-content">
+                    <h2>2014: Inovação Elétrica e Woodward</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2014: GESTÃO E PERFORMANCE</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2014/IMG_1662.JPG" alt="Protótipo E2014 na pista"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2014 - O Estrategista</h4>
+                                <p class="prototype-description">
+                                    Projetado simultaneamente ao E2013, o E2014 destacou-se pelo gerenciamento inteligente de recursos. Trouxe maturidade elétrica com novas baterias e controle eletrônico avançado.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Gerenciamento:</span>
+                                        <span class="spec-value">Woodward ECM-5554</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Baterias:</span>
+                                        <span class="spec-value">A123 Nanophosphate®</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Resultado:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Campeão Brasileiro</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2014/IMG_1672.JPG" alt="Equipe trabalhando no E2014">
+                            </div>
+                            <div class="article-content">
+                                <h4>Logística Complexa</h4>
+                                <p>
+                                    Com o E2013 competindo nos EUA, a equipe precisou projetar e construir o E2014 no Brasil simultaneamente, com orçamento reduzido. 
+                                    O apoio ininterrupto da Universidade e a gestão rigorosa foram vitais para viabilizar o projeto a tempo da competição nacional.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Salto Tecnológico</h4>
+                                <p>
+                                    O E2014 consolidou o know-how elétrico da equipe. Adotamos as células <strong>A123 Nanophosphate® AMP20M1HD-A</strong> (mais estáveis e potentes) e implementamos a VCU <strong>Woodward ECM-5554-112</strong>,
+                                    que permitiu um gerenciamento refinado dos sistemas e se tornou padrão da equipe até 2017.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>Vitória e Estratégia</h4>
+                                <p>
+                                    O E2014 conquistou o lugar mais alto do pódio na <strong>Fórmula SAE Brasil</strong>. Apesar de garantir a vaga para Lincoln (EUA), a equipe tomou a difícil decisão de não viajar devido à crise econômica, priorizando a sustentabilidade financeira para os projetos futuros.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <iframe src="https://www.youtube.com/embed/9yB2dReCJPs" title="Teaser Lincoln 2014" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="article-content">
+                                <h4>Teaser Lincoln 2014</h4>
+                                <p>Um vislumbre da preparação e tecnologia empregada no tricampeão brasileiro.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2014/Acc_2014_insta_final.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Teste de Aceleração</h4>
+                                <p>A potência imediata do motor elétrico sendo colocada à prova na reta.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.2s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2014/autox_rob_2.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Autocross (Onboard)</h4>
+                                <p>Sinta a adrenalina de pilotar o E2014 de dentro do cockpit em alta velocidade.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.3s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2014/skidpad_phil.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Prova de Skidpad</h4>
+                                <p>Demonstração de estabilidade lateral e aderência nas curvas de raio constante.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2015" class="history-content">
+                    <h2>2015: Refinamento e Leveza</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2015: AUDÁCIA TÉCNICA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2015/Brasil2015.jpg" alt="Protótipo E2015 na pista"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2015 - "Weight Watcher"</h4>
+                                <p class="prototype-description">
+                                    O projeto mais audacioso até então. Com foco total na redução de massa e otimização de espaço, tornou-se o carro mais leve da equipe.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Peso Total:</span>
+                                        <span class="spec-value">200 kg</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Baterias:</span>
+                                        <span class="spec-value">LiPo (Lítio Polímero)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Rodas:</span>
+                                        <span class="spec-value">Aro 10" (Hoosier R25B)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Aerodinâmica:</span>
+                                        <span class="spec-value">Cx 0.611 (Baixo Arrasto)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2015/20151.jpg" alt="Equipe E2015 na competição">
+                            </div>
+                            <div class="article-content">
+                                <h4>Foco Total no Brasil</h4>
+                                <p>
+                                    Em uma decisão estratégica, a equipe abdicou da competição nos EUA para investir tempo e recursos exclusivamente no desenvolvimento do carro. 
+                                    O resultado foi um salto de maturidade técnica e organizacional.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Vice-Campeões Nacionais</h4>
+                                <p>
+                                    A resiliência da equipe foi recompensada com a <strong>2ª Colocação Geral</strong> na Fórmula SAE Brasil e vitórias expressivas nas provas estáticas e dinâmicas.
+                                </p>
+                                <ul style="font-size: 0.9rem; color: var(--cor-laranja-destaque); margin-top: 10px; list-style: none;">
+                                    <li>🏆 <strong>1º Lugar:</strong> Projeto (Design)</li>
+                                    <li>⚡ <strong>1º Lugar:</strong> Aceleração & Eficiência</li>
+                                    <li>🥈 <strong>2º Lugar:</strong> Enduro & Autocross</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <a href="https://www.youtube.com/watch?v=ISheH89TNdo" target="_blank" style="display: block; width: 100%; height: 100%; position: relative;">
+                                    <img src="https://img.youtube.com/vi/ISheH89TNdo/maxresdefault.jpg" alt="The Michigan Experience" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8);">
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                        <i class="fas fa-play-circle" style="font-size: 60px; color: var(--cor-laranja-destaque); filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));"></i>
+                                    </div>
+                                    <div style="position: absolute; bottom: 10px; width: 100%; text-align: center; color: white; font-weight: bold; font-size: 0.9rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
+                                        Assistir no YouTube <i class="fas fa-external-link-alt"></i>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="article-content">
+                                <h4>The Michigan Experience</h4>
+                                <p>Confira os bastidores e a trajetória da equipe em 2015 neste documentário especial.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2016" class="history-content">
+                    <h2>2016: O Tetracampeonato e o Protagonismo Internacional</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2016: "SIMPLE & FAST"</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2016/E2016.jpg" alt="Protótipo E2016"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2016 - A Máquina Confiável</h4>
+                                <p class="prototype-description">
+                                    Com uma equipe jovem e renovada, o foco foi a simplicidade e a confiabilidade. Um carro leve que se provou em pista, conquistando o tetracampeonato brasileiro.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Conceito:</span>
+                                        <span class="spec-value">Simples e Leve</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Pontuação BR:</span>
+                                        <span class="spec-value">907,03 Pontos</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Ranking Mundial:</span>
+                                        <span class="spec-value">3º Lugar Geral (Lincoln)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Destaque:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Tetracampeão Brasileiro</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2016/FSAE_Brasil_2016.jpg" alt="Equipe Tetracampeã Brasileira">
+                            </div>
+                            <div class="article-content">
+                                <h4>Uma Nova Equipe</h4>
+                                <p>
+                                    2016 foi um ano de reconstrução. Com poucos veteranos, a nova geração focou em capacitação e validação exaustiva. O resultado foi um carro extremamente confiável que dominou a competição nacional.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Tetracampeões (Brasil)</h4>
+                                <p>
+                                    A confiabilidade do E2016 garantiu uma pontuação massiva de <strong>907 pontos</strong>. Vencemos a categoria geral, além de Apresentação, Aceleração, Autocross, Enduro e Eficiência.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>O "Underdog" nos EUA</h4>
+                                <p>
+                                    Chegamos em Lincoln desacreditados por um projeto visualmente simples. Porém, o desempenho em pista chocou a todos. Lideramos a competição até a última prova, superando orçamentos milionários de universidades como MIT e Caltech.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>3º Lugar Heroico</h4>
+                                <p>
+                                    No Enduro americano, após ultrapassar o carro do MIT, uma falha parou nosso protótipo. Mesmo sem completar a prova de maior peso, a pontuação acumulada nas outras provas (1º em Skidpad, 2º em Aceleração e Autocross) garantiu um histórico <strong>3º Lugar Geral</strong>.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2016/Cópia de EPTV_video.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Reportagem EPTV (Globo)</h4>
+                                <p>Matéria completa sobre a conquista do tetracampeonato e a preparação para o desafio internacional.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2016/VIDEO_BUSINESS.mov" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Business Presentation</h4>
+                                <p>O vídeo da prova de apresentação de negócios que ajudou a garantir pontos cruciais na competição.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2017" class="history-content">
+                    <h2>2017: "It's All About The Team"</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2017: A MÁQUINA OTIMIZADA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2017/2017.png" alt="Rollout do E2017"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2017 - Sub-200kg</h4>
+                                <p class="prototype-description">
+                                    Otimização extrema. O E2017 rompeu a barreira dos 200kg, tornando-se uma máquina ágil. Mas a verdadeira inovação foi a filosofia: focar nas pessoas para gerar o melhor carro.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Peso:</span>
+                                        <span class="spec-value">&lt; 200 kg</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Filosofia:</span>
+                                        <span class="spec-value">Gestão & Saúde Mental</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Brasil:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Pentacampeão</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">EUA:</span>
+                                        <span class="spec-value">Resiliência Logística</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2017/_DSC7074.jpg" alt="Equipe E2017 reunida">
+                            </div>
+                            <div class="article-content">
+                                <h4>A Melhor Equipe</h4>
+                                <p>
+                                    Em 2017, mudamos o foco: não apenas construir o melhor carro, mas formar a melhor equipe. Com apoio psicológico e gestão humanizada, o lema se tornou <em>"It's all about the team"</em>. O resultado na pista foi consequência dessa união.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Dominância em Piracicaba</h4>
+                                <p>
+                                    Mesmo com o nível da competição subindo drasticamente, a confiabilidade e leveza do E2017, somadas a uma equipe mentalmente preparada, garantiram mais um título nacional: somos <strong>Pentacampeões</strong>.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2017/_DSC8198.jpg" alt="Preparação para competição">
+                            </div>
+                            <div class="article-content">
+                                <h4>Caos na Exportação (2018)</h4>
+                                <p>
+                                    A ida para os EUA foi marcada por adversidades severas. O carro chegou com uma semana de atraso e danificado pelo transporte. Sem peças vitais, a equipe precisou reconstruir o pack de baterias e reparar estruturas às pressas no paddock.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>A Decisão Difícil</h4>
+                                <p>
+                                    Após realizar a prova de Aceleração, detectamos que a confiabilidade do carro estava comprometida pelos danos do transporte. Priorizando a segurança do piloto e a integridade do projeto, tomamos a difícil decisão de retirar o carro das demais provas dinâmicas.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2017/Abertura.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Vídeo de Abertura</h4>
+                                <p>A apresentação oficial do conceito e da nova filosofia da equipe para a temporada.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2017/Entrevista.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Entrevista com a Equipe</h4>
+                                <p>Membros compartilham os desafios e a união necessária para superar o ano de 2017.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2018" class="history-content">
+                    <h2>2018: Pioneirismo nas Baterias Cilíndricas</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2018: INOVAÇÃO COMPLETA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2018/e-racing_inovacao_interna.jpg" alt="Protótipo E2018 na pista"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2018 - Aero & Cilíndricas</h4>
+                                <p class="prototype-description">
+                                    O primeiro com pacote aerodinâmico quase completo e pioneiro no uso de baterias cilíndricas no Brasil. Mais leve (-10kg) e mais eficiente.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Aerodinâmica:</span>
+                                        <span class="spec-value">Pacote Completo</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Baterias:</span>
+                                        <span class="spec-value">Cilíndricas (Pioneiro)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Peso:</span>
+                                        <span class="spec-value">-10kg vs E2017</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Conquista:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Hexacampeão BR</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2018/Brasil2018.jpg" alt="Equipe E2018 trabalhando">
+                            </div>
+                            <div class="article-content">
+                                <h4>Gestão do Conhecimento</h4>
+                                <p>
+                                    2018 foi marcado pela reorganização estrutural e documentação do conhecimento. O novo processo de <em>onboarding</em> fortaleceu a integração dos membros, garantindo a continuidade técnica e a evolução constante dos projetos.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Hexacampeões (Brasil)</h4>
+                                <p>
+                                    Com <strong>899,8 pontos</strong>, o E2018 dominou a competição nacional. Vencemos a Categoria Elétrica, Projeto, Aceleração, Skidpad, Autocross, Enduro e Eficiência. Uma performance avassaladora.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Reconhecimento na Mídia</h4>
+                                <p>
+                                    O lançamento do E2018 e a tendência dos carros elétricos ganharam destaque nos principais veículos de comunicação.
+                                </p>
+                                <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                                    <a href="https://unicamp.br/unicamp/noticias/2018/11/22/lancado-o-e2018-novo-carro-eletrico-desenvolvido-por-alunos-da-unicamp/" target="_blank" class="cta-button" style="padding: 10px 15px; font-size: 0.8rem; text-align: center; flex: 1;">
+                                        Portal Unicamp
+                                    </a>
+                                    <a href="https://www.band.com.br/videos/carros-eletricos-sao-tendencia-para-o-futuro-16591064" target="_blank" class="cta-button" style="padding: 10px 15px; font-size: 0.8rem; text-align: center; flex: 1; background: linear-gradient(135deg, #005aa5, #003d73);">
+                                        Matéria Band TV
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>Semente da Autonomia</h4>
+                                <p>
+                                    Apesar das limitações financeiras impedirem a participação dinâmica nos EUA, os feedbacks das provas estáticas foram cruciais. Foi lá que iniciamos os estudos que levariam ao <strong>primeiro Fórmula Autônomo das Américas</strong>.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2018/videozin_testes_carro.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Carro em Testes de Pista</h4>
+                                <p>Confira a performance e a validação dinâmica do hexacampeão E18.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2019" class="history-content">
+                    <h2>2019: O Primeiro Fórmula Autônomo das Américas</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2019: O PIONEIRO AUTÔNOMO</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2019/carro2019.png" alt="Protótipo E2019 Autônomo"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2019 - Driverless</h4>
+                                <p class="prototype-description">
+                                    Um marco histórico: o primeiro Fórmula Student autônomo das Américas. Além de andar sozinho, foi campeão na categoria elétrica com um projeto refinado.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Inovação:</span>
+                                        <span class="spec-value">1º Autônomo (Américas)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tecnologia:</span>
+                                        <span class="spec-value">DRS & Suspensão Ajustável</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Código:</span>
+                                        <span class="spec-value">Open Source</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Resultado:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Campeão Brasileiro (1º)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2019/40_1.JPG" alt="Desenvolvimento do Sistema Autônomo">
+                            </div>
+                            <div class="article-content">
+                                <h4>O Segredo de Duck & Volt</h4>
+                                <p>
+                                    Iniciado na surdina no final de 2018, o projeto autônomo surpreendeu até os novos membros. Em julho de 2019, o carro andou sozinho pela primeira vez, concretizando um sonho ousado e inédito no continente.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Compartilhando Conhecimento</h4>
+                                <p>
+                                    Fiéis aos valores da universidade pública, disponibilizamos todo o código do sistema autônomo para a comunidade. Nosso objetivo: inspirar outras equipes e transformar a mobilidade elétrica no Brasil.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Excelência em Design</h4>
+                                <p>
+                                    Mesmo sem levar o carro aos EUA, impressionamos os juízes. A suspensão (com caster traseiro e ARB ajustável) e a aerodinâmica (DRS validado via consumo de energia) mostraram um nível técnico de classe mundial.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2019/40_12.JPG" alt="Vitória na FSAE Brasil 2019">
+                            </div>
+                            <div class="article-content">
+                                <h4>Heptacampeões</h4>
+                                <p>
+                                    A complexidade do autônomo não comprometeu a performance. Em novembro, o E2019 provou sua superioridade em pista, conquistando o <strong>1º Lugar Geral</strong> na Fórmula SAE Brasil.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.4s;">
+                            <div class="article-image">
+                                <img src="https://scontent.fsjk3-1.fna.fbcdn.net/v/t1.6435-9/118761414_3164759433571182_5822874942451521555_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=w67FGOgwBykQ7kNvwGuVI9_&_nc_oc=Adm3hy5VN78NWB5T4jK7BoZ_A6gzZmi0O-UvkS9xrI3dtasXtjtBnESwxFdcWcDAFYJasHI_2SSW6_YeiEx6NfU_&_nc_zt=23&_nc_ht=scontent.fsjk3-1.fna&_nc_gid=yQneC3C70a2auX5ya2jphw&oh=00_Afnc7GC23zK1KmJ5jrhHVyFCIaevLQB7eeTjwMIOqPo1Vg&oe=696ACC24" alt="Manchete Correio Popular">
+                            </div>
+                            <div class="article-content">
+                                <h4>Reconhecimento na Imprensa</h4>
+                                <p>O pioneirismo do carro autônomo estampou as manchetes: "Unicamp dá 'férias' para o piloto".</p>
+                                <div class="card-btn-container">
+                                    <a href="https://scontent.fsjk3-1.fna.fbcdn.net/v/t1.6435-9/118761414_3164759433571182_5822874942451521555_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=w67FGOgwBykQ7kNvwGuVI9_&_nc_oc=Adm3hy5VN78NWB5T4jK7BoZ_A6gzZmi0O-UvkS9xrI3dtasXtjtBnESwxFdcWcDAFYJasHI_2SSW6_YeiEx6NfU_&_nc_zt=23&_nc_ht=scontent.fsjk3-1.fna&_nc_gid=yQneC3C70a2auX5ya2jphw&oh=00_Afnc7GC23zK1KmJ5jrhHVyFCIaevLQB7eeTjwMIOqPo1Vg&oe=696ACC24" class="cta-button" style="font-size: 0.8rem; padding: 8px 20px;">Ver Matéria</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2019/Cópia de driverlessmovie.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Driverless: O Filme</h4>
+                                <p>Documentário sobre o desenvolvimento do sistema autônomo.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2019/AfterSAE.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Aftermovie FSAE 2019</h4>
+                                <p>Os melhores momentos da competição que consagrou o heptacampeonato.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.2s;">
+                            <div class="article-image">
+                                <a href="https://www.youtube.com/watch?v=ivwlmrsRQGA" target="_blank" style="display: block; width: 100%; height: 100%; position: relative; text-decoration: none;">
+                                    
+                                    <img src="https://img.youtube.com/vi/ivwlmrsRQGA/maxresdefault.jpg" alt="Assistir Rollout E2019" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: 0.3s;">
+                                    
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                        <i class="fas fa-play-circle" style="font-size: 60px; color: var(--cor-laranja-destaque); filter: drop-shadow(0 0 15px rgba(0,0,0,0.6));"></i>
+                                    </div>
+
+                                    <div style="position: absolute; bottom: 15px; width: 100%; text-align: center; color: white; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.9);">
+                                        Assistir no YouTube <i class="fas fa-external-link-alt" style="margin-left: 5px;"></i>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="article-content">
+                                <h4>Rollout E2019</h4>
+                                <p>A revelação oficial do carro que mudou a história da equipe.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2020" class="history-content">
+                    <h2>2020: Salto para a Tração 4WD</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2020: A INOVAÇÃO VIRTUAL</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2020/carro20202destaque.png" alt="Render do Projeto E2020"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2020 - O Salto Teórico</h4>
+                                <p class="prototype-description">
+                                    Impedidos de construir pela pandemia, focamos em P&D extremo. O E2020 foi projetado digitalmente com tecnologias inéditas para a equipe.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tração:</span>
+                                        <span class="spec-value">4WD (Inédito)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Voltagem:</span>
+                                        <span class="spec-value">600V (Novo Padrão)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Aerodinâmica:</span>
+                                        <span class="spec-value">+50% Eficiência (Algoritmos)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Status:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Projeto Virtual</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2020/carro20203.png" alt="E2019 antes do incidente">
+                            </div>
+                            <div class="article-content">
+                                <h4>A Prova de Fogo</h4>
+                                <p>
+                                    Em fevereiro, um incêndio durante testes consumiu o protótipo E2019. Foi uma perda material devastadora, mas graças aos rigorosos protocolos de segurança, todos os membros saíram ilesos. A equipe precisou se reerguer das cinzas antes mesmo da pandemia começar.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Engenharia à Distância</h4>
+                                <p>
+                                    Com a quarentena, a oficina fechou. Transformamos a adversidade em oportunidade, mergulhando em simulações avançadas e documentação. Foi o ano de maior profundidade teórica da nossa história.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>4WD e 600V</h4>
+                                <p>
+                                    Sem as amarras da manufatura imediata, projetamos o futuro: um novo acumulador de <strong>600V</strong> e o primeiro sistema de tração integral <strong>(4WD)</strong> com transmissão planetária integrada à manga de eixo.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2020/carro20201.png" alt="Simulação de Visão Computacional">
+                            </div>
+                            <div class="article-content">
+                                <h4>Visão Computacional e IA</h4>
+                                <p>
+                                    O sistema autônomo deu um salto quântico. Elevamos o processamento de visão de 7 para <strong>45 FPS</strong> e criamos datasets virtuais no Blender para treinar a IA sem precisar de pista física.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2021" class="history-content">
+                    <h2>2021: O Protótipo Complexo das Américas</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2021: HÍBRIDO & 4WD</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2021/2021foto1.png" alt="Protótipo E2021 4WD"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2021 - Complexidade Extrema</h4>
+                                <p class="prototype-description">
+                                    O projeto mais complexo da nossa história. Um veículo 100% elétrico com 4 motores independentes (4WD) e capacidade dual: pilotado e autônomo.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tração:</span>
+                                        <span class="spec-value">4 Motores (In-Wheel)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Modo:</span>
+                                        <span class="spec-value">Pilotado & Autônomo</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Aerodinâmica:</span>
+                                        <span class="spec-value">+30% Downforce</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Status:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Pioneiro nas Américas</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Retorno à Pista</h4>
+                                <p>
+                                    Após um 2020 de trabalho remoto, a vacinação permitiu a retomada gradual das atividades presenciais. A equipe transformou os estudos teóricos em realidade, validando em pista o projeto que nasceu durante o isolamento.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Autonomia Completa</h4>
+                                <p>
+                                    Desenvolvemos internamente todo o <em>stack</em> autônomo: sensoriamento, mapeamento, planejamento de rota e atuação. O E2021 foi o primeiro Fórmula SAE das Américas projetado para dispensar o piloto quando necessário.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>Engenharia Refinada</h4>
+                                <p>
+                                    A nova arquitetura exigiu inovações. Reprojetamos o sistema de arrefecimento para maior confiabilidade térmica e as asas (dianteira e traseira) geraram um ganho massivo de <strong>30% no downforce</strong>, validado entre simulação e pista.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>Rumo ao Topo</h4>
+                                <p>
+                                    O E2021 não foi apenas um carro, mas um projeto de transição que preparou a equipe para o nível mundial. Nossos olhos se voltaram para a consolidação na FSAE Brasil e o sonho de competir na elite da <strong>Formula Student Germany</strong>.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2021/Cópia de REVELACAO_FINAL_UPDATED.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Vídeo de Revelação</h4>
+                                <p>A apresentação cinematográfica do carro mais complexo já construído pela equipe.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2021/Unicamp E-Racing Ambev Final.mp4" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Parceria Ambev</h4>
+                                <p>Bastidores e detalhes técnicos apresentados em parceria com nosso patrocinador.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2022" class="history-content">
+                    <h2>2022: Reestruturação e Desenvolvimento</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E2022: O PROJETO EM ESPERA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2022/e2201.jpg" alt="Projeto E2022"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2022 - Desafios Globais</h4>
+                                <p class="prototype-description">
+                                    Um ano marcado pela crise de componentes eletrônicos. O projeto autônomo avançou conceitualmente, mas a falta de inversores exigiu uma pausa estratégica.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Foco:</span>
+                                        <span class="spec-value">Reestruturação Interna</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tecnologia:</span>
+                                        <span class="spec-value">Autônomo (Em desenvolvimento)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Status:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Não Competiu (Logística)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2022/e2202.jpg" alt="Equipe E2022 Reunida">
+                            </div>
+                            <div class="article-content">
+                                <h4>Nova Era de Gestão</h4>
+                                <p>
+                                    2022 marcou uma revolução organizacional. A antiga microdivisão de ADM se expandiu para uma Macrodivisão, criando áreas especializadas: <strong>Business</strong>, <strong>Marketing</strong> e <strong>Pessoas & Cultura</strong>. Essa estrutura profissionalizou a gestão da equipe.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Impacto Global</h4>
+                                <p>
+                                    O retorno das competições presenciais colidiu com a instabilidade da cadeia de suprimentos global. Atrasos críticos na entrega dos inversores — o coração do sistema elétrico — impediram a conclusão do carro a tempo.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>Integridade Técnica</h4>
+                                <p>
+                                    Sem os componentes essenciais e prezando pela qualidade do nosso primeiro projeto autônomo complexo, tomamos a difícil decisão de não competir em 2022. O foco mudou para garantir que o carro fosse finalizado com a excelência exigida, sem improvisos.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2023" class="history-content">
+                    <h2>2023: O Pioneirismo 4WD e os Desafios da Retomada</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">E23: ENGENHARIA DE PONTA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2023/e20233.JPG" alt="Protótipo E23"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E23 - 4WD & 600V</h4>
+                                <p class="prototype-description">
+                                    A consolidação do sistema 4WD com transmissão planetária integrada e o salto para 600V. Um projeto tecnicamente maduro, impulsionado por parcerias como Embrapii e Rota 2030.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tração:</span>
+                                        <span class="spec-value">4WD (Planetária Integrada)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Voltagem:</span>
+                                        <span class="spec-value">600V (Células Melasta)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Inversor:</span>
+                                        <span class="spec-value">SiC (Desenvolvimento Nacional)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Design:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">3º Lugar (FSAE BR)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article">
+                            <div class="article-image">
+                                <img src="historia/2023/e20232.jpg" alt="Primeiro Teste Dinâmico 2023">
+                            </div>
+                            <div class="article-content">
+                                <h4>O Retorno às Pistas</h4>
+                                <p>
+                                    Em julho de 2023, realizamos o primeiro teste dinâmico após 3 anos sem carro na pista. Validamos o sistema de 4 motores com transmissão planetária, um marco inédito para a equipe e para o cenário nacional.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Evolução do Powertrain</h4>
+                                <p>
+                                    Reestruturamos a divisão de PWT em Controle e Unidade de Potência. Projetamos internamente o BMS e as placas de controle (ACD/ASD) para 600V. Esse amadurecimento técnico nos garantiu o <strong>3º lugar em Design</strong> na FSAE Brasil.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content">
+                                <h4>A Barreira da Conformidade</h4>
+                                <p>
+                                    Apesar da excelência no projeto, a manufatura enfrentou o peso de 4 anos sem competir. Problemas de conformidade no pack de baterias impediram a participação nas provas dinâmicas da competição, revelando a necessidade de rever processos construtivos.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque);">
+                                <h4>Avalanche Térmica</h4>
+                                <p>
+                                    Em setembro, durante manutenção, uma avalanche térmica causou um incêndio no pack de baterias, destruindo componentes de alta tensão. Esse evento foi o ponto de virada para priorizar a segurança e suspender a competição de 2024 em prol de uma reestruturação completa.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <img src="historia/2023/e20231.jpg" alt="Equipe E2023">
+                            </div>
+                            <div class="article-content">
+                                <h4>União da Equipe</h4>
+                                <p>A delegação reunida celebrando as conquistas técnicas e o aprendizado de um ano desafiador.</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <img src="historia/2023/e20234.JPG" alt="Detalhe Técnico E2023">
+                            </div>
+                            <div class="article-content">
+                                <h4>Reconhecimento</h4>
+                                <p>A equipe recebendo o troféu de 3º Lugar em Design, validando a engenharia de ponta do projeto E23.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2024" class="history-content">
+                    <h2 data-animation="fade-in">2024: Reestruturação e Segurança</h2>
+                    
+                    <div class="prototype-wrapper" data-animation="fade-in">
+                        <h3 class="prototype-title-main">ROTA 2030: O FUTURO 4WD</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2024/20240126_141556.jpg" alt="Equipe na Nova Oficina"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>Projeto Rota 2030</h4>
+                                <p class="prototype-description">
+                                    Concebido em parceria com o Instituto Eldorado. O segundo Fórmula Student 4WD da equipe, focado em tecnologias de ponta como inversores SiC e um novo pack de baterias.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Tração:</span>
+                                        <span class="spec-value">4WD (Integral)</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Inversor:</span>
+                                        <span class="spec-value">Tecnologia SiC</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Baterias:</span>
+                                        <span class="spec-value">Células Cilíndricas</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Foco:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">Segurança & Inovação</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque); justify-content: center;">
+                                <h4>Prioridade: Segurança</h4>
+                                <p>
+                                    Após um incidente com os componentes de alta tensão, tomamos a difícil decisão de cancelar a participação na competição de 2024. Priorizamos a integridade da equipe e a confiabilidade do projeto acima de qualquer resultado esportivo.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <img src="historia/2024/20240126_140812.jpg" alt="Nova Oficina da Equipe">
+                            </div>
+                            <div class="article-content">
+                                <h4>Nova Casa</h4>
+                                <p>
+                                    Mudamos para uma oficina maior e melhor estruturada. Esse novo ambiente proporcionou condições ideais para reorganizar processos e aumentar a produtividade.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.2s;">
+                            <div class="article-image">
+                                <img src="historia/2024/20240126_142705.jpg" alt="Desenvolvimento Rota 2030">
+                            </div>
+                            <div class="article-content">
+                                <h4>Parceria Rota 2030</h4>
+                                <p>
+                                    Garantimos financiamento via edital de Biocombustíveis e Segurança para projetar nosso segundo carro 4WD. Realizamos benchmarks europeus que fundamentaram escolhas críticas de motores e baterias.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.3s;">
+                            <div class="article-content" style="display: flex; flex-direction: column; justify-content: center;">
+                                <h4>Salto Tecnológico</h4>
+                                <p>
+                                    Incorporamos inversores de <strong>Carboneto de Silício (SiC)</strong> para maior eficiência térmica e avançamos no Controle de Tração, essencial para domar a potência do sistema 4WD com segurança.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="width: 100%; max-width: 500px;">
+                            <div class="article-image">
+                                <iframe src="https://www.youtube.com/embed/UiewOx0IfMk" title="Simulações Computacionais" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="article-content">
+                                <h4>Simulações Avançadas</h4>
+                                <p>Veja como as simulações computacionais guiaram o desenvolvimento do projeto Rota 2030.</p>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <div id="2025" class="history-content">
+                    <h2 data-animation="fade-in">2025: O Retorno às Pistas</h2>
+                    
+                    <div class="prototype-wrapper" data-animation="fade-in">
+                        <h3 class="prototype-title-main">E2025: A VOLTA POR CIMA</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="historia/2025/_MG_7983.JPG" alt="Protótipo E2025 na SAE Brasil"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>E2025 - O Marco do Retorno</h4>
+                                <p class="prototype-description">
+                                    Após as dificuldades pós-acidente, este carro representa a resiliência da equipe. Aprovado na inspeção mecânica e com excelentes resultados estáticos.
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">Conquista:</span>
+                                        <span class="spec-value" style="color: #FC5E01;">8º Lugar Geral</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Status:</span>
+                                        <span class="spec-value">Mecânica Aprovada</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Foco:</span>
+                                        <span class="spec-value">Validação & Feedback</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">Categoria:</span>
+                                        <span class="spec-value">Elétrico</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        
+                        <article class="history-article" data-animation="fade-in">
+                            <div class="article-image">
+                                <img src="historia/2025/20230803_120457.jpg" alt="Processo de reconstrução">
+                            </div>
+                            <div class="article-content">
+                                <h4>Combustível para Reerguer</h4>
+                                <p>
+                                    Desde o acidente em 2023, a equipe carregou grandes dificuldades para a reconstrução, ficando fora de 2024. Porém, usamos esse acontecimento como combustível para buscar a pista novamente.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <img src="historia/2025/IMG_5269.JPG" alt="Equipe na SAE BR 2025">
+                            </div>
+                            <div class="article-content">
+                                <h4>O Grande Marco</h4>
+                                <p>
+                                    2025 representou um grande triunfo nesse processo. Foi possível apresentar o carro E2025 para a competição SAE BR, consolidando o esforço de anos de trabalho duro.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.2s;">
+                            <div class="article-image">
+                                <img src="historia/2025/_MG_7911.JPG" alt="Inspeção e Detalhes Técnicos">
+                            </div>
+                            <div class="article-content">
+                                <h4>Inspeção e Feedbacks</h4>
+                                <p>
+                                    Com a parte elétrica não finalizada, não participamos das dinâmicas. Porém, fomos aprovados na inspeção mecânica e utilizamos a presença para obter feedbacks vitais para o futuro.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.3s;">
+                            <div class="article-content" style="border-left: 4px solid var(--cor-laranja-destaque); justify-content: center;">
+                                <h4>8º Lugar e Alívio</h4>
+                                <p>
+                                    Alcançamos ótimos resultados nas provas estáticas, garantindo o <strong>8º lugar geral</strong>. Apesar de não refletir nosso histórico, essa colocação trouxe um alívio e a certeza de que o caminho seguido levará ao êxito.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="history-article" data-animation="fade-in" style="transition-delay: 0.1s;">
+                            <div class="article-image">
+                                <video controls preload="metadata">
+                                    <source src="historia/2025/IMG_4008.MOV" type="video/mp4">
+                                    Seu navegador não suporta a tag de vídeo.
+                                </video>
+                            </div>
+                            <div class="article-content">
+                                <h4>Atmosfera da Competição</h4>
+                                <p>Um registro visual do retorno da Unicamp E-Racing ao ambiente de competição, marcando o fim de um ciclo de reconstrução.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div id="2026" class="history-content">
+                    <h2>2026: Em Andamento</h2>
+                    
+                    <div class="prototype-wrapper">
+                        <h3 class="prototype-title-main">xxxxxxxxxxxx</h3>
+                        
+                        <div class="prototype-container">
+                            <div class="prototype-visual">
+                                <img src="imgss/Carro-ER-02.png" alt="xxxxxxxxxxxx"> 
+                            </div>
+
+                            <div class="prototype-info-card">
+                                <h4>xxxxxxxxxxxx</h4>
+                                <p class="prototype-description">
+                                    xxxxxxxxxxxx
+                                </p>
+
+                                <ul class="specs-list">
+                                    <li class="spec-item">
+                                        <span class="spec-label">xxxxxxxxxxxxxx</span>
+                                        <span class="spec-value">xxxxxxxxxxxxx</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">xxxxxxxxxxxx</span>
+                                        <span class="spec-value">xxxxxxxxxxxx</span>
+                                    </li>
+                                    <li class="spec-item">
+                                        <span class="spec-label">xxxxxxxxxxxx</span>
+                                        <span class="spec-value">xxxxxxxxxxxx</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-article-grid">
+                        <article class="history-article">
+                            <div class="article-image"><img src="images/historia-2022-1.jpg"
+                                    alt="xxxxxxxxxxxx"></div>
+                            <div class="article-content">
+                                <h4>xxxxxxxxxxxx</h4>
+                                <p>xxxxxxxxxxxx</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image"><img src="images/historia-2022-2.jpg"
+                                    alt="xxxxxxxxxxxx"></div>
+                            <div class="article-content">
+                                <h4>xxxxxxxxxxxx</h4>
+                                <p>xxxxxxxxxxxx</p>
+                            </div>
+                        </article>
+
+                        <article class="history-article">
+                            <div class="article-image"><img src="images/historia-2022-2.jpg"
+                                    alt="xxxxxxxxxxxx"></div>
+                            <div class="article-content">
+                                <h4>xxxxxxxxxxxxx</h4>
+                                <p>xxxxxxxxxxxx</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://www.instagram.com/doneh_santoz/" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://www.instagram.com/levi_8708/" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <a href="#historia-detalhada" id="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+
+
+    <audio id="crash-sound" src="/audio/crash.mp3" preload="auto" autoplay loop></audio>
+
+    <script>
+        // Aguarda o carregamento completo do DOM antes de executar o script.
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Objeto 'App' que encapsula toda a lógica principal da interface do site.
+            const App = {
+                // Função de inicialização principal.
+                init() {
+                    this.cacheDOMElements(); // Armazena referências aos elementos do DOM para acesso rápido.
+                    this.initPreloader(); // Inicia a lógica do preloader.
+                    this.initNavbar(); // Inicia a lógica da barra de navegação.
+                    this.initScrollAnimations(); // Inicia o sistema de animações de rolagem.
+                    this.initBackToTopButton(); // Inicia o botão "voltar ao topo".
+                    this.createParticles(70); // Cria as partículas de fundo.
+
+                    // As funções a seguir são modulares e só rodam se encontrarem os elementos
+                    this.initMetricCounters(); // Inicia os contadores de métricas animados.
+                    this.initTelemetry(); // Inicia a simulação de telemetria.
+                    this.initImmersiveExperience(); // Inicia a interatividade da seção de imersão.
+                    this.initTestimonials(); // Inicia o slider de depoimentos.
+                    this.initFAQ(); // Inicia o acordeão do FAQ.
+                    this.initAudio();
+
+                    // Limpa os intervalos de tempo ao sair da página para evitar vazamentos de memória.
+                    window.addEventListener('beforeunload', () => {
+                        if (this.telemetryInterval) clearInterval(this.telemetryInterval);
+                        if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+                    });
+                },
+
+                // Armazena em cache os elementos do DOM usados com frequência.
+                cacheDOMElements() {
+                    this.preloader = document.getElementById('preloader');
+                    this.header = document.querySelector('.header');
+                    this.hamburger = document.querySelector('.hamburger');
+                    this.navMenu = document.querySelector('.nav-menu');
+                    this.navLinks = document.querySelectorAll('.nav-link');
+                    this.backToTopButton = document.getElementById('back-to-top');
+                    this.sections = document.querySelectorAll('section[id]');
+                    this.metricCards = document.querySelectorAll('.metric-card');
+                    this.telemetryReadouts = document.querySelectorAll('.telemetry-readout');
+                    this.telemetryCanvas = document.getElementById('telemetry-sparkline');
+                    this.telemetryCtx = this.telemetryCanvas ? this.telemetryCanvas.getContext('2d') : null;
+                    this.immersiveTabs = document.querySelectorAll('.immersive-tab');
+                    this.immersivePanels = document.querySelectorAll('.immersive-panel');
+                    this.playVirtualLabButtons = document.querySelectorAll('.play-virtual-lab, .immersive-cta .cta-button');
+                    this.virtualLabModal = document.getElementById('virtual-lab-modal');
+                    this.modalCloseButton = this.virtualLabModal ? this.virtualLabModal.querySelector('.modal-close') : null;
+                    this.testimonialSlider = document.querySelector('.testimonial-slider');
+                    this.testimonialCards = document.querySelectorAll('.testimonial-card');
+                    this.testimonialDots = document.querySelectorAll('.testimonial-dots .dot');
+                    this.testimonialPrev = document.querySelector('.testimonial-nav.prev');
+                    this.testimonialNext = document.querySelector('.testimonial-nav.next');
+                    this.faqItems = document.querySelectorAll('.faq-item');
+                    this.crashSound = document.getElementById('crash-sound');
+                },
+
+                initAudio() {
+                    if (this.crashSound) {
+                        this.crashSound.volume = 0.25; // 0.25 = 25% | 0.5 = 50% | 1.0 = 100%
+                        
+                        // Opcional: Tentar iniciar o áudio caso o autoplay falhe
+                        this.crashSound.play().catch(error => {
+                            console.log("Autoplay bloqueado pelo navegador até interação do usuário.");
+                        });
+                    }
+                },
+
+                // Lógica para esconder o preloader após o carregamento da página.
+                initPreloader() {
+    // 1. Pega as referências dos novos elementos
+    if (!this.preloader) return; // Sai se o preloader não existir
+    const loadingBar = document.getElementById('loading-bar');
+    const loadingPercentage = document.getElementById('loading-percentage');
+    let progress = 0;
+    let simulationInterval = null;
+
+    // 2. Função que simula o progresso
+    const simulateProgress = () => {
+        if (progress >= 100) {
+            clearInterval(simulationInterval); // Para o intervalo
+            progress = 100;
+            // Garante que a barra e o texto mostrem 100%
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            
+            // Dispara a função de fade-out IMEDIATAMENTE
+            // Isso faz o site parecer muito mais rápido
+            fadeOutPreloader();
+            return;
+        }
+
+        // Incrementa o progresso (ajuste os valores para mais rápido/lento)
+        // Um incremento aleatório parece mais realista
+        const increment = Math.random() * 5 + 5; 
+        progress = Math.min(progress + increment, 100);
+        
+        // Atualiza a interface
+        if (loadingBar) loadingBar.style.width = progress + '%';
+        if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+    };
+
+    // 3. Função para esconder o preloader (fade-out)
+    const fadeOutPreloader = () => {
+        // Dá um pequeno tempo para o usuário ver o 100%
+        setTimeout(() => { 
+            if (!this.preloader) return;
+            this.preloader.style.opacity = '0';
+            this.preloader.style.visibility = 'hidden';
+
+            // Opcional: remove o preloader do DOM após a transição
+            setTimeout(() => {
+                this.preloader.style.display = 'none';
+            }, 800); // 800ms (mesmo tempo da transição CSS)
+        }, 400); // 400ms de delay
+    };
+
+    // 4. Inicia a simulação
+    // 50ms é um intervalo bem rápido.
+    simulationInterval = setInterval(simulateProgress, 50);
+
+    // 5. 'window.load' agora é só um backup
+    // Se a página carregar *antes* da simulação, força 100%
+    window.addEventListener('load', () => {
+        if (progress < 100) {
+            clearInterval(simulationInterval);
+            progress = 100;
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            fadeOutPreloader();
+        }
+    });
+},
+
+                // Lógica para a barra de navegação (efeito 'scrolled' e menu móvel).
+                initNavbar() {
+                    window.addEventListener('scroll', () => {
+                        if (this.header) {
+                            // Adiciona a classe 'scrolled' ao header quando a página é rolada.
+                            window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+                        }
+                        // A função de 'updateActiveNavLink' é desabilitada nesta página
+                        // porque o 'active' é fixo no link 'Trajetória'.
+                        // this.updateActiveNavLink(); 
+                    });
+                    if (this.hamburger && this.navMenu) {
+                        // Adiciona o evento de clique para abrir/fechar o menu móvel.
+                        this.hamburger.addEventListener('click', () => {
+                            this.hamburger.classList.toggle('active');
+                            this.navMenu.classList.toggle('active');
+                            document.body.style.overflow = this.navMenu.classList.contains('active') ? 'hidden' : '';
+                        });
+                    }
+                    // Fecha o menu móvel ao clicar em um link.
+                    this.navLinks.forEach(link => link.addEventListener('click', () => {
+                        if (!this.navMenu || !this.hamburger) return;
+                        this.hamburger.classList.remove('active');
+                        this.navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }));
+                },
+
+                // (Função não usada nesta página, mas mantida por consistência)
+                updateActiveNavLink() {
+                    let currentSection = '';
+                    this.sections.forEach(section => {
+                        if (window.scrollY >= section.offsetTop - 150) {
+                            currentSection = section.getAttribute('id');
+                        }
+                    });
+                    this.navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (currentSection && link.getAttribute('href').includes(currentSection)) {
+                            link.classList.add('active');
+                        }
+                    });
+                },
+
+                // Usa IntersectionObserver para disparar animações quando os elementos entram na tela.
+                initScrollAnimations() {
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                const animatedChildren = entry.target.querySelectorAll('[data-animation]');
+                                animatedChildren.forEach((child, index) => {
+                                    // Usa o delay do CSS se existir, senão calcula
+                                    const delay = child.style.transitionDelay || `${index * 0.15}s`;
+                                    child.style.transitionDelay = delay;
+                                    child.classList.add('visible');
+                                });
+                                // Anima a própria seção se ela tiver 'data-animation'
+                                if (entry.target.hasAttribute('data-animation')) {
+                                    entry.target.classList.add('visible');
+                                }
+                                obs.unobserve(entry.target); // Anima apenas uma vez.
+                            }
+                        });
+                    }, { threshold: 0.15 });
+
+                    document.querySelectorAll('section, .timeline-item, [data-animation]').forEach(el => observer.observe(el));
+                },
+
+                // Mostra ou esconde o botão "voltar ao topo".
+                initBackToTopButton() {
+                    if (!this.backToTopButton) return;
+                    window.addEventListener('scroll', () => {
+                        window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                    });
+                },
+
+                // Cria dinamicamente as partículas de fundo animadas.
+                createParticles(count) {
+                    document.querySelectorAll('.particles-bg').forEach(container => {
+                        for (let i = 0; i < count; i++) {
+                            const particle = document.createElement('div');
+                            particle.classList.add('particle');
+                            particle.style.left = `${Math.random() * 100}%`;
+                            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                            particle.style.animationDelay = `${Math.random() * 5}s`;
+                            container.appendChild(particle);
+                        }
+                    });
+                },
+
+                // Inicia os observadores para animar os contadores de métricas.
+                initMetricCounters() {
+                    if (!this.metricCards.length) return;
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                this.animateMetricCard(entry.target);
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.55 });
+                    this.metricCards.forEach(card => observer.observe(card));
+                },
+
+                animateMetricCard(card) { /* ... (código da função) ... */ },
+                formatNumber(value, decimals = 0) { /* ... (código da função) ... */ },
+
+                // Configura e atualiza o gráfico e os dados de telemetria.
+                initTelemetry() {
+                    if (!this.telemetryCanvas) return;
+                    this.setupTelemetryCanvas();
+                    this.sparklineData = new Array(48).fill(0);
+                    this.telemetryConfig = {
+                        torque: { min: 160, max: 250, unit: ' Nm', decimals: 0 },
+                        temp: { min: 35, max: 58, unit: ' °C', decimals: 0 },
+                        soc: { min: 62, max: 100, unit: '%', decimals: 0 }
+                    };
+                    this.updateTelemetry();
+                    this.telemetryInterval = setInterval(() => this.updateTelemetry(), 2200); // Atualiza a cada 2.2 segundos.
+                    this.telemetryResizeHandler = () => {
+                        this.setupTelemetryCanvas();
+                        this.drawSparkline();
+                    };
+                    window.addEventListener('resize', this.telemetryResizeHandler);
+                },
+
+                setupTelemetryCanvas() { /* ... (código da função) ... */ },
+                updateTelemetry() { /* ... (código da função) ... */ },
+                clamp(value, min, max) { /* ... (código da função) ... */ },
+                drawSparkline() { /* ... (código da função) ... */ },
+
+                // Lógica para as abas e o modal da seção de imersão.
+                initImmersiveExperience() {
+                    if (!this.immersiveTabs.length) return;
+                    this.immersiveTabs.forEach(tab => {
+                        tab.addEventListener('click', () => this.setImmersiveTab(tab));
+                    });
+                    this.playVirtualLabButtons.forEach(button => button.addEventListener('click', () => this.toggleImmersiveModal(true)));
+                    if (this.modalCloseButton) {
+                        this.modalCloseButton.addEventListener('click', () => this.toggleImmersiveModal(false));
+                    }
+                    if (this.virtualLabModal) {
+                        this.virtualLabModal.addEventListener('click', (event) => {
+                            if (event.target === this.virtualLabModal || event.target.classList.contains('modal-backdrop')) {
+                                this.toggleImmersiveModal(false);
+                            }
+                        });
+                    }
+                    document.addEventListener('keydown', (event) => {
+                        if (event.key === 'Escape' && this.virtualLabModal?.classList.contains('show')) {
+                            this.toggleImmersiveModal(false);
+                        }
+                    });
+                    const initialTab = Array.from(this.immersiveTabs).find(tab => tab.classList.contains('active')) || this.immersiveTabs[0];
+                    if (initialTab) this.setImmersiveTab(initialTab);
+                },
+
+                setImmersiveTab(tab) { /* ... (código da função) ... */ },
+                toggleImmersiveModal(show) { /* ... (código da função) ... */ },
+
+                // Lógica para o slider de depoimentos, incluindo autoplay e navegação manual.
+                initTestimonials() {
+                    if (!this.testimonialCards.length) return;
+                    this.currentTestimonial = 0;
+                    const total = this.testimonialCards.length;
+                    const setSlide = (index) => {
+                        if (index < 0) index = total - 1;
+                        if (index >= total) index = 0;
+                        this.testimonialCards.forEach((card, idx) => {
+                            const isActive = idx === index;
+                            card.classList.toggle('active', isActive);
+                            if (isActive) {
+                                card.removeAttribute('hidden');
+                            } else {
+                                card.setAttribute('hidden', 'hidden');
+                            }
+                        });
+                        this.testimonialDots.forEach((dot, idx) => {
+                            const isActive = idx === index;
+                            dot.classList.toggle('active', isActive);
+                            dot.setAttribute('aria-selected', String(isActive));
+                        });
+                        this.currentTestimonial = index;
+                    };
+                    if (this.testimonialPrev) this.testimonialPrev.addEventListener('click', () => setSlide(this.currentTestimonial - 1));
+                    if (this.testimonialNext) this.testimonialNext.addEventListener('click', () => setSlide(this.currentTestimonial + 1));
+                    this.testimonialDots.forEach(dot => {
+                        const index = parseInt(dot.dataset.slide, 10);
+                        dot.addEventListener('click', () => setSlide(index));
+                    });
+                    const restartAutoplay = () => {
+                        if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+                        this.testimonialAutoplayId = setInterval(() => setSlide(this.currentTestimonial + 1), 7000);
+                    };
+                    restartAutoplay();
+                    if (this.testimonialSlider) {
+                        this.testimonialSlider.addEventListener('mouseenter', () => {
+                            if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+                        });
+                        this.testimonialSlider.addEventListener('mouseleave', restartAutoplay);
+                    }
+                    setSlide(0);
+                },
+
+                // Lógica para expandir e recolher as respostas no FAQ (acordeão).
+                initFAQ() {
+                    if (!this.faqItems.length) return;
+                    this.faqItems.forEach(item => {
+                        const question = item.querySelector('.faq-question');
+                        const answer = item.querySelector('.faq-answer');
+                        if (!question || !answer) return;
+                        question.addEventListener('click', () => {
+                            const expanded = question.getAttribute('aria-expanded') === 'true';
+                            question.setAttribute('aria-expanded', String(!expanded));
+                            if (expanded) {
+                                answer.setAttribute('hidden', 'hidden');
+                            } else {
+                                answer.removeAttribute('hidden');
+                            }
+                        });
+                    });
+                }
+            };
+
+            // Inicia a aplicação principal.
+            App.init();
+
+            // -------------------------------------------
+            // LÓGICA DO FILTRO DA PÁGINA DE HISTÓRIA
+            // -------------------------------------------
+            // 
+            const historyButtons = document.querySelectorAll('.nav-button');
+            const historyContents = document.querySelectorAll('.history-content');
+
+            // Função para mostrar o conteúdo com base no ID (o "filtro")
+            function showHistoryContent(targetId) {
+
+                // 1. Esconde todos os conteúdos
+                historyContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // 2. Remove a classe 'active' de todos os botões
+                historyButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+                // 3. Lógica para mostrar o conteúdo
+                if (targetId === 'all') {
+                    // CASO "VER TODOS": Mostra TUDO que tem a classe .history-content
+                    historyContents.forEach(content => {
+                        content.classList.add('active');
+                    });
+
+                } else {
+                    // CASO DE UM ANO ESPECÍFICO (ex: "2022")
+                    // Mostra apenas o conteúdo do ano selecionado
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                }
+
+                // 4. Marca o botão clicado como 'active'
+                const activeButton = document.querySelector(`.nav-button[data-target="${targetId}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                }
+            }
+
+            /* AQUI FAZ O VÍNCULO DO BOTÃO SAIBA MAIS DO index COM A PÁGINA HISTÓRIA*/
+            // 1. Verifica se a URL tem um hash (ex: #2022)
+            
+            function checkHistoryHash() {
+                const hash = window.location.hash.substring(1); // Pega o ID sem o '#'
+                if (hash && document.getElementById(hash)) {
+                    showHistoryContent(hash);
+                } else {
+                    showHistoryContent('all'); // Se não tiver hash ou for inválido, mostra "Ver Todos"
+                }
+            }
+
+            // 2. Adiciona clique aos botões de filtro
+            historyButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault(); // Impede o pulo da página
+                    const targetId = button.getAttribute('data-target');
+                    showHistoryContent(targetId);
+                    // Atualiza a URL sem recarregar a página
+                    history.pushState(null, '', `#${targetId}`);
+                });
+            });
+
+            // 3. Roda a verificação quando a página carrega
+            checkHistoryHash();
+
+            // 4. Ouve por mudanças no hash (ex: se o usuário clicar em "voltar" no navegador)
+            window.addEventListener('hashchange', checkHistoryHash);
+
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Racing | Fórmula Student Team of the University of Campinas</title>
+    
+    <link rel="icon" href="imgss/image.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --cor-fundo: #0a0a0a;
+            --cor-card: rgba(29, 31, 33, 0.7);
+            --cor-laranja: #DD663F;
+            --cor-laranja-neon: #FC5E01;
+            --cor-texto: #F3EDDD;
+            --cor-cinza: #888;
+            --fonte-principal: 'Titillium Web', sans-serif;
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: var(--fonte-principal);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; /* Para o efeito 3D */
+        }
+
+        /* --- BACKGROUND CANVAS (WARP SPEED) --- */
+        #speed-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* --- SCANLINES OVERLAY --- */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* --- MAIN CARD CONTAINER --- */
+        .tilt-card {
+            position: relative;
+            z-index: 20;
+            width: 90%;
+            max-width: 700px;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg); /* Será controlado via JS */
+            transition: transform 0.1s ease-out; /* Movimento suave */
+        }
+
+        .maintenance-content {
+            background: var(--cor-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(221, 102, 63, 0.5);
+            border-bottom: 1px solid rgba(221, 102, 63, 0.5);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 
+                        inset 0 0 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Linha decorativa animada no topo do card */
+        .maintenance-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cor-laranja-neon), transparent);
+            animation: scan-line 3s linear infinite;
+        }
+
+        @keyframes scan-line {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* --- START LIGHTS (F1 STYLE) --- */
+        .start-lights {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            background: #000;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .light {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #333; /* Apagada */
+            border: 2px solid #555;
+            transition: background-color 0.1s;
+        }
+
+        .light.red {
+            background-color: #ff0000;
+            box-shadow: 0 0 15px #ff0000;
+            border-color: #ff0000;
+        }
+        
+        .light.off {
+            background-color: #333;
+            box-shadow: none;
+            border-color: #555;
+        }
+
+        /* --- GLITCH TITLE --- */
+        .glitch-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Efeito Glitch CSS Puro */
+        h1::before, h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cor-card); /* Esconde o texto original atrás */
+        }
+
+        h1::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        h1::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim-2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(33px, 9999px, 11px, 0); }
+            20% { clip: rect(87px, 9999px, 96px, 0); }
+            40% { clip: rect(10px, 9999px, 54px, 0); }
+            60% { clip: rect(62px, 9999px, 23px, 0); }
+            80% { clip: rect(2px, 9999px, 85px, 0); }
+            100% { clip: rect(49px, 9999px, 66px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(2px, 9999px, 46px, 0); }
+            20% { clip: rect(54px, 9999px, 10px, 0); }
+            40% { clip: rect(22px, 9999px, 78px, 0); }
+            60% { clip: rect(86px, 9999px, 14px, 0); }
+            80% { clip: rect(12px, 9999px, 33px, 0); }
+            100% { clip: rect(98px, 9999px, 5px, 0); }
+        }
+
+        /* --- TEXTOS E DETALHES --- */
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--cor-laranja);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .description {
+            color: var(--cor-cinza);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SYSTEM LOG (TERMINAL EFFECT) --- */
+        .system-log {
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: var(--cor-laranja-neon);
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--cor-laranja);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: var(--cor-laranja-neon);
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- SOCIAL BUTTONS --- */
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s var(--ease-out);
+            border: 1px solid transparent;
+        }
+
+        .social-btn:hover {
+            background: var(--cor-laranja);
+            color: #fff;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 0 20px var(--cor-laranja-neon);
+            border-color: #fff;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; letter-spacing: 4px; }
+            .tilt-card { width: 95%; }
+            .maintenance-content { padding: 30px 20px; }
+            .description { max-width: 100%; font-size: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="speed-canvas"></canvas>
+    
+    <div class="scanlines"></div>
+
+    <div class="tilt-card" id="card">
+        <div class="maintenance-content">
+            
+            <div class="start-lights">
+                <div class="light" id="l1"></div>
+                <div class="light" id="l2"></div>
+                <div class="light" id="l3"></div>
+                <div class="light" id="l4"></div>
+                <div class="light" id="l5"></div>
+            </div>
+
+            <div class="glitch-wrapper">
+                <h1 data-text="PIT STOP">PIT STOP</h1>
+            </div>
+
+            <h2 class="subtitle">Aprimorando a Máquina</h2>
+
+            <div class="system-log">
+                <span id="typewriter"></span><span class="cursor"></span>
+            </div>
+
+            <p class="description">
+                Estamos realizando ajustes finos na aerodinâmica do site e otimizando o powertrain do servidor.
+                Nossos engenheiros estão trabalhando para garantir a pole position no retorno.
+            </p>
+
+            <div class="social-container">
+                <a href="https://www.instagram.com/unicamperacing/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.youtube.com/@UnicampERacing" target="_blank" class="social-btn"><i class="fab fa-youtube"></i></a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURAÇÃO DAS LUZES DE LARGADA (F1 STYLE) ---
+        const initLights = () => {
+            const lights = [
+                document.getElementById('l1'),
+                document.getElementById('l2'),
+                document.getElementById('l3'),
+                document.getElementById('l4'),
+                document.getElementById('l5')
+            ];
+
+            // Acende uma luz por segundo
+            lights.forEach((light, index) => {
+                setTimeout(() => {
+                    light.classList.add('red');
+                }, (index + 1) * 800);
+            });
+
+            // Apaga todas (LARGADA!) e reinicia o ciclo
+            const cycleTime = (lights.length + 1) * 800 + 1500; // Tempo total + espera
+            
+            const resetLights = () => {
+                lights.forEach(light => light.classList.remove('red'));
+                // Reinicia
+                setTimeout(() => {
+                    lights.forEach((light, index) => {
+                        setTimeout(() => {
+                            light.classList.add('red');
+                        }, (index + 1) * 800);
+                    });
+                }, 1000);
+            };
+
+            setInterval(resetLights, cycleTime);
+        };
+
+        // --- 2. EFEITO DE TILT 3D NO CARD ---
+        const card = document.getElementById('card');
+        
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25; // Sensibilidade
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // --- 3. TYPEWRITER EFFECT (LOG DE SISTEMA) ---
+        const textElement = document.getElementById('typewriter');
+        const messages = [
+            "> Iniciando diagnóstico do sistema...",
+            "> Otimizando telemetria...",
+            "> Calibrando sensores...",
+            "> Carregando novos módulos...",
+            "> Status: Manutenção em andamento."
+        ];
+        
+        let msgIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        const type = () => {
+            const currentMsg = messages[msgIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentMsg.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentMsg.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = 50;
+
+            if (!isDeleting && charIndex === currentMsg.length) {
+                typeSpeed = 2000; // Espera ao terminar de digitar
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                msgIndex = (msgIndex + 1) % messages.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        };
+
+        // --- 4. CANVAS BACKGROUND (WARP SPEED) ---
+        const canvas = document.getElementById('speed-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        const numStars = 200; // Quantidade de linhas
+        
+        // Posição do mouse para interatividade
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        const initCanvas = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            
+            stars = [];
+            for(let i = 0; i < numStars; i++) {
+                stars.push({
+                    x: Math.random() * width - width / 2,
+                    y: Math.random() * height - height / 2,
+                    z: Math.random() * width
+                });
+            }
+        };
+
+        const drawCanvas = () => {
+            // Efeito de rastro
+            ctx.fillStyle = "rgba(10, 10, 10, 0.2)"; // O 0.2 cria o rastro
+            ctx.fillRect(0, 0, width, height);
+
+            // Muda o centro da perspectiva baseado no mouse
+            const cx = width / 2 + (mouseX - width / 2) * 0.1;
+            const cy = height / 2 + (mouseY - height / 2) * 0.1;
+
+            stars.forEach(star => {
+                // Move a estrela em direção ao espectador
+                star.z -= 15; // Velocidade
+
+                if (star.z <= 0) {
+                    star.x = Math.random() * width - width / 2;
+                    star.y = Math.random() * height - height / 2;
+                    star.z = width;
+                }
+
+                // Projeção 3D
+                const x = (star.x / star.z) * width + cx;
+                const y = (star.y / star.z) * height + cy;
+                
+                // Tamanho baseado na proximidade
+                const size = (1 - star.z / width) * 4;
+                
+                // Cor laranja dinâmica
+                const opacity = (1 - star.z / width);
+                ctx.fillStyle = `rgba(221, 102, 63, ${opacity})`;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawCanvas);
+        };
+
+        window.addEventListener('resize', initCanvas);
+
+        // --- INICIALIZAÇÃO GERAL ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initLights();
+            initCanvas();
+            drawCanvas();
+            type();
+        });
+
+    </script>
+</body>
+</html>

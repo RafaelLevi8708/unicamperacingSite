@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+
+    <meta name="description"
+        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+
+    <meta name="keywords"
+        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+
+    <link rel="icon" href="imgss/image.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    
+    <link rel="stylesheet" href="css/patrocinadores.css">
+    
+</head>
+
+<body>
+    <div id="preloader">
+    <div class="loading-logo">
+        <img src="imgss/image.png" alt="Logo E-Racing" height="70">
+    </div>
+    <div class="loading-bar-container">
+        <div id="loading-bar"></div>
+    </div>
+    <div id="loading-percentage">0%</div>
+</div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home"> <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+            </a>
+            <ul class="nav-menu">
+
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+
+                <li class="nav-item"><a href="index.html#historia" class="nav-link">Trajetória</a></li>
+
+                <li class="nav-item"><a href="equipe.html" class="nav-link">Equipe</a></li>
+
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+
+                <li class="nav-item"><a href="explore.html" class="nav-link">Explore o Carro</a></li>
+
+                <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+
+                <li class="nav-item"><a href="patrocinadores.html" class="nav-link active">Patrocinadores</a></li>
+
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+
+                <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+
+            </ul>
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="patrocinadores">
+    <div class="particles-bg"></div>
+    <div class="container">
+
+        <h2 data-animation="fade-in">Nossos Parceiros</h2>
+
+        <div class="sponsor-tier institucional" data-animation="fade-in" style="transition-delay: 0.2s;">
+            <div class="sponsor-grid">
+                <img src="patrocinadores/unicamp-logo-png_seeklogo-144966-removebg-preview.png" alt="Unicamp" class="sponsor-logo logo-unicamp">
+                <img src="patrocinadores/FEM.png" alt="FEM Unicamp" class="sponsor-logo">
+                <img src="patrocinadores/ELDORADO (3).png" alt="FEEC Unicamp" class="sponsor-logo"> 
+            </div>
+        </div>
+
+        <div class="sponsor-tier master" data-animation="zoom-in" style="transition-delay: 0.3s; margin-top: 40px;">
+            <h3>MASTER</h3>
+            <div class="sponsor-grid">
+                <img src="patrocinadores/ELDORADO (2).png" alt="Instituto Eldorado" class="sponsor-logo destaque-eldorado">
+            </div>
+        </div>
+
+        <div class="sponsor-tier platina" data-animation="fade-in" style="transition-delay: 0.4s;">
+            <h3>PLATINA</h3>
+            <div class="sponsor-grid">
+                <img src="patrocinadores/CELERA.png" alt="Celera" class="sponsor-logo">
+                <img src="patrocinadores/DENSO.png" alt="Denso" class="sponsor-logo">
+                <img src="patrocinadores/EATON.png" alt="Eaton" class="sponsor-logo">
+                <img src="patrocinadores/ANEXO.png" alt="Anexo Usinagens" class="sponsor-logo">
+            </div>
+        </div>
+
+        <div class="sponsor-tier ouro" data-animation="fade-in" style="transition-delay: 0.6s;">
+            <h3>OURO</h3>
+            <div class="sponsor-grid">
+                <img src="patrocinadores/EMUS.png" alt="EMUS" class="sponsor-logo logo-emus">
+                <img src="patrocinadores/COOPERFER.png" alt="Cooperfer" class="sponsor-logo">
+                <img src="patrocinadores/KLUBER.png" alt="Kluber" class="sponsor-logo">
+                <img src="patrocinadores/METALLO.png" alt="Metallo" class="sponsor-logo">
+                <img src="patrocinadores/huber.png" alt="Huber + Suhner" class="sponsor-logo logo-huber">
+                <img src="patrocinadores/AMPERI.png" alt="Amperi" class="sponsor-logo">
+            </div>
+        </div>
+
+        <div class="sponsor-tier prata" data-animation="fade-in" style="transition-delay: 0.8s;">
+            <h3>PRATA</h3>
+            <div class="sponsor-grid">
+                <img src="patrocinadores/PATRONOS.png" alt="Fundo Patronos" class="sponsor-logo">
+                <img src="patrocinadores/ANHANGUERA.png" alt="Anhaguera" class="sponsor-logo">
+                <img src="patrocinadores/PAN FLIGHT.png" alt="PanFlight" class="sponsor-logo">
+                <img src="patrocinadores/LEINE LINDE.png" alt="Leine Linde" class="sponsor-logo">
+                <img src="patrocinadores/SCHAEFFLER.png" alt="Schaeffler" class="sponsor-logo">
+                <img src="patrocinadores/NVIDIA.png" alt="Nvidia" class="sponsor-logo">
+                <img src="patrocinadores/TRACTIAN.png" alt="Tractian" class="sponsor-logo">
+                <img src="patrocinadores/SBG.png" alt="SBG" class="sponsor-logo">
+                <img src="patrocinadores/STAR SU.png" alt="Star SU" class="sponsor-logo">
+                <img src="patrocinadores/A2.png" alt="A2 Marine" class="sponsor-logo">
+            </div>
+        </div>
+
+        <div class="sponsor-tier bronze" data-animation="fade-in" style="transition-delay: 1.0s;">
+            <h3>BRONZE</h3>
+            <div class="sponsor-grid">
+                <img src="patrocinadores/Texiglass.png" alt="TexiGlass" class="sponsor-logo">
+                <img src="patrocinadores/ESSS.png" alt="ESSS" class="sponsor-logo">
+                <img src="patrocinadores/SENSATA.png" alt="Sensata" class="sponsor-logo">
+                <img src="patrocinadores/ALTIUM.png" alt="Altium" class="sponsor-logo">
+                <img src="patrocinadores/OXIMIG.png" alt="Oximig" class="sponsor-logo">
+                <img src="patrocinadores/JLCPCB.png" alt="JLC PCB" class="sponsor-logo">
+                <img src="patrocinadores/ST.png" alt="ST" class="sponsor-logo">
+                <img src="patrocinadores/ORION.png" alt="Orion" class="sponsor-logo">
+                <img src="patrocinadores/MATHWORKS.png" alt="Mathworks" class="sponsor-logo">
+                <img src="patrocinadores/ECOTRON.png" alt="Ecotron" class="sponsor-logo">
+                <img src="patrocinadores/ALTAIR.png" alt="Altair" class="sponsor-logo">
+                <img src="patrocinadores/E PLAN.png" alt="EPLAN" class="sponsor-logo">
+                <img src="patrocinadores/BENDER.png" alt="Bender" class="sponsor-logo">
+                <img src="patrocinadores/TE.png" alt="TE Connectivity" class="sponsor-logo">
+                <img src="patrocinadores/FUEL TECH.png" alt="Fuel Tech" class="sponsor-logo">
+                <img src="patrocinadores/METAL CUT.png" alt="MetalCut" class="sponsor-logo">
+                <img src="patrocinadores/LINK.png" alt="Link" class="sponsor-logo">
+                <img src="patrocinadores/VTECH.png" alt="Vtech" class="sponsor-logo">
+                <img src="patrocinadores/PTC.png" alt="PTC" class="sponsor-logo">
+                <img src="patrocinadores/WILWOOD.png" alt="Wilwood" class="sponsor-logo">
+                <img src="patrocinadores/SPIROL.png" alt="Spirol" class="sponsor-logo">
+                <img src="patrocinadores/SIEMENS.png" alt="Siemens" class="sponsor-logo">
+                <img src="patrocinadores/METAL HORSE.png" alt="Metal Horse" class="sponsor-logo">
+                <img src="patrocinadores/COBREQ.png" alt="Cobreq" class="sponsor-logo">
+                <img src="patrocinadores/MARELLI.png" alt="Marelli" class="sponsor-logo">
+                <img src="patrocinadores/CISER.png" alt="Ciser" class="sponsor-logo">
+                <img src="patrocinadores/PROTEGE.png" alt="Protege" class="sponsor-logo">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://www.instagram.com/doneh_santoz/" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://www.instagram.com/levi_8708/" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <a href="#patrocinadores" id="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+    <audio id="crash-sound" src="audio/FightBack.mp3" preload="auto" autoplay loop></audio>
+    
+    <script>
+
+        // Aguarda o carregamento completo do DOM antes de executar o script.
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+
+
+            // Objeto 'App' que encapsula toda a lógica principal da interface do site.
+
+            const App = {
+
+                // Função de inicialização principal.
+
+                init() {
+                    // 1º: É OBRIGATÓRIO carregar os elementos primeiro
+                    this.cacheDOMElements(); 
+
+                    // 2º: Agora pode iniciar as funções
+                    this.initPreloader();
+                    this.initNavbar();
+                    this.initScrollAnimations();
+    
+                    // Agora a função do botão vai funcionar porque o elemento já foi carregado no passo 1
+                    this.initBackToTopButton(); 
+
+                    this.createParticles(70);
+                    this.initMetricCounters();
+                     this.initTelemetry();
+                    this.initImmersiveExperience();
+                    this.initTestimonials();
+                    this.initFAQ();
+                    this.initAudio();
+                    this.initTimelineToggle();
+
+                    window.addEventListener('beforeunload', () => {
+                        if (this.telemetryInterval) clearInterval(this.telemetryInterval);
+                        if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+                    });
+                },
+
+
+
+                // Armazena em cache os elementos do DOM usados com frequência.
+
+                cacheDOMElements() {
+
+                    this.preloader = document.getElementById('preloader');
+
+                    this.header = document.querySelector('.header');
+
+                    this.hamburger = document.querySelector('.hamburger');
+
+                    this.navMenu = document.querySelector('.nav-menu');
+
+                    this.navLinks = document.querySelectorAll('.nav-link');
+
+                    this.backToTopButton = document.getElementById('back-to-top');
+
+                    this.sections = document.querySelectorAll('section[id]');
+
+                    this.metricCards = document.querySelectorAll('.metric-card');
+
+                    this.telemetryReadouts = document.querySelectorAll('.telemetry-readout');
+
+                    this.telemetryCanvas = document.getElementById('telemetry-sparkline');
+
+                    this.telemetryCtx = this.telemetryCanvas ? this.telemetryCanvas.getContext('2d') : null;
+
+                    this.immersiveTabs = document.querySelectorAll('.immersive-tab');
+
+                    this.immersivePanels = document.querySelectorAll('.immersive-panel');
+
+                    this.playVirtualLabButtons = document.querySelectorAll('.play-virtual-lab, .immersive-cta .cta-button');
+
+                    this.virtualLabModal = document.getElementById('virtual-lab-modal');
+
+                    this.modalCloseButton = this.virtualLabModal ? this.virtualLabModal.querySelector('.modal-close') : null;
+
+                    this.testimonialSlider = document.querySelector('.testimonial-slider');
+
+                    this.testimonialCards = document.querySelectorAll('.testimonial-card');
+
+                    this.testimonialDots = document.querySelectorAll('.testimonial-dots .dot');
+
+                    this.testimonialPrev = document.querySelector('.testimonial-nav.prev');
+
+                    this.testimonialNext = document.querySelector('.testimonial-nav.next');
+                    this.crashSound = document.getElementById('crash-sound');
+
+                    this.faqItems = document.querySelectorAll('.faq-item');
+                    this.timelineToggleButton = document.getElementById('btn-ver-tudo-timeline');
+this.timelineHiddenItems = document.querySelectorAll('.item-oculto');
+                    
+                },
+
+                initAudio() {
+                    if (this.crashSound) {
+                        this.crashSound.volume = 0.25; // 0.25 = 25% | 0.5 = 50% | 1.0 = 100%
+                        
+                        // Opcional: Tentar iniciar o áudio caso o autoplay falhe
+                        this.crashSound.play().catch(error => {
+                            console.log("Autoplay bloqueado pelo navegador até interação do usuário.");
+                        });
+                    }
+                },
+
+                // Lógica para esconder o preloader após o carregamento da página.
+
+                initPreloader() {
+    // 1. Pega as referências dos novos elementos
+    if (!this.preloader) return; // Sai se o preloader não existir
+    const loadingBar = document.getElementById('loading-bar');
+    const loadingPercentage = document.getElementById('loading-percentage');
+    let progress = 0;
+    let simulationInterval = null;
+
+    // 2. Função que simula o progresso
+    const simulateProgress = () => {
+        if (progress >= 100) {
+            clearInterval(simulationInterval); // Para o intervalo
+            progress = 100;
+            // Garante que a barra e o texto mostrem 100%
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            
+            // Dispara a função de fade-out IMEDIATAMENTE
+            // Isso faz o site parecer muito mais rápido
+            fadeOutPreloader();
+            return;
+        }
+
+        // Incrementa o progresso (ajuste os valores para mais rápido/lento)
+        // Um incremento aleatório parece mais realista
+        const increment = Math.random() * 5 + 5; 
+        progress = Math.min(progress + increment, 100);
+        
+        // Atualiza a interface
+        if (loadingBar) loadingBar.style.width = progress + '%';
+        if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+    };
+
+    // 3. Função para esconder o preloader (fade-out)
+    const fadeOutPreloader = () => {
+        // Dá um pequeno tempo para o usuário ver o 100%
+        setTimeout(() => { 
+            if (!this.preloader) return;
+            this.preloader.style.opacity = '0';
+            this.preloader.style.visibility = 'hidden';
+
+            // Opcional: remove o preloader do DOM após a transição
+            setTimeout(() => {
+                this.preloader.style.display = 'none';
+            }, 800); // 800ms (mesmo tempo da transição CSS)
+        }, 400); // 400ms de delay
+    };
+
+    // 4. Inicia a simulação
+    // 50ms é um intervalo bem rápido.
+    simulationInterval = setInterval(simulateProgress, 50);
+
+    // 5. 'window.load' agora é só um backup
+    // Se a página carregar *antes* da simulação, força 100%
+    window.addEventListener('load', () => {
+        if (progress < 100) {
+            clearInterval(simulationInterval);
+            progress = 100;
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            fadeOutPreloader();
+        }
+    });
+},
+
+
+
+                // Lógica para a barra de navegação (efeito 'scrolled' e menu móvel).
+
+                initNavbar() {
+
+                    window.addEventListener('scroll', () => {
+
+                        if (this.header) {
+
+                            // Adiciona a classe 'scrolled' ao header quando a página é rolada.
+
+                            window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+
+                        }
+
+                        this.updateActiveNavLink(); // Atualiza o link ativo no menu.
+
+                    });
+
+                    if (this.hamburger && this.navMenu) {
+
+                        // Adiciona o evento de clique para abrir/fechar o menu móvel.
+
+                        this.hamburger.addEventListener('click', () => {
+
+                            this.hamburger.classList.toggle('active');
+
+                            this.navMenu.classList.toggle('active');
+
+                            document.body.style.overflow = this.navMenu.classList.contains('active') ? 'hidden' : '';
+
+                        });
+
+                    }
+
+                    // Fecha o menu móvel ao clicar em um link.
+
+                    this.navLinks.forEach(link => link.addEventListener('click', () => {
+
+                        if (!this.navMenu || !this.hamburger) return;
+
+                        this.hamburger.classList.remove('active');
+
+                        this.navMenu.classList.remove('active');
+
+                        document.body.style.overflow = '';
+
+                    }));
+
+                },
+
+
+
+                // Atualiza qual link de navegação está ativo com base na posição da rolagem.
+
+                updateActiveNavLink() {
+
+                    let currentSection = '';
+
+                    this.sections.forEach(section => {
+
+                        if (window.scrollY >= section.offsetTop - 150) {
+
+                            currentSection = section.getAttribute('id');
+
+                        }
+
+                    });
+
+                    this.navLinks.forEach(link => {
+
+                        link.classList.remove('active');
+
+                        if (currentSection && link.getAttribute('href').includes(currentSection)) {
+
+                            link.classList.add('active');
+
+                        }
+
+                    });
+
+                },
+
+
+
+                // Usa IntersectionObserver para disparar animações quando os elementos entram na tela.
+
+                initScrollAnimations() {
+
+                    const observer = new IntersectionObserver((entries, obs) => {
+
+                        entries.forEach(entry => {
+
+                            if (entry.isIntersecting) {
+
+                                entry.target.classList.add('visible');
+
+                                const animatedChildren = entry.target.querySelectorAll('[data-animation]');
+
+                                animatedChildren.forEach((child, index) => {
+
+                                    child.style.transitionDelay = `${index * 0.15}s`;
+
+                                    child.classList.add('visible');
+
+                                });
+
+                                obs.unobserve(entry.target); // Anima apenas uma vez.
+
+                            }
+
+                        });
+
+                    }, { threshold: 0.15 });
+
+
+
+                    document.querySelectorAll('section, .timeline-item').forEach(el => observer.observe(el));
+
+                },
+
+
+
+                // Mostra ou esconde o botão "voltar ao topo" com base na rolagem.
+
+                initBackToTopButton() {
+                    if (!this.backToTopButton) return;
+
+                    window.addEventListener('scroll', () => {
+                        // Se rolar mais de 300px, adiciona a classe 'show', senão remove.
+                        window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                    });
+                },
+
+
+
+                // Cria dinamicamente as partículas de fundo animadas.
+
+                createParticles(count) {
+
+                    document.querySelectorAll('.particles-bg').forEach(container => {
+
+                        for (let i = 0; i < count; i++) {
+
+                            const particle = document.createElement('div');
+
+                            particle.classList.add('particle');
+
+                            particle.style.left = `${Math.random() * 100}%`;
+
+                            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+
+                            particle.style.animationDelay = `${Math.random() * 5}s`;
+
+                            container.appendChild(particle);
+
+                        }
+
+                    });
+
+                },
+
+
+
+                // Inicia os observadores para animar os contadores de métricas.
+
+                initMetricCounters() {
+
+                    if (!this.metricCards.length) return;
+
+                    const observer = new IntersectionObserver((entries, obs) => {
+
+                        entries.forEach(entry => {
+
+                            if (entry.isIntersecting) {
+
+                                this.animateMetricCard(entry.target);
+
+                                obs.unobserve(entry.target);
+
+                            }
+
+                        });
+
+                    }, { threshold: 0.55 });
+
+                    this.metricCards.forEach(card => observer.observe(card));
+
+                },
+
+
+
+                // Anima um número de 0 até o valor alvo.
+
+                animateMetricCard(card) {
+
+                    const valueElement = card.querySelector('[data-stat-value]');
+
+                    const target = parseFloat(card.dataset.statTarget || '0');
+
+                    const suffix = card.dataset.statSuffix || '';
+
+                    const bar = card.querySelector('.metric-bar');
+
+                    if (!valueElement) return;
+
+                    const decimals = target % 1 !== 0 ? 1 : 0;
+
+                    const duration = 1600;
+
+                    const start = performance.now();
+
+                    const step = (now) => {
+
+                        const progress = Math.min((now - start) / duration, 1);
+
+                        const current = target * progress;
+
+                        valueElement.textContent = `${this.formatNumber(current, decimals)}${suffix}`;
+
+                        if (bar) bar.style.width = `${Math.min(100, progress * 100)}%`;
+
+                        if (progress < 1) {
+
+                            requestAnimationFrame(step);
+
+                        } else {
+
+                            valueElement.textContent = `${this.formatNumber(target, decimals)}${suffix}`;
+
+                        }
+
+                    };
+
+                    requestAnimationFrame(step);
+
+                },
+
+
+
+                // Formata um número para usar vírgula como separador decimal.
+
+                formatNumber(value, decimals = 0) {
+
+                    return value.toFixed(decimals).replace('.', ',');
+
+                },
+
+
+
+                // Configura e atualiza o gráfico e os dados de telemetria.
+
+                initTelemetry() {
+
+                    if (!this.telemetryCanvas) return;
+
+                    this.setupTelemetryCanvas();
+
+                    this.sparklineData = new Array(48).fill(0);
+
+                    this.telemetryConfig = {
+
+                        torque: { min: 160, max: 250, unit: ' Nm', decimals: 0 },
+
+                        temp: { min: 35, max: 58, unit: ' °C', decimals: 0 },
+
+                        soc: { min: 62, max: 100, unit: '%', decimals: 0 }
+
+                    };
+
+                    this.updateTelemetry();
+
+                    this.telemetryInterval = setInterval(() => this.updateTelemetry(), 2200); // Atualiza a cada 2.2 segundos.
+
+                    this.telemetryResizeHandler = () => {
+
+                        this.setupTelemetryCanvas();
+
+                        this.drawSparkline();
+
+                    };
+
+                    window.addEventListener('resize', this.telemetryResizeHandler);
+
+                },
+
+
+
+                // Ajusta a resolução do canvas para telas de alta densidade (Retina).
+
+                setupTelemetryCanvas() {
+
+                    if (!this.telemetryCanvas) return;
+
+                    const ratio = window.devicePixelRatio || 1;
+
+                    const cssWidth = this.telemetryCanvas.clientWidth || this.telemetryCanvas.width;
+
+                    const cssHeight = this.telemetryCanvas.clientHeight || this.telemetryCanvas.height;
+
+                    this.telemetryCanvas.width = Math.max(1, Math.round(cssWidth * ratio));
+
+                    this.telemetryCanvas.height = Math.max(1, Math.round(cssHeight * ratio));
+
+                    this.telemetryCtx = this.telemetryCanvas.getContext('2d');
+
+                    this.telemetryCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+                    this.telemetryCanvasWidth = cssWidth;
+
+                    this.telemetryCanvasHeight = cssHeight;
+
+                },
+
+
+
+                // Simula e atualiza os valores de telemetria.
+
+                updateTelemetry() {
+
+                    Object.entries(this.telemetryConfig).forEach(([key, cfg]) => {
+
+                        const range = cfg.max - cfg.min;
+
+                        const baseline = cfg.current ?? (cfg.min + cfg.max) / 2;
+
+                        const variation = (Math.random() - 0.5) * range * 0.18;
+
+                        cfg.current = this.clamp(baseline + variation, cfg.min, cfg.max);
+
+                        const readout = document.querySelector(`[data-telemetry="${key}"] .telemetry-value`);
+
+                        if (readout) {
+
+                            readout.textContent = `${this.formatNumber(cfg.current, cfg.decimals)}${cfg.unit}`;
+
+                        }
+
+                    });
+
+                    const reference = this.telemetryConfig.torque?.current ?? 0;
+
+                    this.sparklineData.push(reference);
+
+                    if (this.sparklineData.length > 60) this.sparklineData.shift();
+
+                    this.drawSparkline();
+
+                },
+
+
+
+                // Função utilitária para manter um valor dentro de um intervalo.
+
+                clamp(value, min, max) {
+
+                    return Math.min(Math.max(value, min), max);
+
+                },
+
+
+
+                // Desenha o gráfico de linha (sparkline) no canvas.
+
+                drawSparkline() {
+
+                    if (!this.telemetryCtx || !this.sparklineData.length) return;
+
+                    const ctx = this.telemetryCtx;
+
+                    const width = this.telemetryCanvasWidth || this.telemetryCanvas.width;
+
+                    const height = this.telemetryCanvasHeight || this.telemetryCanvas.height;
+
+                    ctx.clearRect(0, 0, width, height);
+
+                    const padding = 12;
+
+                    const data = this.sparklineData;
+
+                    const max = Math.max(...data);
+
+                    const min = Math.min(...data);
+
+                    const scaleX = (width - padding * 2) / Math.max(1, data.length - 1);
+
+                    const scaleY = height - padding * 2;
+
+                    ctx.beginPath();
+
+                    data.forEach((value, index) => {
+
+                        const normalized = max === min ? 0.5 : (value - min) / (max - min);
+
+                        const x = padding + index * scaleX;
+
+                        const y = height - padding - normalized * scaleY;
+
+                        if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+
+                    });
+
+                    ctx.strokeStyle = 'rgba(208, 102, 61, 0.8)';
+
+                    ctx.lineWidth = 2;
+
+                    ctx.stroke();
+
+                    ctx.lineTo(width - padding, height - padding);
+
+                    ctx.lineTo(padding, height - padding);
+
+                    ctx.closePath();
+
+                    ctx.fillStyle = 'rgba(208, 102, 61, 0.18)';
+
+                    ctx.fill();
+
+                },
+
+
+
+                // Lógica para as abas e o modal da seção de imersão.
+
+                initImmersiveExperience() {
+
+                    if (!this.immersiveTabs.length) return;
+
+                    this.immersiveTabs.forEach(tab => {
+
+                        tab.addEventListener('click', () => this.setImmersiveTab(tab));
+
+                    });
+
+                    this.playVirtualLabButtons.forEach(button => button.addEventListener('click', () => this.toggleImmersiveModal(true)));
+
+                    if (this.modalCloseButton) {
+
+                        this.modalCloseButton.addEventListener('click', () => this.toggleImmersiveModal(false));
+
+                    }
+
+                    if (this.virtualLabModal) {
+
+                        this.virtualLabModal.addEventListener('click', (event) => {
+
+                            if (event.target === this.virtualLabModal || event.target.classList.contains('modal-backdrop')) {
+
+                                this.toggleImmersiveModal(false);
+
+                            }
+
+                        });
+
+                    }
+
+                    document.addEventListener('keydown', (event) => {
+
+                        if (event.key === 'Escape' && this.virtualLabModal?.classList.contains('show')) {
+
+                            this.toggleImmersiveModal(false);
+
+                        }
+
+                    });
+
+                    const initialTab = Array.from(this.immersiveTabs).find(tab => tab.classList.contains('active')) || this.immersiveTabs[0];
+
+                    if (initialTab) this.setImmersiveTab(initialTab);
+
+                },
+
+
+
+                // Alterna a visibilidade das abas e seus painéis correspondentes.
+
+                setImmersiveTab(tab) {
+
+                    const target = tab.dataset.immersiveTarget;
+
+                    if (!target) return;
+
+                    this.immersiveTabs.forEach(btn => {
+
+                        const isActive = btn === tab;
+
+                        btn.classList.toggle('active', isActive);
+
+                        btn.setAttribute('aria-selected', String(isActive));
+
+                    });
+
+                    this.immersivePanels.forEach(panel => {
+
+                        const isActive = panel.id === `immersive-panel-${target}`;
+
+                        panel.classList.toggle('active', isActive);
+
+                        if (isActive) {
+
+                            panel.removeAttribute('hidden');
+
+                        } else {
+
+                            panel.setAttribute('hidden', 'hidden');
+
+                        }
+
+                    });
+
+                },
+
+
+
+                // Mostra ou esconde a janela modal.
+
+                toggleImmersiveModal(show) {
+
+                    if (!this.virtualLabModal) return;
+
+                    this.virtualLabModal.classList.toggle('show', show);
+
+                    this.virtualLabModal.setAttribute('aria-hidden', show ? 'false' : 'true');
+
+                },
+
+
+
+                // Lógica para o slider de depoimentos, incluindo autoplay e navegação manual.
+
+                initTestimonials() {
+
+                    if (!this.testimonialCards.length) return;
+
+                    this.currentTestimonial = 0;
+
+                    const total = this.testimonialCards.length;
+
+                    const setSlide = (index) => {
+
+                        if (index < 0) index = total - 1;
+
+                        if (index >= total) index = 0;
+
+                        this.testimonialCards.forEach((card, idx) => {
+
+                            const isActive = idx === index;
+
+                            card.classList.toggle('active', isActive);
+
+                            if (isActive) {
+
+                                card.removeAttribute('hidden');
+
+                            } else {
+
+                                card.setAttribute('hidden', 'hidden');
+
+                            }
+
+                        });
+
+                        this.testimonialDots.forEach((dot, idx) => {
+
+                            const isActive = idx === index;
+
+                            dot.classList.toggle('active', isActive);
+
+                            dot.setAttribute('aria-selected', String(isActive));
+
+                        });
+
+                        this.currentTestimonial = index;
+
+                    };
+
+                    if (this.testimonialPrev) this.testimonialPrev.addEventListener('click', () => setSlide(this.currentTestimonial - 1));
+
+                    if (this.testimonialNext) this.testimonialNext.addEventListener('click', () => setSlide(this.currentTestimonial + 1));
+
+                    this.testimonialDots.forEach(dot => {
+
+                        const index = parseInt(dot.dataset.slide, 10);
+
+                        dot.addEventListener('click', () => setSlide(index));
+
+                    });
+
+                    const restartAutoplay = () => {
+
+                        if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+
+                        this.testimonialAutoplayId = setInterval(() => setSlide(this.currentTestimonial + 1), 7000);
+
+                    };
+
+                    restartAutoplay();
+
+                    if (this.testimonialSlider) {
+
+                        this.testimonialSlider.addEventListener('mouseenter', () => {
+
+                            if (this.testimonialAutoplayId) clearInterval(this.testimonialAutoplayId);
+
+                        });
+
+                        this.testimonialSlider.addEventListener('mouseleave', restartAutoplay);
+
+                    }
+
+                    setSlide(0);
+
+                },
+
+
+
+                // Lógica para expandir e recolher as respostas no FAQ (acordeão).
+
+                initFAQ() {
+
+                    if (!this.faqItems.length) return;
+
+                    this.faqItems.forEach(item => {
+
+                        const question = item.querySelector('.faq-question');
+
+                        const answer = item.querySelector('.faq-answer');
+
+                        if (!question || !answer) return;
+
+                        question.addEventListener('click', () => {
+
+                            const expanded = question.getAttribute('aria-expanded') === 'true';
+
+                            question.setAttribute('aria-expanded', String(!expanded));
+
+                            if (expanded) {
+
+                                answer.setAttribute('hidden', 'hidden');
+
+                            } else {
+
+                                answer.removeAttribute('hidden');
+
+                            }
+
+                        });
+
+                    });
+
+                },
+                
+            initTimelineToggle() {
+            if (!this.timelineToggleButton || !this.timelineHiddenItems.length) return;
+
+            // Define o estado inicial do botão
+            this.timelineToggleButton.dataset.toggled = 'false';
+            this.timelineToggleButton.textContent = 'Ver Toda a Trajetória';
+
+            this.timelineToggleButton.addEventListener('click', (e) => {
+                e.preventDefault(); // Impede o link de pular para o topo
+                
+                const isHidden = this.timelineToggleButton.dataset.toggled === 'false';
+
+                this.timelineHiddenItems.forEach(item => {
+                    item.classList.toggle('visivel', isHidden);
+                    
+                    // Re-ativa a animação de scroll para os itens que se tornam visíveis
+                    if(isHidden) {
+                        item.classList.add('visible');
+                        // Adiciona a animação de entrada
+                        item.style.animation = 'fadeInUp 0.6s ease-out';
+                    } else {
+                        item.classList.remove('visible');
+                        item.style.animation = 'none';
+                    }
+                });
+
+                // Atualiza o texto e o estado do botão
+                if (isHidden) {
+                    this.timelineToggleButton.textContent = 'Ver Menos';
+                    this.timelineToggleButton.dataset.toggled = 'true';
+                } else {
+                    this.timelineToggleButton.textContent = 'Ver Toda a Trajetória';
+                    this.timelineToggleButton.dataset.toggled = 'false';
+                }
+            });
+        },
+                
+            };
+
+            // Objeto 'Game' que encapsula toda a lógica do mini-jogo de corrida.
+
+            const Game = {
+
+                // Função de inicialização do jogo.
+
+                init() {
+
+                    this.cacheDOMElements(); // Armazena referências aos elementos do jogo.
+
+                    if (!this.canvas || !this.ctx) return;
+
+                    this.setupCanvasScale(); // Ajusta a escala do canvas.
+
+                    this.setupInitialState(); // Define o estado inicial do jogo.
+
+                    this.bindEvents(); // Adiciona os listeners de eventos (teclado, toque).
+
+                    this.updateHighScoreDisplay(); // Mostra o recorde salvo.
+
+                },
+
+
+
+                // Armazena em cache os elementos do DOM relacionados ao jogo.
+
+                cacheDOMElements() {
+
+                    this.wrapper = document.querySelector('.game-wrapper');
+
+                    this.canvas = document.getElementById('race-canvas');
+
+                    this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+
+                    this.startButton = document.getElementById('game-button');
+
+                    this.scoreElement = document.getElementById('game-score');
+
+                    this.highscoreElement = document.getElementById('game-highscore');
+
+                    this.gameOverScreen = document.getElementById('game-over-screen');
+
+                    this.finalScoreElement = document.getElementById('final-score');
+
+                    this.crashSound = document.getElementById('crash-sound');
+
+                },
+
+
+
+                // Ajusta a resolução do canvas do jogo para telas de alta densidade.
+
+                setupCanvasScale() {
+
+                    if (!this.canvas || !this.ctx) return;
+
+                    const rect = this.canvas.getBoundingClientRect();
+
+                    const ratio = window.devicePixelRatio || 1;
+
+                    this.canvasWidth = rect.width || this.canvas.width;
+
+                    this.canvasHeight = rect.height || this.canvas.height;
+
+                    this.canvas.width = Math.max(1, Math.round(this.canvasWidth * ratio));
+
+                    this.canvas.height = Math.max(1, Math.round(this.canvasHeight * ratio));
+
+                    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+                    this.ctx.scale(ratio, ratio);
+
+                },
+
+
+
+                // Reseta todas as variáveis do jogo para o estado inicial.
+
+                setupInitialState() {
+
+                    this.score = 0;
+
+                    this.highScore = Number(localStorage.getItem('eracing_highscore') || 0);
+
+                    this.gameOver = true;
+
+                    this.animationFrameId = null;
+
+                    this.obstacles = [];
+
+                    this.roadY = 0;
+
+                    this.roadStripeHeight = 40;
+
+                    this.roadStripeGap = 30;
+
+                    this.gameSpeed = 4;
+
+                    const width = this.canvasWidth || (this.canvas ? this.canvas.width : 0);
+
+                    const height = this.canvasHeight || (this.canvas ? this.canvas.height : 0);
+
+                    this.playerCar = {
+
+                        x: width / 2 - 25, y: height - 110, width: 50, height: 80, speed: 8
+
+                    };
+
+                    this.keys = { ArrowLeft: false, ArrowRight: false };
+
+                    if (this.scoreElement) this.scoreElement.textContent = 'Pontos: 0';
+
+                    if (this.gameOverScreen) this.gameOverScreen.classList.remove('show');
+
+                    if (this.startButton) this.startButton.textContent = 'Start';
+
+                },
+
+
+
+                // Adiciona os listeners de eventos para controlar o jogo.
+
+                bindEvents() {
+
+                    if (this.startButton) {
+
+                        this.startButton.addEventListener('click', () => {
+
+                            if (this.gameOver) { this.startGame(); }
+
+                        });
+
+                    }
+
+                    this.keyDownHandler = (event) => {
+
+                        if (this.keys.hasOwnProperty(event.key)) {
+
+                            event.preventDefault(); this.keys[event.key] = true;
+
+                        }
+
+                    };
+
+                    this.keyUpHandler = (event) => {
+
+                        if (this.keys.hasOwnProperty(event.key)) {
+
+                            event.preventDefault(); this.keys[event.key] = false;
+
+                        }
+
+                    };
+
+                    window.addEventListener('keydown', this.keyDownHandler);
+
+                    window.addEventListener('keyup', this.keyUpHandler);
+
+                    if (this.canvas) {
+
+                        this.touchMoveHandler = (event) => this.handleTouchMove(event);
+
+                        this.canvas.addEventListener('touchmove', this.touchMoveHandler, { passive: false });
+
+                    }
+
+                    this.resizeHandler = () => {
+
+                        const previousWidth = this.canvasWidth;
+
+                        this.setupCanvasScale();
+
+                        if (previousWidth) {
+
+                            const ratio = this.canvasWidth / previousWidth;
+
+                            this.playerCar.x = Math.min(this.canvasWidth - 40 - this.playerCar.width, this.playerCar.x * ratio);
+
+                            this.playerCar.y = this.canvasHeight - 110;
+
+                        }
+
+                    };
+
+                    window.addEventListener('resize', this.resizeHandler);
+
+                },
+
+
+
+                // Lida com o movimento do carro através do toque na tela.
+
+                handleTouchMove(event) {
+
+                    if (this.gameOver || !this.canvas) return;
+
+                    const rect = this.canvas.getBoundingClientRect();
+
+                    const touchX = (event.touches[0].clientX - rect.left) / rect.width * this.canvasWidth;
+
+                    this.playerCar.x = Math.max(40, Math.min(touchX - this.playerCar.width / 2, this.canvasWidth - 40 - this.playerCar.width));
+
+                    event.preventDefault();
+
+                },
+
+
+
+                // Inicia um novo jogo.
+
+                startGame() {
+
+                    if (!this.gameOver) return;
+
+                    this.setupInitialState();
+
+                    this.gameOver = false;
+
+                    if (this.wrapper) this.wrapper.classList.add('running');
+
+                    if (this.gameOverScreen) this.gameOverScreen.classList.remove('show');
+
+                    if (this.startButton) this.startButton.textContent = 'Stop';
+
+                    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+
+                    this.gameLoop();
+
+                },
+
+
+
+                // Termina o jogo atual.
+
+                endGame() {
+
+                    if (this.gameOver) return;
+
+                    this.gameOver = true;
+
+                    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+
+                    if (this.startButton) this.startButton.textContent = 'Restart';
+
+                    if (this.wrapper) {
+
+                        this.wrapper.classList.remove('running');
+
+                        this.wrapper.classList.add('crash');
+
+                        setTimeout(() => this.wrapper && this.wrapper.classList.remove('crash'), 400);
+
+                    }
+
+                    if (this.crashSound && typeof this.crashSound.play === 'function') {
+
+                        try { this.crashSound.currentTime = 0; this.crashSound.play(); } catch (err) { }
+
+                    }
+
+                    if (this.gameOverScreen) this.gameOverScreen.classList.add('show');
+
+                    if (this.finalScoreElement) this.finalScoreElement.textContent = `Pontuação: ${this.score}`;
+
+                    if (this.score > this.highScore) {
+
+                        this.highScore = this.score;
+
+                        localStorage.setItem('eracing_highscore', String(this.highScore));
+
+                        this.updateHighScoreDisplay();
+
+                    }
+
+                },
+
+
+
+                // Atualiza a exibição do recorde na interface.
+
+                updateHighScoreDisplay() {
+
+                    if (this.highscoreElement) {
+
+                        this.highscoreElement.textContent = `Recorde: ${this.highScore}`;
+
+                    }
+
+                },
+
+
+
+                // Desenha a estrada e as faixas.
+
+                drawRoad() {
+
+                    if (!this.ctx) return;
+
+                    const w = this.canvasWidth; const h = this.canvasHeight;
+
+                    this.ctx.fillStyle = '#837c7a'; this.ctx.fillRect(0, 0, w, h);
+
+                    this.ctx.fillStyle = '#151515'; this.ctx.fillRect(0, 0, 40, h); this.ctx.fillRect(w - 40, 0, 40, h);
+
+                    this.ctx.fillStyle = '#ffdd00';
+
+                    let stripeY = -this.roadStripeHeight + (this.roadY % (this.roadStripeHeight + this.roadStripeGap));
+
+                    const stripeX = w / 2 - 5;
+
+                    while (stripeY < h) {
+
+                        this.ctx.fillRect(stripeX, stripeY, 10, this.roadStripeHeight);
+
+                        stripeY += this.roadStripeHeight + this.roadStripeGap;
+
+                    }
+
+                },
+
+
+
+                // Desenha um carro (jogador ou obstáculo) no canvas.
+
+                drawCar(x, y, w, h, color1 = '#d0663d', color2 = '#d0663d') {
+
+                    if (!this.ctx) return;
+
+                    const gradient = this.ctx.createLinearGradient(x, y, x + w, y + h);
+
+                    gradient.addColorStop(0, color1); gradient.addColorStop(1, color2);
+
+                    this.ctx.fillStyle = gradient; this.ctx.fillRect(x, y, w, h);
+
+                    this.ctx.fillStyle = '#151515';
+
+                    this.ctx.fillRect(x + w * 0.2, y + h * 0.12, w * 0.6, h * 0.28);
+
+                    this.ctx.fillRect(x + w * 0.22, y + h * 0.55, w * 0.56, h * 0.25);
+
+                },
+
+
+
+                // O loop principal do jogo, que é chamado a cada quadro de animação.
+
+                gameLoop() {
+
+                    if (this.gameOver) return;
+
+                    const w = this.canvasWidth; const h = this.canvasHeight;
+
+                    if (this.ctx) this.ctx.clearRect(0, 0, w, h);
+
+                    this.roadY = (this.roadY + this.gameSpeed) % (this.roadStripeHeight + this.roadStripeGap);
+
+                    this.drawRoad();
+
+                    if (this.keys.ArrowLeft) this.playerCar.x = Math.max(40, this.playerCar.x - this.playerCar.speed);
+
+                    if (this.keys.ArrowRight) this.playerCar.x = Math.min(w - 40 - this.playerCar.width, this.playerCar.x + this.playerCar.speed);
+
+                    this.drawCar(this.playerCar.x, this.playerCar.y, this.playerCar.width, this.playerCar.height, '#d0663d', '#d0663d');
+
+                    if (Math.random() < 0.05 && this.obstacles.length < 5) {
+
+                        const laneMin = 40; const laneMax = w - 40 - 50;
+
+                        this.obstacles.push({
+
+                            x: Math.random() * (laneMax - laneMin) + laneMin, y: -80, width: 50, height: 80, speed: Math.random() * 2 + this.gameSpeed / 2
+
+                        });
+
+                    }
+
+                    for (let i = this.obstacles.length - 1; i >= 0; i--) {
+
+                        const obs = this.obstacles[i]; obs.y += obs.speed;
+
+                        this.drawCar(obs.x, obs.y, obs.width, obs.height, '#837c7a', '#837c7a');
+
+                        const collide = this.playerCar.x < obs.x + obs.width && this.playerCar.x + this.playerCar.width > obs.x && this.playerCar.y < obs.y + obs.height && this.playerCar.y + this.playerCar.height > obs.y;
+
+                        if (collide) { this.endGame(); break; }
+
+                        if (obs.y > h) {
+
+                            this.obstacles.splice(i, 1); this.score += 10;
+
+                        }
+
+                    }
+
+                    this.gameSpeed += 0.0035; // Aumenta a dificuldade gradualmente.
+
+                    if (this.scoreElement) this.scoreElement.textContent = `Pontos: ${this.score}`;
+
+                    this.animationFrameId = requestAnimationFrame(() => this.gameLoop());
+
+                }
+
+            };
+
+
+
+            // Inicia a aplicação principal e o jogo.
+
+            App.init();
+
+            Game.init();
+
+        });
+
+    </script>
+</body>
+</html>
