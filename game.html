@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+    <meta name="description" content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+    <meta name="keywords" content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+    <link rel="icon" href="imgss/image.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <style>
+        /* --- Variáveis Globais --- */
+        :root {
+            --cor-preto-principal: #1D1F21;
+            --cor-preto-secundario: #1D1F21;
+            --cor-preto-card: #1D1F21;
+            --cor-laranja-destaque: #DD663F;
+            --cor-laranja-hover: #DD663F;
+            --cor-laranja-neon: #FC5E01;
+            --cor-amarelo-neon: #FC5E01;
+            --cor-branco-texto: #F3EDDD;
+            --cor-cinza-texto: #c9c3c2;
+            --cor-borda-sutil: #431c10;
+            --fonte-titulo: 'Titillium Web', sans-serif;
+            --fonte-corpo: 'Titillium Web', sans-serif;
+            --glow-shadow: 0 0 15px rgba(221, 102, 63);
+            --glow-shadow-intense: 0 0 25px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Estilos Base --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--cor-preto-principal);
+            color: var(--cor-branco-texto);
+            font-family: var(--fonte-titulo);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        
+        /* --- H2 Principal --- */
+        h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+            line-height: 1.2;  
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            width: 0px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--cor-laranja-destaque), transparent);
+            box-shadow: 0 0 20px var(--cor-laranja-destaque);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        section.visible h2::after { width: 200px; }
+        
+        p { color: var(--cor-cinza-texto); margin-bottom: 20px; font-size: 1.1rem; }
+        a { color: var(--cor-laranja-destaque); text-decoration: none; transition: var(--transition-fast); }
+        a:hover { color: var(--cor-laranja-hover); text-shadow: 0 0 10px var(--cor-laranja-hover); }
+        
+        section { padding: 120px 0; border-bottom: 1px solid var(--cor-borda-sutil); overflow: hidden; position: relative; }
+        .particles-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; opacity: 0.3; }
+        .particle { position: absolute; width: 2px; height: 2px; background: var(--cor-laranja-destaque); border-radius: 50%; animation: float-particle 10s linear infinite; }
+        @keyframes float-particle { 0%{transform:translateY(100vh) translateX(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-100vh) translateX(100px);opacity:0} }
+        [data-animation] { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
+        [data-animation="fade-in"] { transform: translateY(40px); }
+        .visible[data-animation] { opacity: 1; transform: translate(0, 0) scale(1); }
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #151515; z-index: 9999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: opacity 0.8s ease, visibility 0.8s ease; opacity: 1; visibility: visible;
+        }
+        .loading-logo { margin-bottom: 30px; }
+        .loading-logo img { animation: pulse-logo 1.5s ease-in-out infinite; }
+        @keyframes pulse-logo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } }
+        .loading-bar-container { width: 80%; max-width: 300px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+        #loading-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); border-radius: 4px; transition: width 0.2s ease-out; }
+        #loading-percentage { font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--cor-laranja-destaque); letter-spacing: 2px; }
+
+        /* --- Header/Nav --- */
+        .header { background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7)); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; transition: all var(--transition-medium); backdrop-filter: blur(15px) saturate(180%); -webkit-backdrop-filter: blur(15px) saturate(180%); border-bottom: 2px solid transparent; height: 90px; }
+        .header.scrolled { background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95)); height: 75px; border-bottom-color: var(--cor-laranja-destaque); box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 5%; gap: 2rem; }
+        .logo { height: 55px; transition: all var(--transition-fast); filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.5)); }
+        .header.scrolled .logo { height: 50px; }
+        .logo:hover { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5)); }
+        .nav-menu { list-style: none; display: flex; gap: 30px; }
+        .nav-link { color: var(--cor-branco-texto); text-decoration: none; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1rem; position: relative; padding: 8px 0; transition: color var(--transition-fast); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 3px; background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); bottom: -8px; left: 50%; transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 0 10px var(--cor-laranja-destaque); }
+        .nav-link:hover, .nav-link.active { color: var(--cor-laranja-destaque); text-shadow: 0 0 10px rgba(208, 102, 61, 0.8); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; z-index: 1002; }
+        .bar { display: block; width: 28px; height: 3px; margin: 6px auto; transition: all var(--transition-medium); background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); border-radius: 2px; box-shadow: 0 0 5px var(--cor-laranja-destaque); }
+        
+        /* --- Footer --- */
+        .footer { background-color: #151515; text-align: center; padding: 50px 20px; border-top: 4px solid var(--cor-laranja-destaque); box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3); }
+        .social-links a { color: var(--cor-branco-texto); font-size: 2rem; margin: 0 20px; display: inline-block; transition: all var(--transition-fast); }
+        .social-links a:hover { color: var(--cor-laranja-destaque); transform: translateY(-8px) scale(1.2); text-shadow: var(--glow-shadow); }
+        .footer p { margin-top: 30px; }
+        
+        #back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon)); color: #fbfbfb; width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; font-size: 1.8rem; opacity: 0; visibility: hidden; transition: all var(--transition-fast); z-index: 999; border: 2px solid var(--cor-amarelo-neon); }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: scale(1.15) rotate(360deg); box-shadow: var(--glow-shadow-intense); }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 2.2rem; }
+            section { padding: 80px 0; }
+            .nav-menu { position: fixed; left: -100%; top: 0; height: 100vh; gap: 0; flex-direction: column; background-color: rgba(21,21,21,0.95); backdrop-filter: blur(15px); width: 100%; text-align: center; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1); z-index: 1001; justify-content: center; }
+            .nav-menu.active { left: 0; }
+            .nav-item { padding: 20px 0; width: 100%; }
+            .hamburger { display: block; }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        }
+
+        /* --- PÁGINA DO JOGO --- */
+        #game-section {
+            padding-top: 150px; min-height: 100vh; display: flex;
+            flex-direction: column; align-items: center; justify-content: center; border-bottom: none;
+        }
+        #game-section h2 {
+            font-size: 3.5rem; text-align: center; margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            text-transform: uppercase; letter-spacing: 4px; filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+        }
+        #game-section h2::after { display: none; }
+        .game-header { text-align: center; width: 100%; margin-bottom: 30px; }
+        #game-section p { text-align: center; max-width: 450px; margin: 0 auto 30px; color: var(--cor-cinza-texto); font-size: 1.1rem; }
+        
+        .game-wrapper {
+            width: 100%; max-width: 410px; aspect-ratio: 3 / 4; position: relative; margin: auto;
+            border-radius: 16px; overflow: hidden; border: 4px solid var(--cor-laranja-destaque);
+            box-shadow: var(--glow-shadow-intense), 0 10px 40px rgba(0,0,0,0.5); background: #2E7D32;
+        }
+        #race-canvas { width: 100%; height: 100%; display: block; }
+        
+        .game-ui {
+            position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between;
+            align-items: center; font-family: var(--fonte-titulo); font-size: 1.2rem; color: #fff;
+            text-shadow: 0 3px 6px #000, 0 0 10px rgba(221, 102, 63, 0.5); z-index: 5; transition: var(--transition-fast);
+        }
+        .game-ui.hidden { opacity: 0; visibility: hidden; }
+        .score-display { background: rgba(0,0,0,0.7); padding: 10px 16px; border-radius: 8px; border: 2px solid var(--cor-laranja-destaque); font-weight: 700; }
+        .game-button {
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon)); border: none; padding: 10px 20px;
+            border-radius: 8px; color: #fff; font-family: var(--fonte-titulo); font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(221, 102, 63, 0.4); transition: all 0.3s ease; text-transform: uppercase;
+        }
+        .game-button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(221, 102, 63, 0.6); }
+        
+        .game-start-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center;
+            z-index: 10; transition: var(--transition-fast); opacity: 1; visibility: visible; cursor: pointer;
+        }
+        .game-start-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .game-start-screen h2 {
+            font-size: 2.8rem; color: var(--cor-laranja-neon); text-shadow: 0 0 30px var(--cor-laranja-neon);
+            -webkit-text-fill-color: var(--cor-laranja-neon); margin-bottom: 20px; animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .game-start-screen p { font-size: 1.3rem; color: var(--cor-cinza-texto); margin-bottom: 0; }
+        
+        .game-over-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center;
+            opacity: 0; visibility: hidden; transition: var(--transition-fast); z-index: 9; cursor: pointer;
+        }
+        .game-over-screen.show { opacity: 1; visibility: visible; }
+        .game-over-screen h2 { font-size: 3.5rem; color: #E53935; text-shadow: 0 0 30px #E53935; -webkit-text-fill-color: #E53935; margin-bottom: 20px; }
+        #final-score { font-size: 1.8rem; margin-bottom: 30px; color: var(--cor-laranja-neon); font-weight: 700; }
+        
+        @media (max-width: 768px) {
+            #game-section h2 { font-size: 2.5rem; }
+            .game-wrapper { max-width: 95%; }
+            .game-ui { font-size: 1rem; }
+        }
+
+        /* --- ESTILOS DOS CRÉDITOS (RODAPÉ) --- */
+
+        .credits {
+            margin-top: 15px;
+            font-size: 0.85rem; /* Um pouco menor que o texto padrão para ficar sutil */
+            color: var(--cor-cinza-texto); /* Usa a cor cinza do seu tema */
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        /* O Link dos Nomes */
+        .dev-link {
+            color: var(--cor-cinza-texto); /* Começa cinza (oculto) */
+            text-decoration: none;
+            font-weight: 700; /* Negrito para destacar levemente */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        /* Efeito Hover (Quando passa o mouse) */
+        .dev-link:hover {
+            color: var(--cor-laranja-destaque); /* Vira laranja */
+            text-shadow: 0 0 10px rgba(221, 102, 63, 0.6); /* Brilho neon */
+            cursor: pointer;
+        }
+
+        /* Sublinhado animado que aparece no hover */
+        .dev-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--cor-laranja-destaque);
+            transition: width 0.3s ease;
+        }
+
+        .dev-link:hover::after {
+            width: 100%;
+        }
+
+        /* Estilo do separador "| DevOps" */
+        .division-tag {
+            font-size: 0.8rem;
+            color: #666; /* Um cinza mais escuro para dar menos destaque que os nomes */
+            margin-left: 5px;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loading-logo">
+            <img src="imgss/image.png" alt="Logo E-Racing" height="70">
+        </div>
+        <div class="loading-bar-container">
+            <div id="loading-bar"></div>
+        </div>
+        <div id="loading-percentage">0%</div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home">
+                <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+                <li class="nav-item"><a href="historia.html" class="nav-link">Trajetória</a></li>
+                <li class="nav-item"><a href="equipe.html" class="nav-link">Equipe</a></li>
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+                <li class="nav-item"><a href="explore.html" class="nav-link active">Explore o Carro</a></li>
+                <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+                <li class="nav-item"><a href="index.html#patrocinadores" class="nav-link">Patrocinadores</a></li>
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+                <li class="nav-item"><a href="index.html#contato" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="game-section">
+             <div class="particles-bg"></div> <div class="container">
+                <div class="game-header" data-animation="fade-in">
+                    <h2>Simulator</h2>
+                    <p style="transition-delay: 0.2s;">
+                        Desvie dos cones e marque a maior pontuação! Use as setas do teclado ou deslize o dedo na tela.
+                    </p>
+                </div>
+
+                <div class="game-wrapper" data-animation="fade-in" style="transition-delay: 0.4s;">
+                    <canvas id="race-canvas"></canvas>
+                    
+                    <div id="game-start-screen" class="game-start-screen">
+                        <h2>Simulator</h2>
+                        <p>Toque para começar</p>
+                    </div>
+
+                    <div class="game-ui">
+                        <div class="score-display" id="game-score">Pontos: 0</div>
+                        <div class="score-display" id="game-highscore">Recorde: 0</div>
+                        <button id="game-button" class="game-button">Start</button>
+                    </div>
+                    
+                    <div id="game-over-screen" class="game-over-screen">
+                        <h2>GAME OVER</h2>
+                        <div id="final-score">Pontuação: 0</div>
+                        <p style="color: var(--cor-cinza-texto);">Clique ou tecle TAB/ENTER para Recomeçar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://github.com/gideonesantos-tech" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://github.com/RafaelLevi8708" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <a href="#game-section" id="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+    
+    <audio id="crash-sound" src="audio/Dangerous.mp3" preload="auto" autoplay loop></audio>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            /* --- Objeto App (Controla o site) --- */
+            const App = {
+                init() {
+                    this.cacheDOMElements();
+                    this.initPreloader();
+                    this.initNavbar();
+                    this.initScrollAnimations();
+                    this.initBackToTopButton();
+                    this.createParticles(70);
+                    Game.init();
+                    this.initAudio();  
+                },
+                cacheDOMElements() {
+                    this.preloader = document.getElementById('preloader');
+                    this.header = document.querySelector('.header');
+                    this.hamburger = document.querySelector('.hamburger');
+                    this.navMenu = document.querySelector('.nav-menu');
+                    this.navLinks = document.querySelectorAll('.nav-link');
+                    this.backToTopButton = document.getElementById('back-to-top');
+                    this.crashSound = document.getElementById('crash-sound');
+                },
+
+                initAudio() {
+                    if (this.crashSound) {
+                        this.crashSound.volume = 0.25; // 0.25 = 25% | 0.5 = 50% | 1.0 = 100%
+                        
+                        // Opcional: Tentar iniciar o áudio caso o autoplay falhe
+                        this.crashSound.play().catch(error => {
+                            console.log("Autoplay bloqueado pelo navegador até interação do usuário.");
+                        });
+                    }
+                },
+
+                initPreloader() {
+                    const loadingBar = document.getElementById('loading-bar');
+                    const loadingPercentage = document.getElementById('loading-percentage');
+                    let progress = 0;
+                    let simulationInterval = null;
+
+                    const simulateProgress = () => {
+                        if (progress >= 100) {
+                            clearInterval(simulationInterval);
+                            progress = 100;
+                            if (loadingBar) loadingBar.style.width = '100%';
+                            if (loadingPercentage) loadingPercentage.textContent = '100%';
+                            fadeOutPreloader();
+                            return;
+                        }
+                        const increment = Math.random() * 5 + 5; 
+                        progress = Math.min(progress + increment, 100);
+                        if (loadingBar) loadingBar.style.width = progress + '%';
+                        if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+                    };
+
+                    const fadeOutPreloader = () => {
+                        setTimeout(() => { 
+                            if (!this.preloader) return;
+                            this.preloader.style.opacity = '0';
+                            this.preloader.style.visibility = 'hidden';
+                            setTimeout(() => { this.preloader.style.display = 'none'; }, 800);
+                        }, 400);
+                    };
+                    simulationInterval = setInterval(simulateProgress, 50);
+                    window.addEventListener('load', () => {
+                        if (progress < 100) {
+                            clearInterval(simulationInterval);
+                            progress = 100;
+                            if (loadingBar) loadingBar.style.width = '100%';
+                            if (loadingPercentage) loadingPercentage.textContent = '100%';
+                            fadeOutPreloader();
+                        }
+                    });
+                },
+                initNavbar() {
+                    window.addEventListener('scroll', () => {
+                        if (this.header) window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+                    });
+                    if (this.hamburger && this.navMenu) {
+                        this.hamburger.addEventListener('click', () => {
+                            this.hamburger.classList.toggle('active');
+                            this.navMenu.classList.toggle('active');
+                            document.body.style.overflow = this.navMenu.classList.contains('active') ? 'hidden' : '';
+                        });
+                    }
+                    this.navLinks.forEach(link => link.addEventListener('click', () => {
+                        if (!this.navMenu || !this.hamburger) return;
+                        this.hamburger.classList.remove('active');
+                        this.navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }));
+                },
+                initScrollAnimations() {
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                const animatedChildren = entry.target.querySelectorAll('[data-animation]');
+                                animatedChildren.forEach((child, index) => {
+                                    child.style.transitionDelay = `${index * 0.15}s`;
+                                    child.classList.add('visible');
+                                });
+                                obs.unobserve(entry.target); 
+                            }
+                        });
+                    }, { threshold: 0.15 });
+                    document.querySelectorAll('section, [data-animation]').forEach(el => observer.observe(el));
+                },
+                initBackToTopButton() {
+                    if (!this.backToTopButton) return;
+                    window.addEventListener('scroll', () => {
+                        window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                    });
+                },
+                createParticles(count) {
+                    document.querySelectorAll('.particles-bg').forEach(container => {
+                        for (let i = 0; i < count; i++) {
+                            const particle = document.createElement('div');
+                            particle.classList.add('particle');
+                            particle.style.left = `${Math.random() * 100}%`;
+                            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                            particle.style.animationDelay = `${Math.random() * 5}s`;
+                            container.appendChild(particle);
+                        }
+                    });
+                }
+            };
+
+            /* --- Objeto Game (Otimizado) --- */
+            const Game = {
+                init() {
+                    this.cacheDOMElements();
+                    if (!this.canvas || !this.ctx) return;
+                    this.setupCanvasScale();
+                    this.setupInitialState();
+                    this.bindEvents();
+                    this.updateHighScoreDisplay();
+                },
+
+                cacheDOMElements() {
+                    this.wrapper = document.querySelector('.game-wrapper');
+                    this.canvas = document.getElementById('race-canvas');
+                    this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+                    this.startButton = document.getElementById('game-button');
+                    this.scoreElement = document.getElementById('game-score');
+                    this.highscoreElement = document.getElementById('game-highscore');
+                    this.gameOverScreen = document.getElementById('game-over-screen');
+                    this.finalScoreElement = document.getElementById('final-score');
+                    this.gameUI = document.querySelector('.game-ui');
+                    this.startScreen = document.getElementById('game-start-screen');
+                },
+
+                setupCanvasScale() {
+                    if (!this.canvas || !this.ctx) return;
+                    const rect = this.canvas.getBoundingClientRect();
+                    const ratio = window.devicePixelRatio || 1;
+                    this.canvasWidth = rect.width;
+                    this.canvasHeight = rect.height;
+                    this.canvas.width = Math.max(1, Math.round(this.canvasWidth * ratio));
+                    this.canvas.height = Math.max(1, Math.round(this.canvasHeight * ratio));
+                    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+                    this.ctx.scale(ratio, ratio);
+                },
+
+                setupInitialState() {
+                    this.score = 0;
+                    this.highScore = Number(localStorage.getItem('eracing_highscore') || 0);
+                    this.gameOver = true;
+                    this.animationFrameId = null;
+                    this.obstacles = [];
+                    this.birds = [];
+                    this.trees = [];
+                    this.roadY = 0;
+                    this.roadStripeHeight = 40;
+                    this.roadStripeGap = 30;
+                    this.gameSpeed = 4;
+                    this.carColors = ['#D32F2F', '#7B1FA2', '#FFC107', '#0097A7', '#FFFFFF', '#6D4C41', '#558B2F'];
+                    this.minObstacleDistance = 150;
+
+                    // --- CONFIGURAÇÃO DA IMAGEM ---
+                    this.playerCarImage = new Image();
+                    
+                    // 1. Defina o caminho aqui (certifique-se que o arquivo existe na pasta imgss)
+                    // IMPORTANTE: Letras maiúsculas e minúsculas fazem diferença!
+                    // Se o arquivo é "Carro.PNG", não escreva "carro.png".
+                    this.playerCarImage.src = 'imgss/carro2d.png'; 
+
+                    // 2. Avisos para ajudar a encontrar o erro (olhe no Console do F12)
+                    this.playerCarImage.onload = () => {
+                        console.log("SUCESSO: A imagem do carro foi carregada corretamente!");
+                    };
+                    this.playerCarImage.onerror = () => {
+                        console.error("ERRO: Não foi possível encontrar a imagem em: " + this.playerCarImage.src);
+                        console.log("DICA: Verifique se o nome do arquivo está correto e se está dentro da pasta 'imgss'.");
+                    };
+                    // -----------------------------
+
+                    const width = this.canvasWidth;
+                    const height = this.canvasHeight;
+                    
+                    this.playerCar = {
+                        x: width / 2 - 25,
+                        y: height - 110,
+                        width: 60,  // Largura do carro
+                        height: 100, // Altura do carro
+                        speed: 8
+                    };
+                    this.keys = { ArrowLeft: false, ArrowRight: false };
+
+                    if (this.scoreElement) this.scoreElement.textContent = 'Pontos: 0';
+                    if (this.gameOverScreen) this.gameOverScreen.classList.remove('show');
+                    if (this.gameUI) this.gameUI.classList.add('hidden');
+                    if (this.startScreen) this.startScreen.classList.remove('hidden');
+                },
+
+                bindEvents() {
+                    // Restart com Clique
+                    if (this.startScreen) this.startScreen.addEventListener('click', () => { if (this.gameOver) this.startGame(); });
+                    if (this.startButton) this.startButton.addEventListener('click', () => { this.gameOver ? this.startGame() : this.endGame(); });
+                    if (this.gameOverScreen) this.gameOverScreen.addEventListener('click', () => { if (this.gameOver) this.startGame(); });
+
+                    // Controles
+                    window.addEventListener('keydown', (event) => {
+                        if (this.keys.hasOwnProperty(event.key)) {
+                            event.preventDefault();
+                            this.keys[event.key] = true;
+                        }
+                        // Restart com Teclado (Tab, Enter, Space)
+                        if (this.gameOver && ['Tab', 'Enter', ' '].includes(event.key)) {
+                            event.preventDefault();
+                            this.startGame();
+                        }
+                    });
+                    window.addEventListener('keyup', (event) => {
+                        if (this.keys.hasOwnProperty(event.key)) {
+                            event.preventDefault();
+                            this.keys[event.key] = false;
+                        }
+                    });
+
+                    // Touch
+                    if (this.canvas) {
+                        this.canvas.addEventListener('touchmove', (event) => {
+                            if (this.gameOver || !this.canvas) return;
+                            const rect = this.canvas.getBoundingClientRect();
+                            const touchX = (event.touches[0].clientX - rect.left) / rect.width * this.canvasWidth;
+                            this.playerCar.x = Math.max(50, Math.min(touchX - this.playerCar.width / 2, this.canvasWidth - 50 - this.playerCar.width));
+                            event.preventDefault();
+                        }, { passive: false });
+                    }
+
+                    // Resize
+                    window.addEventListener('resize', () => {
+                        const previousWidth = this.canvasWidth;
+                        this.setupCanvasScale();
+                        if (previousWidth) {
+                            const ratio = this.canvasWidth / previousWidth;
+                            this.playerCar.x = Math.max(50, Math.min(this.canvasWidth - 50 - this.playerCar.width, this.playerCar.x * ratio));
+                            this.playerCar.y = this.canvasHeight - 110;
+                        }
+                    });
+                },
+
+                startGame() {
+                    if (!this.gameOver) return;
+                    this.setupInitialState();
+                    this.gameOver = false;
+                    
+                    if (this.wrapper) this.wrapper.classList.add('running');
+                    if (this.gameOverScreen) this.gameOverScreen.classList.remove('show');
+                    if (this.startScreen) this.startScreen.classList.add('hidden');
+                    if (this.gameUI) this.gameUI.classList.remove('hidden');
+                    if (this.startButton) this.startButton.textContent = 'Stop';
+                    
+                    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+                    this.gameLoop();
+                },
+
+                endGame() {
+                    if (this.gameOver) return;
+                    this.gameOver = true;
+                    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+                    if (this.startButton) this.startButton.textContent = 'Restart';
+                    if (this.gameOverScreen) this.gameOverScreen.classList.add('show');
+                    if (this.finalScoreElement) this.finalScoreElement.textContent = `Pontuação: ${this.score}`;
+                    
+                    if (this.score > this.highScore) {
+                        this.highScore = this.score;
+                        localStorage.setItem('eracing_highscore', String(this.highScore));
+                        this.updateHighScoreDisplay();
+                    }
+                },
+
+                updateHighScoreDisplay() {
+                    if (this.highscoreElement) this.highscoreElement.textContent = `Recorde: ${this.highScore}`;
+                },
+
+                // --- Desenhistas ---
+
+                drawRoad() {
+                    if (!this.ctx) return;
+                    const w = this.canvasWidth;
+                    const h = this.canvasHeight;
+                    
+                    // Grama
+                    const grassGradient = this.ctx.createLinearGradient(0, 0, 0, h);
+                    grassGradient.addColorStop(0, '#2E7D32');
+                    grassGradient.addColorStop(1, '#1B5E20');
+                    this.ctx.fillStyle = grassGradient;
+                    this.ctx.fillRect(0, 0, w, h);
+                    
+                    // Asfalto
+                    const roadGradient = this.ctx.createLinearGradient(40, 0, w - 40, 0);
+                    roadGradient.addColorStop(0, '#424242');
+                    roadGradient.addColorStop(0.5, '#303030');
+                    roadGradient.addColorStop(1, '#424242');
+                    this.ctx.fillStyle = roadGradient;
+                    this.ctx.fillRect(40, 0, w - 80, h);
+                    
+                    // Zebras (Curbs)
+                    const curbSegmentHeight = 20;
+                    let curbY = -curbSegmentHeight + (this.roadY % (curbSegmentHeight * 2));
+                    while (curbY < h) {
+                        this.ctx.fillStyle = '#F5F5F5'; // Branco
+                        this.ctx.fillRect(40, curbY, 10, curbSegmentHeight);
+                        this.ctx.fillRect(w - 50, curbY, 10, curbSegmentHeight);
+                        this.ctx.fillStyle = '#D32F2F'; // Vermelho
+                        this.ctx.fillRect(40, curbY + curbSegmentHeight, 10, curbSegmentHeight);
+                        this.ctx.fillRect(w - 50, curbY + curbSegmentHeight, 10, curbSegmentHeight);
+                        curbY += curbSegmentHeight * 2;
+                    }
+                    
+                    // Linha Central
+                    this.ctx.fillStyle = '#FFFFFF';
+                    let stripeY = -this.roadStripeHeight + (this.roadY % (this.roadStripeHeight + this.roadStripeGap));
+                    while (stripeY < h) {
+                        this.ctx.fillRect(w / 2 - 5, stripeY, 10, this.roadStripeHeight);
+                        stripeY += this.roadStripeHeight + this.roadStripeGap;
+                    }
+                },
+
+                drawTree(x, y, scale) {
+                    // Desenha uma árvore simples (pinheiro)
+                    this.ctx.save();
+                    this.ctx.translate(x, y);
+                    this.ctx.scale(scale, scale);
+                    
+                    // Tronco
+                    this.ctx.fillStyle = '#3E2723';
+                    this.ctx.fillRect(-5, 0, 10, 15);
+                    
+                    // Folhas (Triângulos)
+                    this.ctx.fillStyle = '#1B5E20';
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, -40);
+                    this.ctx.lineTo(15, -10);
+                    this.ctx.lineTo(-15, -10);
+                    this.ctx.fill();
+                    
+                    this.ctx.fillStyle = '#2E7D32';
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, -25);
+                    this.ctx.lineTo(12, -5);
+                    this.ctx.lineTo(-12, -5);
+                    this.ctx.fill();
+                    
+                    this.ctx.restore();
+                },
+
+                drawCar(x, y, w, h, color1, color2, isPlayer) {
+                    // Se for o Jogador E a imagem já tiver carregado no navegador
+                    if (isPlayer && this.playerCarImage && this.playerCarImage.complete) {
+                        this.ctx.save();
+                        
+                        // Desenha a sombra da imagem (opcional, dá um efeito 3D)
+                        this.ctx.shadowColor = "rgba(0,0,0,0.5)";
+                        this.ctx.shadowBlur = 10;
+                        this.ctx.shadowOffsetX = 0;
+                        this.ctx.shadowOffsetY = 5;
+
+                        // Desenha a imagem
+                        this.ctx.drawImage(this.playerCarImage, x, y, w, h);
+                        
+                        this.ctx.restore();
+                    } 
+                    else {
+                        // --- CÓDIGO ANTIGO (Mantido para os inimigos ou caso a imagem falhe) ---
+                        this.ctx.save();
+                        // Sombra
+                        this.ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+                        this.ctx.fillRect(x + 5, y + h, w - 10, 8);
+                        
+                        // Corpo
+                        const gradient = this.ctx.createLinearGradient(x, y, x + w, y + h);
+                        gradient.addColorStop(0, color1);
+                        gradient.addColorStop(1, color2);
+                        this.ctx.fillStyle = gradient;
+                        this.ctx.fillRect(x, y, w, h);
+                        
+                        // Cabine
+                        this.ctx.fillStyle = 'rgba(21, 21, 21, 0.8)';
+                        this.ctx.fillRect(x + w * 0.2, y + h * 0.15, w * 0.6, h * 0.3);
+                        
+                        // Detalhes (Aileron/Rodas simples)
+                        this.ctx.fillStyle = isPlayer ? '#FFD700' : '#151515';
+                        this.ctx.fillRect(x + w * 0.1, y + 5, w * 0.8, 5);
+                        
+                        // Rodas
+                        this.ctx.fillStyle = '#111';
+                        this.ctx.fillRect(x - 2, y + h * 0.15, 4, 15);
+                        this.ctx.fillRect(x + w - 2, y + h * 0.15, 4, 15);
+                        this.ctx.fillRect(x - 2, y + h * 0.7, 4, 15);
+                        this.ctx.fillRect(x + w - 2, y + h * 0.7, 4, 15);
+                        
+                        this.ctx.restore();
+                    }
+                },
+
+                drawBird(x, y, wingPosition) {
+                    this.ctx.save();
+                    this.ctx.translate(x, y);
+                    this.ctx.fillStyle = '#37474F';
+                    this.ctx.beginPath();
+                    this.ctx.ellipse(0, 0, 8, 4, 0, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    
+                    this.ctx.strokeStyle = '#263238';
+                    this.ctx.lineWidth = 2;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, 0);
+                    this.ctx.quadraticCurveTo(-10, -wingPosition, -15, -2 - wingPosition);
+                    this.ctx.stroke();
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, 0);
+                    this.ctx.quadraticCurveTo(10, -wingPosition, 15, -2 - wingPosition);
+                    this.ctx.stroke();
+                    this.ctx.restore();
+                },
+
+                // --- Lógica do Jogo ---
+
+                gameLoop() {
+                    if (this.gameOver) return;
+                    const w = this.canvasWidth;
+                    const h = this.canvasHeight;
+                    this.ctx.clearRect(0, 0, w, h);
+                    
+                    this.roadY = (this.roadY + this.gameSpeed) % (this.roadStripeHeight + this.roadStripeGap);
+                    this.drawRoad();
+
+                    // --- Lógica das Árvores (Novo) ---
+                    if (Math.random() < 0.05) { // Chance de gerar árvore
+                        const side = Math.random() > 0.5 ? 'left' : 'right';
+                        const scale = 0.5 + Math.random() * 0.8;
+                        this.trees.push({
+                            x: side === 'left' ? Math.random() * 30 : w - Math.random() * 30,
+                            y: -50,
+                            scale: scale,
+                            speed: this.gameSpeed // Árvores movem na velocidade da pista
+                        });
+                    }
+                    // Atualiza e desenha árvores
+                    for (let i = this.trees.length - 1; i >= 0; i--) {
+                        const tree = this.trees[i];
+                        tree.y += tree.speed;
+                        this.drawTree(tree.x, tree.y, tree.scale);
+                        if (tree.y > h + 50) this.trees.splice(i, 1);
+                    }
+                    
+                    // Movimento do Jogador
+                    if (this.keys.ArrowLeft) this.playerCar.x = Math.max(50, this.playerCar.x - this.playerCar.speed);
+                    if (this.keys.ArrowRight) this.playerCar.x = Math.min(w - 50 - this.playerCar.width, this.playerCar.x + this.playerCar.speed);
+                    this.drawCar(this.playerCar.x, this.playerCar.y, this.playerCar.width, this.playerCar.height, '#1E88E5', '#0D47A1', true);
+                    
+                    // Obstáculos
+                    if (Math.random() < 0.04 && this.obstacles.length < 5) {
+                        const laneMin = 55;
+                        const laneMax = w - 55 - 50;
+                        const newX = Math.random() * (laneMax - laneMin) + laneMin;
+                        const newY = -80;
+                        
+                        // Verifica distância para não spawnar em cima
+                        let canSpawn = true;
+                        for(let obs of this.obstacles) {
+                             if (Math.abs(newY - obs.y) < 120) canSpawn = false;
+                        }
+
+                        if (canSpawn) {
+                            const color = this.carColors[Math.floor(Math.random() * this.carColors.length)];
+                            this.obstacles.push({
+                                x: newX, y: newY, width: 50, height: 80,
+                                speed: this.gameSpeed, color1: color, color2: this.darkenColor(color, 0.3)
+                            });
+                        }
+                    }
+                    
+                    for (let i = this.obstacles.length - 1; i >= 0; i--) {
+                        const obs = this.obstacles[i];
+                        obs.y += obs.speed; // Carros inimigos seguem o fluxo
+                        
+                        // Ajuste de velocidade se baterem um no outro
+                        for (let j = i - 1; j >= 0; j--) {
+                            const other = this.obstacles[j];
+                            if (Math.abs(obs.y - other.y) < 90 && Math.abs(obs.x - other.x) < 60) obs.speed = other.speed * 0.9;
+                        }
+
+                        this.drawCar(obs.x, obs.y, obs.width, obs.height, obs.color1, obs.color2, false);
+                        
+                        // Colisão (Hitbox Reduzida para ser mais justo)
+                        const padding = 8; 
+                        const collide = 
+                            this.playerCar.x + padding < obs.x + obs.width - padding &&
+                            this.playerCar.x + this.playerCar.width - padding > obs.x + padding &&
+                            this.playerCar.y + padding < obs.y + obs.height - padding &&
+                            this.playerCar.y + this.playerCar.height - padding > obs.y + padding;
+                        
+                        if (collide) {
+                            this.endGame();
+                            return; // Sai do loop imediatamente
+                        }
+                        
+                        if (obs.y > h) {
+                            this.obstacles.splice(i, 1);
+                            this.score += 10;
+                        }
+                    }
+                    
+                    // Pássaros
+                    if (Math.random() < 0.005) {
+                        this.birds.push({ x: -30, y: Math.random() * (h / 3), speedX: Math.random() * 2 + 2, wingPhase: 0 });
+                    }
+                    for (let i = this.birds.length - 1; i >= 0; i--) {
+                        const bird = this.birds[i];
+                        bird.x += bird.speedX;
+                        bird.wingPhase += 0.2;
+                        this.drawBird(bird.x, bird.y, Math.sin(bird.wingPhase) * 8);
+                        if (bird.x > w + 30) this.birds.splice(i, 1);
+                    }
+                    
+                    this.gameSpeed += 0.002; // Aceleração progressiva
+                    if (this.scoreElement) this.scoreElement.textContent = `Pontos: ${this.score}`;
+                    this.animationFrameId = requestAnimationFrame(() => this.gameLoop());
+                },
+
+                darkenColor(color, factor) {
+                    const hex = color.replace('#', '');
+                    const r = Math.max(0, parseInt(hex.substr(0, 2), 16) * (1 - factor));
+                    const g = Math.max(0, parseInt(hex.substr(2, 2), 16) * (1 - factor));
+                    const b = Math.max(0, parseInt(hex.substr(4, 2), 16) * (1 - factor));
+                    return `#${Math.round(r).toString(16).padStart(2, '0')}${Math.round(g).toString(16).padStart(2, '0')}${Math.round(b).toString(16).padStart(2, '0')}`;
+                }
+            };
+
+            App.init();
+        });
+    </script>
+    
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+    
+</body>
+</html>

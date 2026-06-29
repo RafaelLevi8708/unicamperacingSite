@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+
+    <meta name="description"
+        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+
+    <meta name="keywords"
+        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+
+    <link rel="icon" href="imgss/image.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <style>
+        :root {
+            --cor-preto-principal: #1D1F21;
+            --cor-preto-secundario: #1D1F21;
+            --cor-preto-card: #1D1F21;
+            --cor-laranja-destaque: #DD663F;
+            --cor-laranja-hover: #DD663F;
+            --cor-laranja-neon: #FC5E01;
+            --cor-amarelo-neon: #FC5E01;
+            --cor-branco-texto: #F3EDDD;
+            --cor-cinza-texto: #c9c3c2;
+            --cor-borda-sutil: #431c10;
+            --fonte-titulo: 'Titillium Web', sans-serif;
+            --fonte-corpo: 'Titillium Web', sans-serif;
+            --glow-shadow: 0 0 30px rgba(221, 102, 63);
+            --glow-shadow-intense: 0 0 50px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--cor-preto-principal);
+            color: var(--cor-branco-texto);
+            font-family: var(--fonte-corpo);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 700; margin-bottom: 20px; }
+        h1 { 
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5));
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 60px rgba(208, 102, 61, 0.6)); }
+        }
+        h2 { 
+            font-size: 3.5rem; 
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+        }
+        h2::after { 
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            width: 0px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--cor-laranja-destaque), transparent);
+            box-shadow: 0 0 20px var(--cor-laranja-destaque);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        section.visible h2::after { width: 200px; }
+        
+        h3 { font-size: 2rem; color: var(--cor-laranja-destaque); text-transform: uppercase; letter-spacing: 2px; }
+        h4 { font-size: 1.4rem; text-transform: uppercase; }
+        p { color: var(--cor-cinza-texto); margin-bottom: 20px; font-size: 1.1rem; }
+        a { color: var(--cor-laranja-destaque); text-decoration: none; transition: var(--transition-fast); }
+        a:hover { color: var(--cor-laranja-hover); text-shadow: 0 0 10px var(--cor-laranja-hover); }
+        
+        section { padding: 120px 0; border-bottom: 1px solid var(--cor-borda-sutil); overflow: hidden; position: relative; }
+        #noticias {
+            padding-top: 180px;
+            min-height: 100vh;
+        }
+
+        .particles-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; opacity: 0.3; }
+        .particle { position: absolute; width: 2px; height: 2px; background: var(--cor-laranja-destaque); border-radius: 50%; animation: float-particle 10s linear infinite; }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        [data-animation] { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
+        [data-animation="fade-in"] { transform: translateY(40px); }
+        .visible[data-animation] { opacity: 1; transform: translate(0, 0) scale(1); }
+
+        .cta-button { 
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon)); 
+            color: var(--cor-branco-texto); 
+            padding: 18px 50px;
+            text-decoration: none; 
+            font-family: var(--fonte-titulo); 
+            font-weight: 700; 
+            border-radius: 50px;
+            transition: all var(--transition-fast); 
+            font-size: 1.2rem; 
+            border: 2px solid transparent;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(208, 102, 61, 0.4);
+        }
+        .cta-button::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(251, 251, 251, 0.3); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .cta-button:hover::before { width: 300px; height: 300px; }
+        .cta-button:hover { transform: translateY(-5px) scale(1.05); box-shadow: var(--glow-shadow-intense); border-color: var(--cor-amarelo-neon); }
+
+        /* --- Tela de Carregamento (Preloader) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Um fundo sólido escuro é mais profissional */
+    background: #151515; 
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Transição de fade-out quando sumir */
+    transition: opacity 0.8s ease, visibility 0.8s ease; 
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-logo {
+    margin-bottom: 30px;
+}
+
+.loading-logo img {
+    /* Animação suave de pulsação no logo */
+    animation: pulse-logo 1.5s ease-in-out infinite;
+}
+
+/* Animação de pulsação suave para o logo */
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Container da barra de progresso (o trilho) */
+.loading-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background: #333; /* Cor do trilho */
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Barra de progresso interna (a que cresce) */
+#loading-bar {
+    width: 0%; /* Começa em 0% */
+    height: 100%;
+    /* Usa as cores do seu site para a barra */
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 4px;
+    /* Transição suave para o crescimento da barra */
+    transition: width 0.2s ease-out; 
+}
+
+/* Texto da porcentagem */
+#loading-percentage {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-laranja-destaque);
+    letter-spacing: 2px;
+}
+/* --- Fim dos estilos do Preloader --- */
+
+        .header { background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7)); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; transition: all var(--transition-medium); backdrop-filter: blur(15px) saturate(180%); -webkit-backdrop-filter: blur(15px) saturate(180%); border-bottom: 2px solid transparent; height: 90px; }
+        .header.scrolled { background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95)); height: 75px; border-bottom-color: var(--cor-laranja-destaque); box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3); }
+        .navbar { 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 5%;
+            gap: 2rem;
+        }
+        .logo { height: 55px; transition: all var(--transition-fast); filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.5)); }
+        .header.scrolled .logo { height: 50px; }
+        .logo:hover { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5)); }
+        .nav-menu { list-style: none; display: flex; gap: 30px; }
+        .nav-link { color: var(--cor-branco-texto); text-decoration: none; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1rem; position: relative; padding: 8px 0; transition: color var(--transition-fast); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 3px; background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); bottom: -8px; left: 50%; transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 0 10px var(--cor-laranja-destaque); }
+        .nav-link:hover, .nav-link.active { color: var(--cor-laranja-destaque); text-shadow: 0 0 10px rgba(208, 102, 61, 0.8); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; z-index: 1002; }
+        .bar { display: block; width: 28px; height: 3px; margin: 6px auto; transition: all var(--transition-medium); background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); border-radius: 2px; box-shadow: 0 0 5px var(--cor-laranja-destaque); }
+
+        #noticias { background-color: var(--cor-preto-principal); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .news-card { background: linear-gradient(var(--cor-preto-card), #151515); border-radius: 15px; overflow: hidden; border: 2px solid var(--cor-borda-sutil); transition: all var(--transition-fast); display: flex; flex-direction: column; }
+        .news-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(208, 102, 61, 0.4); border-color: var(--cor-laranja-destaque); }
+        .news-card.hidden { display: none; }
+        .news-image { height: 220px; overflow: hidden; }
+        .news-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .news-card:hover .news-image img { transform: scale(1.1) rotate(2deg); }
+        .news-content { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+        .read-more { margin-top: auto; font-family: var(--fonte-titulo); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        .botao-ver-mais-container {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px 0;
+        }
+        
+        .btn-ver-mais {
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon), var(--cor-amarelo-neon));
+            background-size: 200% 200%;
+            color: var(--cor-branco-texto);
+            padding: 22px 60px;
+            text-decoration: none;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all var(--transition-fast);
+            font-size: 1.3rem;
+            border: 3px solid var(--cor-laranja-destaque);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 40px rgba(208, 102, 61, 0.6),
+                        0 0 30px rgba(252, 94, 1, 0.4),
+                        inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: gradient-shift 3s ease infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .btn-ver-mais::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .btn-ver-mais:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .btn-ver-mais:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 15px 60px rgba(208, 102, 61, 0.9),
+                        0 0 50px rgba(252, 94, 1, 0.7),
+                        0 0 80px rgba(255, 221, 0, 0.4),
+                        inset 0 0 30px rgba(255, 255, 255, 0.2);
+            border-color: var(--cor-amarelo-neon);
+            letter-spacing: 4px;
+        }
+        
+        .btn-ver-mais:active {
+            transform: translateY(-4px) scale(1.05);
+        }
+        
+        .btn-ver-mais i {
+            font-size: 1.4rem;
+            transition: transform 0.4s ease;
+        }
+        
+        .btn-ver-mais:hover i {
+            transform: translateX(8px) scale(1.2);
+            animation: pulse-icon 1s ease infinite;
+        }
+        
+        @keyframes pulse-icon {
+            0%, 100% { transform: translateX(8px) scale(1.2); }
+            50% { transform: translateX(12px) scale(1.3); }
+        }
+        
+        .footer { background-color: #151515; text-align: center; padding: 50px 20px; border-top: 4px solid var(--cor-laranja-destaque); box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3); }
+        .social-links a { color: var(--cor-branco-texto); font-size: 2rem; margin: 0 20px; display: inline-block; transition: all var(--transition-fast); }
+        .social-links a:hover { color: var(--cor-laranja-destaque); transform: translateY(-8px) scale(1.2); text-shadow: var(--glow-shadow); }
+        .footer p { margin-top: 30px; }
+        
+        #back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon)); color: #fbfbfb; width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; font-size: 1.8rem; opacity: 0; visibility: hidden; transition: all var(--transition-fast); z-index: 999; border: 2px solid var(--cor-amarelo-neon); }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: scale(1.15) rotate(360deg); box-shadow: var(--glow-shadow-intense); }
+
+        @media (max-width: 992px) { 
+            h1 { font-size: 4rem; letter-spacing: 4px; } h2 { font-size: 2.8rem; }
+            #noticias { padding-top: 150px; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; letter-spacing: 2px; } h2 { font-size: 2.2rem; } 
+            section { padding: 80px 0; }
+            #noticias { padding-top: 120px; }
+            .nav-menu { position: fixed; left: -100%; top: 0; height: 100vh; gap: 0; flex-direction: column; background-color: rgba(21,21,21,0.95); backdrop-filter: blur(15px); width: 100%; text-align: center; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1); z-index: 1001; justify-content: center; }
+            .nav-menu.active { left: 0; } 
+            .nav-item { padding: 20px 0; width: 100%; }
+            .hamburger { display: block; }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+            .btn-ver-mais {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        .botao-ver-mais-container {
+            grid-column: 1 / -1; /* Isso faz o botão ocupar TODAS as colunas do grid */
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px 0;
+            width: 100%; /* Garante largura total */
+            display: flex; /* Flexbox ajuda a centralizar */
+            justify-content: center; /* Centraliza horizontalmente */
+        }
+
+        /* --- ESTILOS DOS CRÉDITOS (RODAPÉ) --- */
+
+        .credits {
+            margin-top: 15px;
+            font-size: 0.85rem; /* Um pouco menor que o texto padrão para ficar sutil */
+            color: var(--cor-cinza-texto); /* Usa a cor cinza do seu tema */
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        /* O Link dos Nomes */
+        .dev-link {
+            color: var(--cor-cinza-texto); /* Começa cinza (oculto) */
+            text-decoration: none;
+            font-weight: 700; /* Negrito para destacar levemente */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        /* Efeito Hover (Quando passa o mouse) */
+        .dev-link:hover {
+            color: var(--cor-laranja-destaque); /* Vira laranja */
+            text-shadow: 0 0 10px rgba(221, 102, 63, 0.6); /* Brilho neon */
+            cursor: pointer;
+        }
+
+        /* Sublinhado animado que aparece no hover */
+        .dev-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--cor-laranja-destaque);
+            transition: width 0.3s ease;
+        }
+
+        .dev-link:hover::after {
+            width: 100%;
+        }
+
+        /* Estilo do separador "| DevOps" */
+        .division-tag {
+            font-size: 0.8rem;
+            color: #666; /* Um cinza mais escuro para dar menos destaque que os nomes */
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+    <div class="loading-logo">
+        <img src="imgss/image.png" alt="Logo E-Racing" height="70">
+    </div>
+    <div class="loading-bar-container">
+        <div id="loading-bar"></div>
+    </div>
+    <div id="loading-percentage">0%</div>
+</div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home">
+                <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+            </a>
+            <ul class="nav-menu">
+
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+
+                <li class="nav-item"><a href="index.html#historia" class="nav-link">Trajetória</a></li>
+                
+                <li class="nav-item"><a href="equipe.html" class="nav-link">Equipe</a></li>
+
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+
+                <li class="nav-item"><a href="explore.html" class="nav-link">Explore o Carro</a></li>
+
+                <li class="nav-item"><a href="noticias.html" class="nav-link active">Notícias</a></li>
+
+                <li class="nav-item"><a href="patrocinadores.html" class="nav-link">Patrocinadores</a></li>
+
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+
+                <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+
+            </ul>
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="noticias">
+            <div class="particles-bg"></div>
+            <div class="container">
+                <h2 data-animation="fade-in">Últimas Notícias</h2>
+                <div class="news-grid">
+
+                    <div class="news-card" data-animation="fade-in" style="transition-delay: 0.2s;">
+                        <div class="news-image"><img src="noticias/imgs_not_site/boasvindas.png" alt="Pódio"></div>
+                        <div class="news-content">
+                            <h4>Bem-Vindos ao Nosso Site!</h4>
+                            <p>Após dois anos dedicados exclusivamente aos protótipos, o site da Unicamp E-Racing está de volta, totalmente renovado e com detalhes técnicos de todas as nossas divisões.</p>
+                            <a href="noticias/boasvinda_site.html" class="read-more">Leia Mais &rarr;</a>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-animation="fade-in" style="transition-delay: 0.2s;">
+                        <div class="news-image"><img src="noticias/imgs_not_site/rollout_1_2026.JPG" alt="Pódio"></div>
+                        <div class="news-content">
+                            <h4>O ROLLOUT: E-2026 É LANÇADO!</h4>
+                            <p>Após três anos, a Unicamp E-Racing retomou sua maior tradição. No dia 12 de junho, celebramos o lançamento oficial do nosso novo protótipo em um evento marcante, que contou com ativações de parceiros e uma palestra exclusiva com a pilota Regina Calderoni. O momento coroou o trabalho, a resiliência e a paixão de toda a nossa equipe.</p>
+                            <a href="noticias/rollout_2026.html" class="read-more">Leia Mais &rarr;</a>
+                        </div>
+                    </div>
+                    
+                
+                <div class="botao-ver-mais-container">
+                    <button class="btn-ver-mais" id="btnVerMais">
+                        Ver Todas as Notícias
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://github.com/gideonesantos-tech" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://github.com/RafaelLevi8708" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <a href="#noticias" id="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+    
+    <audio id="crash-sound" src="audio/Statement.mp3" preload="auto" autoplay loop></audio>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        const App = {
+            init() {
+                this.cacheDOMElements();
+                this.initPreloader();
+                this.initNavbar();
+                this.initScrollAnimations();
+                this.initBackToTopButton();
+                this.createParticles(70);
+                this.initVerMaisButton();
+                this.initAudio();
+            },
+
+            cacheDOMElements() {
+                this.preloader = document.getElementById('preloader');
+                this.header = document.querySelector('.header');
+                this.hamburger = document.querySelector('.hamburger');
+                this.navMenu = document.querySelector('.nav-menu');
+                this.navLinks = document.querySelectorAll('.nav-link');
+                this.backToTopButton = document.getElementById('back-to-top');
+                this.sections = document.querySelectorAll('section[id]');
+                this.btnVerMais = document.getElementById('btnVerMais');
+                this.newsCards = document.querySelectorAll('.news-card');
+                this.crashSound = document.getElementById('crash-sound');
+            },
+
+            initAudio() {
+                    if (this.crashSound) {
+                        this.crashSound.volume = 0.25; // 0.25 = 25% | 0.5 = 50% | 1.0 = 100%
+                        
+                        // Opcional: Tentar iniciar o áudio caso o autoplay falhe
+                        this.crashSound.play().catch(error => {
+                            console.log("Autoplay bloqueado pelo navegador até interação do usuário.");
+                        });
+                    }
+                },
+
+            initPreloader() {
+    // 1. Pega as referências dos novos elementos
+    if (!this.preloader) return; // Sai se o preloader não existir
+    const loadingBar = document.getElementById('loading-bar');
+    const loadingPercentage = document.getElementById('loading-percentage');
+    let progress = 0;
+    let simulationInterval = null;
+
+    // 2. Função que simula o progresso
+    const simulateProgress = () => {
+        if (progress >= 100) {
+            clearInterval(simulationInterval); // Para o intervalo
+            progress = 100;
+            // Garante que a barra e o texto mostrem 100%
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            
+            // Dispara a função de fade-out IMEDIATAMENTE
+            // Isso faz o site parecer muito mais rápido
+            fadeOutPreloader();
+            return;
+        }
+
+        // Incrementa o progresso (ajuste os valores para mais rápido/lento)
+        // Um incremento aleatório parece mais realista
+        const increment = Math.random() * 5 + 5; 
+        progress = Math.min(progress + increment, 100);
+        
+        // Atualiza a interface
+        if (loadingBar) loadingBar.style.width = progress + '%';
+        if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+    };
+
+    // 3. Função para esconder o preloader (fade-out)
+    const fadeOutPreloader = () => {
+        // Dá um pequeno tempo para o usuário ver o 100%
+        setTimeout(() => { 
+            if (!this.preloader) return;
+            this.preloader.style.opacity = '0';
+            this.preloader.style.visibility = 'hidden';
+
+            // Opcional: remove o preloader do DOM após a transição
+            setTimeout(() => {
+                this.preloader.style.display = 'none';
+            }, 800); // 800ms (mesmo tempo da transição CSS)
+        }, 400); // 400ms de delay
+    };
+
+    // 4. Inicia a simulação
+    // 50ms é um intervalo bem rápido.
+    simulationInterval = setInterval(simulateProgress, 50);
+
+    // 5. 'window.load' agora é só um backup
+    // Se a página carregar *antes* da simulação, força 100%
+    window.addEventListener('load', () => {
+        if (progress < 100) {
+            clearInterval(simulationInterval);
+            progress = 100;
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            fadeOutPreloader();
+        }
+    });
+},
+
+            initNavbar() {
+                window.addEventListener('scroll', () => {
+                    if (this.header) {
+                        window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+                    }
+                    this.updateActiveNavLink(); 
+                });
+                if (this.hamburger && this.navMenu) {
+                    this.hamburger.addEventListener('click', () => {
+                        this.hamburger.classList.toggle('active');
+                        this.navMenu.classList.toggle('active');
+                        document.body.style.overflow = this.navMenu.classList.contains('active') ? 'hidden' : '';
+                    });
+                }
+                this.navLinks.forEach(link => link.addEventListener('click', () => {
+                    if (!this.navMenu || !this.hamburger) return;
+                    if (link.getAttribute('href').startsWith('#')) {
+                        this.hamburger.classList.remove('active');
+                        this.navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }));
+            },
+
+            updateActiveNavLink() {
+                let currentSection = 'noticias';
+                this.sections.forEach(section => {
+                    if (window.scrollY >= section.offsetTop - 150) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                this.navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (currentSection && link.getAttribute('href').includes(currentSection)) {
+                        link.classList.add('active');
+                    }
+                });
+            },
+
+            initScrollAnimations() {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const animatedChildren = entry.target.querySelectorAll('[data-animation]');
+                            animatedChildren.forEach((child, index) => {
+                                if (!child.style.transitionDelay) {
+                                    child.style.transitionDelay = `${index * 0.15}s`;
+                                }
+                                child.classList.add('visible');
+                            });
+                            obs.unobserve(entry.target); 
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                document.querySelectorAll('section, .news-card').forEach(el => observer.observe(el));
+            },
+
+            initBackToTopButton() {
+                if (!this.backToTopButton) return;
+                window.addEventListener('scroll', () => {
+                    window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                });
+            },
+
+            createParticles(count) {
+                document.querySelectorAll('.particles-bg').forEach(container => {
+                    for (let i = 0; i < count; i++) {
+                        const particle = document.createElement('div');
+                        particle.classList.add('particle');
+                        particle.style.left = `${Math.random() * 100}%`;
+                        particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                        particle.style.animationDelay = `${Math.random() * 5}s`;
+                        container.appendChild(particle);
+                    }
+                });
+            },
+
+            initVerMaisButton() {
+                if (!this.btnVerMais) return;
+                
+                let mostrandoTodas = false;
+                
+                this.btnVerMais.addEventListener('click', () => {
+                    mostrandoTodas = !mostrandoTodas;
+                    
+                    this.newsCards.forEach(card => {
+                        if (card.classList.contains('hidden')) {
+                            card.classList.remove('hidden');
+                        }
+                    });
+                    
+                    if (mostrandoTodas) {
+                        this.btnVerMais.innerHTML = 'Ver Menos <i class="fas fa-arrow-up"></i>';
+                        
+                        // Scroll suave para as novas notícias
+                        setTimeout(() => {
+                            const primeiraNovaNoticia = this.newsCards[6];
+                            if (primeiraNovaNoticia) {
+                                primeiraNovaNoticia.scrollIntoView({ 
+                                    behavior: 'smooth', 
+                                    block: 'center' 
+                                });
+                            }
+                        }, 100);
+                    } else {
+                        this.btnVerMais.innerHTML = 'Ver Todas as Notícias <i class="fas fa-arrow-right"></i>';
+                        
+                        // Esconde as notícias extras
+                        this.newsCards.forEach((card, index) => {
+                            if (index >= 6) {
+                                card.classList.add('hidden');
+                            }
+                        });
+                        
+                        // Scroll de volta para o topo das notícias
+                        document.getElementById('noticias').scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }
+                });
+            }
+        };
+
+        App.init();
+    });
+    </script>
+    
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+    
+</body>
+</html>

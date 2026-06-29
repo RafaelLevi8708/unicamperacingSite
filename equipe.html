@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Racing | Formula Student Team of the University of Campinas</title>
+
+    <meta name="description"
+        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+
+    <meta name="keywords"
+        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
+
+    <link rel="icon" href="imgss/image.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <style>
+        /* --- Estilos da Timeline (copiados) --- */
+        .item-oculto { display: none; }
+        .item-oculto.visivel { display: block; animation: fadeInUp 0.6s ease-out; }
+        .timeline-ver-tudo-container { text-align: center; margin-top: 40px; width: 100%; position: relative; z-index: 3; }
+        
+        /* --- Variáveis Globais (copiadas) --- */
+        :root {
+            --cor-preto-principal: #1D1F21;
+            --cor-preto-secundario: #1D1F21;
+            --cor-preto-card: #1D1F21;
+            --cor-laranja-destaque: #DD663F;
+            --cor-laranja-hover: #DD663F;
+            --cor-laranja-neon: #FC5E01;
+            --cor-amarelo-neon: #FC5E01;
+            --cor-branco-texto: #F3EDDD;
+            --cor-cinza-texto: #c9c3c2;
+            --cor-borda-sutil: #431c10;
+            --fonte-titulo: 'Titillium Web', sans-serif;
+            --fonte-corpo: 'Titillium Web', sans-serif;
+            --glow-shadow: 0 0 15px rgba(221, 102, 63);
+            --glow-shadow-intense: 0 0 25px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Estilos Base (copiados) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--cor-preto-principal);
+            color: var(--cor-branco-texto);
+            font-family: var(--fonte-corpo);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 700; margin-bottom: 20px; }
+        h1 { /* ... (estilos h1) ... */ }
+        @keyframes glow-pulse { /* ... (estilos glow-pulse) ... */ }
+        h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+            line-height: 1.2; /* Correção que fizemos */
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            width: 0px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--cor-laranja-destaque), transparent);
+            box-shadow: 0 0 20px var(--cor-laranja-destaque);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        section.visible h2::after { width: 200px; }
+        h3 { font-size: 2rem; color: var(--cor-laranja-destaque); text-transform: uppercase; letter-spacing: 2px; }
+        h4 { font-size: 1.4rem; text-transform: uppercase; }
+        p { color: var(--cor-cinza-texto); margin-bottom: 20px; font-size: 1.1rem; }
+        a { color: var(--cor-laranja-destaque); text-decoration: none; transition: var(--transition-fast); }
+        a:hover { color: var(--cor-laranja-hover); text-shadow: 0 0 10px var(--cor-laranja-hover); }
+        section { padding: 120px 0; border-bottom: 1px solid var(--cor-borda-sutil); overflow: hidden; position: relative; }
+        .particles-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; opacity: 0.3; }
+        .particle { position: absolute; width: 2px; height: 2px; background: var(--cor-laranja-destaque); border-radius: 50%; animation: float-particle 10s linear infinite; }
+        @keyframes float-particle { /* ... (estilos float-particle) ... */ }
+        [data-animation] { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
+        [data-animation="fade-in"] { transform: translateY(40px); }
+        [data-animation="slide-in-left"] { transform: translateX(-80px); }
+        [data-animation="slide-in-right"] { transform: translateX(80px); }
+        [data-animation="zoom-in"] { transform: scale(0.8); }
+        .visible[data-animation] { opacity: 1; transform: translate(0, 0) scale(1); }
+        .cta-button { /* ... (estilos cta-button) ... */ }
+        .cta-button::before { /* ... (estilos cta-button::before) ... */ }
+        .cta-button:hover::before { /* ... (estilos cta-button:hover::before) ... */ }
+        .cta-button:hover { /* ... (estilos cta-button:hover) ... */ }
+
+        /* --- Tela de Carregamento (Preloader) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Um fundo sólido escuro é mais profissional */
+    background: #151515; 
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Transição de fade-out quando sumir */
+    transition: opacity 0.8s ease, visibility 0.8s ease; 
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-logo {
+    margin-bottom: 30px;
+}
+
+.loading-logo img {
+    /* Animação suave de pulsação no logo */
+    animation: pulse-logo 1.5s ease-in-out infinite;
+}
+
+/* Animação de pulsação suave para o logo */
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Container da barra de progresso (o trilho) */
+.loading-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background: #333; /* Cor do trilho */
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Barra de progresso interna (a que cresce) */
+#loading-bar {
+    width: 0%; /* Começa em 0% */
+    height: 100%;
+    /* Usa as cores do seu site para a barra */
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 4px;
+    /* Transição suave para o crescimento da barra */
+    transition: width 0.2s ease-out; 
+}
+
+/* Texto da porcentagem */
+#loading-percentage {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-laranja-destaque);
+    letter-spacing: 2px;
+}
+/* --- Fim dos estilos do Preloader --- */
+
+        /* --- Header/Nav (copiado) --- */
+        .header { background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7)); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; transition: all var(--transition-medium); backdrop-filter: blur(15px) saturate(180%); -webkit-backdrop-filter: blur(15px) saturate(180%); border-bottom: 2px solid transparent; height: 90px; }
+        .header.scrolled { background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95)); height: 75px; border-bottom-color: var(--cor-laranja-destaque); box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 5%; gap: 2rem; }
+        .logo { height: 55px; transition: all var(--transition-fast); filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.5)); }
+        .header.scrolled .logo { height: 50px; }
+        .logo:hover { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5)); }
+        .nav-menu { list-style: none; display: flex; gap: 30px; }
+        .nav-link { color: var(--cor-branco-texto); text-decoration: none; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1rem; position: relative; padding: 8px 0; transition: color var(--transition-fast); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 3px; background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); bottom: -8px; left: 50%; transform: translateX(-50%); transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 0 10px var(--cor-laranja-destaque); }
+        .nav-link:hover, .nav-link.active { color: var(--cor-laranja-destaque); text-shadow: 0 0 10px rgba(208, 102, 61, 0.8); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; z-index: 1002; }
+        .bar { display: block; width: 28px; height: 3px; margin: 6px auto; transition: all var(--transition-medium); background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon)); border-radius: 2px; box-shadow: 0 0 5px var(--cor-laranja-destaque); }
+        
+        /* --- Estilos da Seção Equipe (copiados) --- */
+        #equipe {
+            background-color: var(--cor-preto-principal);
+        }
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        .team-member {
+            width: 280px;
+            text-align: center;
+            padding: 25px;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(var(--cor-preto-card), #151515);
+            border: 2px solid transparent;
+        }
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(208, 102, 61, 0.4);
+            border-color: var(--cor-laranja-destaque);
+        }
+        .member-photo-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        .member-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--cor-laranja-destaque);
+            transition: all var(--transition-fast);
+            box-shadow: 0 0 30px rgba(208, 102, 61, 0.6);
+        }
+        .team-member:hover .member-photo {
+            transform: scale(1.08);
+            box-shadow: var(--glow-shadow-intense);
+        }
+        .member-name {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .member-role {
+            color: var(--cor-amarelo-neon);
+            font-family: var(--fonte-titulo);
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .division-title {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0; 
+            margin: 80px 0 40px 0;
+            background: linear-gradient(var(--cor-preto-secundario), transparent);
+            position: relative; 
+        }
+        .division-title::before,
+        .division-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%); 
+            width: 60%; 
+            max-width: 700px; 
+            height: 2px;
+            background: var(--cor-laranja-destaque);
+            box-shadow: 0 0 10px var(--cor-laranja-destaque); 
+        }
+        .division-title::before { top: 0; }
+        .division-title::after { bottom: 0; }
+
+        /* --- Footer (copiado) --- */
+        .footer { background-color: #151515; text-align: center; padding: 50px 20px; border-top: 4px solid var(--cor-laranja-destaque); box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3); }
+        .social-links a { color: var(--cor-branco-texto); font-size: 2rem; margin: 0 20px; display: inline-block; transition: all var(--transition-fast); }
+        .social-links a:hover { color: var(--cor-laranja-destaque); transform: translateY(-8px) scale(1.2); text-shadow: var(--glow-shadow); }
+        .footer p { margin-top: 30px; }
+        
+        /* --- Back to Top (copiado) --- */
+        #back-to-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon)); color: #fbfbfb; width: 55px; height: 55px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; font-size: 1.8rem; opacity: 0; visibility: hidden; transition: all var(--transition-fast); z-index: 999; border: 2px solid var(--cor-amarelo-neon); }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: scale(1.15) rotate(360deg); box-shadow: var(--glow-shadow-intense); }
+
+        /* --- Animações (copiadas) --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Media Queries (copiadas) --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 4rem; letter-spacing: 4px; }
+            h2 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; letter-spacing: 2px; }
+            h2 { font-size: 2.2rem; }
+            section { padding: 80px 0; }
+            .nav-menu { position: fixed; left: -100%; top: 0; height: 100vh; gap: 0; flex-direction: column; background-color: rgba(21,21,21,0.95); backdrop-filter: blur(15px); width: 100%; text-align: center; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1); z-index: 1001; justify-content: center; }
+            .nav-menu.active { left: 0; }
+            .nav-item { padding: 20px 0; width: 100%; }
+            .hamburger { display: block; }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        }
+
+        /* -------------------------------------------
+        NOVOS ESTILOS - PÁGINA DA EQUIPE
+        -------------------------------------------
+        */
+        #equipe {
+            padding-top: 150px; /* Mais espaço para o header fixo */
+            min-height: 100vh; /* Garante que a página preencha a tela */
+            border-bottom: none; /* Remove a borda inferior da seção */
+        }
+        
+        @media (max-width: 768px) {
+            #equipe {
+                padding-top: 120px; /* Menos padding no mobile */
+            }
+        }
+
+        /* --- ESTILOS DOS CRÉDITOS (RODAPÉ) --- */
+
+        .credits {
+            margin-top: 15px;
+            font-size: 0.85rem; /* Um pouco menor que o texto padrão para ficar sutil */
+            color: var(--cor-cinza-texto); /* Usa a cor cinza do seu tema */
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        /* O Link dos Nomes */
+        .dev-link {
+            color: var(--cor-cinza-texto); /* Começa cinza (oculto) */
+            text-decoration: none;
+            font-weight: 700; /* Negrito para destacar levemente */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        /* Efeito Hover (Quando passa o mouse) */
+        .dev-link:hover {
+            color: var(--cor-laranja-destaque); /* Vira laranja */
+            text-shadow: 0 0 10px rgba(221, 102, 63, 0.6); /* Brilho neon */
+            cursor: pointer;
+        }
+
+        /* Sublinhado animado que aparece no hover */
+        .dev-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--cor-laranja-destaque);
+            transition: width 0.3s ease;
+        }
+
+        .dev-link:hover::after {
+            width: 100%;
+        }
+
+        /* Estilo do separador "| DevOps" */
+        .division-tag {
+            font-size: 0.8rem;
+            color: #666; /* Um cinza mais escuro para dar menos destaque que os nomes */
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+        /* -------------------------------------------
+           OVERLAY DO LINKEDIN (PERFIL DA EQUIPE)
+        ------------------------------------------- */
+        
+        /* Estado inicial do Overlay (Invisível) */
+        .linkedin-overlay {
+            position: absolute;
+            top: 5px; /* Compensa a borda de 5px da imagem */
+            left: 5px; /* Compensa a borda de 5px da imagem */
+            width: calc(100% - 10px); /* Ajusta a largura para caber dentro da borda */
+            height: calc(100% - 10px); /* Ajusta a altura para caber dentro da borda */
+            border-radius: 50%; /* Mantém o formato perfeitamente circular */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            backdrop-filter: blur(3px); /* Efeito de vidro/desfoque moderno */
+            transition: all var(--transition-medium);
+            z-index: 2;
+        }
+        
+        /* Estado inicial do Ícone */
+        .linkedin-overlay i {
+            color: var(--cor-branco-texto);
+            font-size: 2.2rem;
+            transform: translateY(20px); /* Começa ligeiramente deslocado para baixo */
+            transition: all var(--transition-medium);
+        }
+        
+        /* Efeito ao passar o mouse no Card do Membro */
+        .team-member:hover .linkedin-overlay {
+            opacity: 1; /* Torna o overlay visível */
+            transform: scale(1.08); /* Acompanha o zoom de 1.08 que você já tem na imagem */
+        }
+        
+        /* Animação do ícone ao passar o mouse */
+        .team-member:hover .linkedin-overlay i {
+            transform: translateY(0); /* Ícone desliza para a posição central */
+            color: var(--cor-laranja-destaque);
+            text-shadow: var(--glow-shadow);
+        }
+        
+        /* Efeito extra se o usuário colocar o mouse exatamente em cima do ícone */
+        .linkedin-overlay:hover i {
+            color: var(--cor-amarelo-neon);
+            transform: scale(1.15); /* Dá um pequeno pulo extra no ícone */
+        }
+        
+    </style>
+
+</head>
+
+<body>
+
+    <div id="preloader">
+    <div class="loading-logo">
+        <img src="imgss/image.png" alt="Logo E-Racing" height="70">
+    </div>
+    <div class="loading-bar-container">
+        <div id="loading-bar"></div>
+    </div>
+    <div id="loading-percentage">0%</div>
+</div>
+
+    <header class="header">
+        <nav class="navbar">
+            
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home">
+                <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+                <li class="nav-item"><a href="index.html#historia" class="nav-link">Trajetória</a></li>
+                <li class="nav-item"><a href="equipe.html" class="nav-link active">Equipe</a></li> 
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+                <li class="nav-item"><a href="explore.html" class="nav-link">Explore o Carro</a></li>
+                <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+                <li class="nav-item"><a href="patrocinadores.html" class="nav-link">Patrocinadores</a></li>
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+                <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+            </ul>
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        
+<section id="equipe">
+
+    <div class="particles-bg"></div>
+
+    <div class="container">
+
+        <h2 data-animation="fade-in">Nossa Equipe</h2>
+
+        <div class="division-title" data-animation="fade-in">
+            <h3>CHEFIA & Diretoria</h3>
+        </div>
+        <div class="team-grid">
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/andre patricio sorrindo.png" alt="Foto André Patrício" class="member-photo">
+                    <a href="https://www.linkedin.com/in/andr%C3%A9-patricio-de-sousa-59a1512a7/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">André Patrício</h4>
+                <p class="member-role">Capitão da Equipe</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/livia reis sorrindo.jpg" alt="Foto Lívia Reis" class="member-photo">
+                    <a href="https://www.linkedin.com/in/l%C3%ADvia-maciel-reis/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Lívia Reis</h4>
+                <p class="member-role">Diretora Geral - Administrativo</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/capovilla sorrindo.jpg" alt="Foto Felipe Capovilla" class="member-photo">
+                </div>
+                <h4 class="member-name">Felipe Capovilla</h4>
+                <p class="member-role">Diretor Técnico - Driverless</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/thailon sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                    <a href="https://www.linkedin.com/in/thailon-mendes-de-oliveira-860b94337/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Thailon Mendes</h4>
+                <p class="member-role">Diretor Administrativo - Driverless</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pipoca sorrindo.jpg" alt="Foto Isabelle Lau" class="member-photo">
+                    <a href="https://www.linkedin.com/in/isabelle-antunes-506955218/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Isabelle Antunes</h4>
+                <p class="member-role">Diretora Técnica - Mecânica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/matheus sorrindo.jpg" alt="Foto Matheus Rodrigues" class="member-photo">
+                </div>
+                <h4 class="member-name">Matheus Rodrigues</h4>
+                <p class="member-role">Diretor Administrativo da Mecânica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/rodolfo sorrindo.jpg" alt="Foto Rodolfo Yoon" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rodolfo-yoon-sang-joo-572ba6302/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Rodolfo Joo</h4>
+                <p class="member-role">Diretoria - Estrutura e Ergonomia</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pezzoli sorrindo.jpg" alt="Foto Arthur Pezzoli" class="member-photo">
+                    <a href="https://www.linkedin.com/in/arthurqpezzoli/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Arthur Pezzoli</h4>
+                <p class="member-role">Diretoria - Suspensão e Direção</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/salsicha sorrindo.jpg" alt="Foto Gabriel Buiocchi" class="member-photo">
+                </div>
+                <h4 class="member-name">Gabriel Buiocchi</h4>
+                <p class="member-role">Diretoria - Aerodinâmica e Arrefecimento</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/valadao sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/pedro-valad%C3%A3o-33266731a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Pedro Valadão</h4>
+                <p class="member-role">Diretoria - Freios e Transmissão</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/padilha sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/mateus-david-072564233/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Matheus Padilha</h4>
+                <p class="member-role">Diretor Técnico da Elétrica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/fernandinha sorrindo.jpg" alt="Foto Fernanda Matsumoto" class="member-photo">
+                    <a href="https://www.linkedin.com/in/fernanda-matsumoto-a962072ab/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Fernanda Matsumoto</h4>
+                <p class="member-role">Diretoria Elétrica - Eletrônica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/montenegro sorrindo.jpg" alt="Foto Lucas Montenegro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/lucas-montenegro-a77b7423a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Lucas Montenegro</h4>
+                <p class="member-role">Diretoria Elétrica - Controle</p>
+            </div>
+
+        </div>
+
+        <div class="division-title" data-animation="fade-in">
+            <h3>Mecânica</h3>
+        </div>
+        <div class="team-grid">
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/ale sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                </div>
+                <h4 class="member-name">Alexandre Dias</h4>
+                <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/ana chico seria.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                </div>
+                <h4 class="member-name">Ana Luísa Marzinotti</h4>
+                <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/bruno freios sorrindo.jpg" alt="Foto bruno" class="member-photo">
+                    <a href="https://www.linkedin.com/in/bruno-soares-alves-3bb3a5352?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Bruno Alves</h4>
+                <p class="member-role">Membro - Freios e Transmissão</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/enrico sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                </div>
+                <h4 class="member-name">Enrico Miraldo</h4>
+                <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/felipe sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/felipe-santos-mendon%C3%A7a-274782379/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Felipe Mendonça</h4>
+                <p class="member-role">Membro - Estrutura e Ergonomia</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/gi sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/giovana-dioz-recio-041513390?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Giovana Dioz</h4>
+                <p class="member-role">Membro - Estrutura e Ergonomia</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/lubito sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/gguilherme-lubito-dutra/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Guilherme Lubito</h4>
+                <p class="member-role">Membro - Estrutura e Ergonomia</p>
+            </div>
+
+           <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/kweco sorrindo.jpg" alt="Foto kweco" class="member-photo">
+                    <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-guimar%C3%A3es-60b88a345/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">João Kwecko</h4>
+                <p class="member-role">Membro - Suspensão e Direção</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/chuchu sorrindo.jpg" alt="Foto chuchu" class="member-photo">
+                    <a href="https://www.linkedin.com/in/pedro-viveiros-lopes-25aa83241?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Pedro Lopes</h4>
+                <p class="member-role">Membro - Freios e Transmissão</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/batarce sorrindo.jpg" alt="Foto chuchu" class="member-photo">
+                    <a href="https://www.linkedin.com/in/raphael-moment%C3%A9-6a7a72353/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Raphael Batarce</h4>
+                <p class="member-role">Membro - Suspensão e Direção</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/araujo sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rodrigo-panazzo-de-araujo-89b03627b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Rodrigo Araujo</h4>
+                <p class="member-role">Membro - Freios e Transmissão</p>
+            </div>
+        </div>
+
+        <div class="division-title" data-animation="fade-in">
+            <h3>Elétrica</h3>
+        </div>
+        <div class="team-grid">
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/adriana sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                </div>
+                <a href="https://pe.linkedin.com/in/adriana-luisa-mamani-huaracallo-8b5119231" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                <h4 class="member-name">Adriana Huaracallo</h4>
+                <p class="member-role">Membro - Controle</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/bia sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/beatriz-aimi-umetsu-733a9538a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Beatriz Umetsu</h4>
+                <p class="member-role">Membro - Controle</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/daniel sorrindo.jpg" alt="Foto daniel" class="member-photo">
+                    <a href="https://www.linkedin.com/in/daniel-braga-melo?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Daniel Braga</h4>
+                <p class="member-role">Membro - Controle</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/davi sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/davi-rold%C3%A3o-siqueira-06394b334?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Davi Siqueira</h4>
+                <p class="member-role">Membro - Powertrain</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/fici sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/felipe-zackiewicz-b0846a2bb/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Felipe Zackiewicz</h4>
+                <p class="member-role">Membro - Powertrain</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/hamada serio.jpg" alt="Foto José Pedro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/leonardo-tetsuo-1b6b0835b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Leonardo Hamada</h4>
+                <p class="member-role">Membro - Eletrônica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/eusebio sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                </div>
+                <h4 class="member-name">Pedro Euzébio</h4>
+                <p class="member-role">Membro - Eletrônica</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/sophia sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                </div>
+                <h4 class="member-name">Sophia Garcia</h4>
+                <p class="member-role">Membro - Powertrain</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pimenta sorrindo.jpg" alt="Foto victor" class="member-photo">
+                    <a href="https://www.linkedin.com/in/victor-pimenta-6659a023b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Victor Pimenta</h4>
+                <p class="member-role">Membro - Eletrônica</p>
+            </div>
+        </div>
+
+        <div class="division-title" data-animation="fade-in">
+            <h3>Driverless</h3>
+        </div>
+        <div class="team-grid">
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/caire sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                    <a href="https://www.linkedin.com/in/caireb/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Cairê Belo</h4>
+                <p class="member-role">Membro - Driverless</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/eduardo kobata sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                </div>
+                <h4 class="member-name">Eduardo Kobata</h4>
+                <p class="member-role">Membro - Driverless</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/joao gabriel sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                </div>
+                    <a href="https://www.linkedin.com/in/joaogabrieliuzviakmantagute/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                    </a>
+                <h4 class="member-name">João Gabriel</h4>
+                <p class="member-role">Membro - Driverless</p>
+            </div>
+
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/thomas sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                </div>
+                <a href="https://www.linkedin.com/in/thomas-johann-hillermann-gomes-09829231b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                <h4 class="member-name">Thomas Hillermann</h4>
+                <p class="member-role">Membro - Driverless</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/wallace sorrindo.jpg" alt="Foto Wallace" class="member-photo">
+                    <a href="http://www.linkedin.com/in/wallace-teixeira" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Wallace Teixeira</h4>
+                <p class="member-role">Membro - Driverless</p>
+            </div>
+        </div>
+
+        <div class="division-title" data-animation="fade-in">
+            <h3>Administração</h3>
+        </div>
+        <div class="team-grid">
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/ana chammas sorrindo.jpg" alt="Foto ana" class="member-photo">
+                </div>
+                <h4 class="member-name">Ana Beatriz Chammas</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/gideone serio.jpeg" alt="Foto Gideone" class="member-photo">
+                    <a href="https://www.linkedin.com/in/gideone-carvalho-dos-santos-68479025b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Gideone Santos</h4>
+                <p class="member-role">Membro - DevOps</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/helena sorrindo.jpg" alt="Foto helena" class="member-photo">
+                    <a href="https://www.linkedin.com/in/helena-prandini-mandl-524a8a370?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Helena Prandini</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/leticia sorrindo.jpg" alt="Foto Leticia" class="member-photo">
+                    <a href="https://www.linkedin.com/in/let%C3%ADcia-venancio-732303356/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Leticia Venancio</h4>
+                <p class="member-role">Membro - Marketing</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/liz sorrindo.jpg" alt="Foto Liz" class="member-photo">
+                </div>
+                <h4 class="member-name">Liz Castagnolli</h4>
+                <p class="member-role">Membro - Marketing</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/maria clara sorrindo.jpg" alt="Foto maria" class="member-photo">
+                    <a href="https://www.linkedin.com/in/maria-clara-de-araujo-bianchi-34335b3a7/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Maria Bianchi</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/marine sorrindo.jpg" alt="Foto marine" class="member-photo">
+                </div>
+                <h4 class="member-name">Marine Alves</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/teteu sorrindo.jpg" alt="Foto teteu" class="member-photo">
+                </div>
+                <h4 class="member-name">Mateus Cirino</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/mis sorrindo.jpg" alt="Foto Mislleny" class="member-photo">
+                </div>
+                <h4 class="member-name">Mislleny Cristina</h4>
+                <p class="member-role">Membro - Marketing</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/levi serio.jpg" alt="Foto Rafael Levi" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rafael-levi-siqueira-de-andrade-4b9032352/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Rafael Levi</h4>
+                <p class="member-role">Membro - DevOps</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://github.com/gideonesantos-tech" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://github.com/RafaelLevi8708" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <a href="#equipe" id="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+
+    <audio id="crash-sound" preload="auto" autoplay loop>
+    <source src="audio/Careless.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Aguarda o carregamento completo do DOM antes de executar o script.
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Objeto 'App' que encapsula toda a lógica principal da interface do site.
+            const App = {
+                // Função de inicialização principal.
+                init() {
+                    this.cacheDOMElements(); // Armazena referências aos elementos do DOM para acesso rápido.
+                    this.initPreloader(); // Inicia a lógica do preloader.
+                    this.initNavbar(); // Inicia a lógica da barra de navegação.
+                    this.initScrollAnimations(); // Inicia o sistema de animações de rolagem.
+                    this.initBackToTopButton(); // Inicia o botão "voltar ao topo".
+                    this.createParticles(70); // Cria as partículas de fundo.
+                    
+                    // As funções abaixo não encontrarão seus elementos e serão puladas
+                    this.initMetricCounters(); 
+                    this.initTelemetry();
+                    this.initImmersiveExperience(); 
+                    this.initTestimonials(); 
+                    this.initFAQ(); 
+                    this.initAudio();
+                    this.initTimelineToggle();
+                },
+
+                // Armazena em cache os elementos do DOM usados com frequência.
+                cacheDOMElements() {
+                    this.preloader = document.getElementById('preloader');
+                    this.header = document.querySelector('.header');
+                    this.hamburger = document.querySelector('.hamburger');
+                    this.navMenu = document.querySelector('.nav-menu');
+                    this.navLinks = document.querySelectorAll('.nav-link');
+                    this.backToTopButton = document.getElementById('back-to-top');
+                    this.sections = document.querySelectorAll('section[id]');
+                    this.crashSound = document.getElementById('crash-sound');
+                    // Elementos que não existem nesta página (o script vai ignorar)
+                    this.metricCards = [];
+                    this.telemetryCanvas = null;
+                    this.immersiveTabs = [];
+                    this.testimonialCards = [];
+                    this.faqItems = [];
+                    this.timelineToggleButton = null;
+                    this.timelineHiddenItems = [];
+                },
+
+                initAudio() {
+                    if (this.crashSound) {
+                        this.crashSound.volume = 0.15; // 0.25 = 25% | 0.5 = 50% | 1.0 = 100%
+                        
+                        // Opcional: Tentar iniciar o áudio caso o autoplay falhe
+                        this.crashSound.play().catch(error => {
+                            console.log("Autoplay bloqueado pelo navegador até interação do usuário.");
+                        });
+                    }
+                },
+
+                // Lógica para esconder o preloader após o carregamento da página.
+                initPreloader() {
+    // 1. Pega as referências dos novos elementos
+    if (!this.preloader) return; // Sai se o preloader não existir
+    const loadingBar = document.getElementById('loading-bar');
+    const loadingPercentage = document.getElementById('loading-percentage');
+    let progress = 0;
+    let simulationInterval = null;
+
+    // 2. Função que simula o progresso
+    const simulateProgress = () => {
+        if (progress >= 100) {
+            clearInterval(simulationInterval); // Para o intervalo
+            progress = 100;
+            // Garante que a barra e o texto mostrem 100%
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            
+            // Dispara a função de fade-out IMEDIATAMENTE
+            // Isso faz o site parecer muito mais rápido
+            fadeOutPreloader();
+            return;
+        }
+
+        // Incrementa o progresso (ajuste os valores para mais rápido/lento)
+        // Um incremento aleatório parece mais realista
+        const increment = Math.random() * 5 + 5; 
+        progress = Math.min(progress + increment, 100);
+        
+        // Atualiza a interface
+        if (loadingBar) loadingBar.style.width = progress + '%';
+        if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+    };
+
+    // 3. Função para esconder o preloader (fade-out)
+    const fadeOutPreloader = () => {
+        // Dá um pequeno tempo para o usuário ver o 100%
+        setTimeout(() => { 
+            if (!this.preloader) return;
+            this.preloader.style.opacity = '0';
+            this.preloader.style.visibility = 'hidden';
+
+            // Opcional: remove o preloader do DOM após a transição
+            setTimeout(() => {
+                this.preloader.style.display = 'none';
+            }, 800); // 800ms (mesmo tempo da transição CSS)
+        }, 400); // 400ms de delay
+    };
+
+    // 4. Inicia a simulação
+    // 50ms é um intervalo bem rápido.
+    simulationInterval = setInterval(simulateProgress, 50);
+
+    // 5. 'window.load' agora é só um backup
+    // Se a página carregar *antes* da simulação, força 100%
+    window.addEventListener('load', () => {
+        if (progress < 100) {
+            clearInterval(simulationInterval);
+            progress = 100;
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
+            fadeOutPreloader();
+        }
+    });
+},
+
+                // Lógica para a barra de navegação (efeito 'scrolled' e menu móvel).
+                initNavbar() {
+                    window.addEventListener('scroll', () => {
+                        if (this.header) {
+                            // Adiciona a classe 'scrolled' ao header quando a página é rolada.
+                            window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+                        }
+                        // Não é necessário chamar updateActiveNavLink() aqui
+                    });
+                    if (this.hamburger && this.navMenu) {
+                        // Adiciona o evento de clique para abrir/fechar o menu móvel.
+                        this.hamburger.addEventListener('click', () => {
+                            this.hamburger.classList.toggle('active');
+                            this.navMenu.classList.toggle('active');
+                            document.body.style.overflow = this.navMenu.classList.contains('active') ? 'hidden' : '';
+                        });
+                    }
+                    // Fecha o menu móvel ao clicar em um link.
+                    this.navLinks.forEach(link => link.addEventListener('click', () => {
+                        if (!this.navMenu || !this.hamburger) return;
+                        
+                        // Apenas fecha o menu se for um link de âncora na mesma página
+                        if (link.getAttribute('href').startsWith('#')) {
+                            this.hamburger.classList.remove('active');
+                            this.navMenu.classList.remove('active');
+                            document.body.style.overflow = '';
+                        }
+                        // Se for um link para outra página (ex: index.html), o navegador cuida de fechar.
+                    }));
+                },
+                
+                // (Função não necessária nesta página, mas mantida)
+                updateActiveNavLink() { /* ... */ },
+
+                // Usa IntersectionObserver para disparar animações quando os elementos entram na tela.
+                initScrollAnimations() {
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                const animatedChildren = entry.target.querySelectorAll('[data-animation]');
+                                animatedChildren.forEach((child, index) => {
+                                    child.style.transitionDelay = `${index * 0.15}s`;
+                                    child.classList.add('visible');
+                                });
+                                obs.unobserve(entry.target); // Anima apenas uma vez.
+                            }
+                        });
+                    }, { threshold: 0.15 });
+
+                    // Observa a única seção e os .team-member
+                    document.querySelectorAll('section, [data-animation]').forEach(el => observer.observe(el));
+                },
+
+                // Mostra ou esconde o botão "voltar ao topo" com base na rolagem.
+                initBackToTopButton() {
+                    if (!this.backToTopButton) return;
+                    window.addEventListener('scroll', () => {
+                        window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                    });
+                },
+
+                // Cria dinamicamente as partículas de fundo animadas.
+                createParticles(count) {
+                    document.querySelectorAll('.particles-bg').forEach(container => {
+                        for (let i = 0; i < count; i++) {
+                            const particle = document.createElement('div');
+                            particle.classList.add('particle');
+                            particle.style.left = `${Math.random() * 100}%`;
+                            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                            particle.style.animationDelay = `${Math.random() * 5}s`;
+                            container.appendChild(particle);
+                        }
+                    });
+                },
+                
+                // Funções vazias para elementos que não existem nesta página
+                initMetricCounters() { if (!this.metricCards.length) return; },
+                animateMetricCard(card) { /* ... */ },
+                formatNumber(value, decimals = 0) { /* ... */ },
+                initTelemetry() { if (!this.telemetryCanvas) return; },
+                setupTelemetryCanvas() { /* ... */ },
+                updateTelemetry() { /* ... */ },
+                clamp(value, min, max) { /* ... */ },
+                drawSparkline() { /* ... */ },
+                initImmersiveExperience() { if (!this.immersiveTabs.length) return; },
+                setImmersiveTab(tab) { /* ... */ },
+                toggleImmersiveModal(show) { /* ... */ },
+                initTestimonials() { if (!this.testimonialCards.length) return; },
+                initFAQ() { if (!this.faqItems.length) return; },
+                initTimelineToggle() { if (!this.timelineToggleButton) return; }
+            };
+
+            // O Jogo não existe nesta página, então o init() vai falhar silenciosamente.
+            const Game = {
+                init() { this.cacheDOMElements(); if (!this.canvas) return; },
+                cacheDOMElements() { this.canvas = document.getElementById('race-canvas'); },
+            };
+
+            // Inicia a aplicação principal e o jogo.
+            App.init();
+            Game.init();
+        });
+    </script>
+    
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    
+</body>
+</html>

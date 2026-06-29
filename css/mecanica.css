@@ -1,0 +1,1698 @@
+/* --- CSS ESPECÍFICO PARA A PÁGINA DE MECÂNICA --- */
+/* --- ANIMAÇÃO DOS TÍTULOS DA MECÂNICA (CORRIGIDO FINAL) --- */
+
+/* 1. Configuração Inicial do Título */
+.micro-text h2 {
+    cursor: pointer;
+    background-size: 200% auto;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    display: inline-block;
+}
+
+/* 2. Configuração Inicial do Ícone */
+.micro-text h2 i {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s;
+    margin-right: 10px;
+    
+    /* FORÇA O LARANJA (Ignora o gradiente do texto pai) */
+    /* #DD663F ou #d0663d são os tons da equipe */
+    -webkit-text-fill-color: #DD663F !important; 
+    color: #DD663F;
+}
+
+/* --- O QUE ACONTECE NO HOVER --- */
+
+/* Efeito no Texto */
+.micro-text h2:hover {
+    transform: translateX(15px);
+    background-position: right center;
+}
+
+/* Efeito no Ícone */
+.micro-text h2:hover i {
+    transform: scale(1.3) rotate(20deg);
+    
+    /* --- CORREÇÃO PARA FICAR BRANCO --- */
+    color: #fff;
+    -webkit-text-fill-color: #fff; /* Força o preenchimento branco */
+    
+    /* Sem sombras para garantir nitidez máxima */
+    text-shadow: none;
+    filter: none;
+}
+/* Ajuste do Header para páginas internas (sem o slider gigante) */
+.page-header {
+    height: 50vh;
+    min-height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../imgss/mecmec.png'); /* Coloque uma foto de fundo da mecânica aqui */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.page-header h1 {
+    font-size: 4rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 3px solid #d0663d;
+    padding-bottom: 10px;
+}
+
+/* Container das Microáreas */
+.micro-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    padding-bottom: 80px;
+}
+
+/* O Bloco da Microárea (Row) */
+.micro-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 100px;
+    opacity: 0; /* Para animação de scroll */
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.micro-row.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Lógica do Zig-Zag (Imita a imagem que você mandou) */
+/* Itens pares (2, 4...) invertem a ordem: Imagem na esquerda, Texto na direita */
+.micro-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Área de Texto */
+.micro-text {
+    flex: 1;
+}
+
+.micro-text h2 {
+    font-size: 2.5rem;
+    color: #d0663d; /* Laranja da marca */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.micro-text h2 i {
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+.micro-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ddd;
+    text-align: justify;
+}
+
+/* Área da Foto */
+.micro-image {
+    flex: 1;
+    height: 400px;
+    position: relative;
+}
+
+/* Estilo da caixa da imagem */
+.img-box {
+    width: 100%;
+    height: 100%;
+    background-color: #222; /* Cor de fundo caso não tenha img */
+    border: 2px solid #d0663d;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.img-box:hover {
+    box-shadow: 0 0 20px rgba(208, 102, 61, 0.4);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* <--- IMPORTANTE */
+}
+
+/* Quando passar o mouse na CAIXA, a IMAGEM cresce */
+.img-box:hover img {
+    transform: scale(1.1); /* <--- O ZOOM VAI AQUI AGORA */
+}
+
+/* Responsividade para Celular */
+@media (max-width: 900px) {
+    .page-header h1 { font-size: 2.5rem; }
+    
+    .micro-row {
+        flex-direction: column !important; /* Força coluna sempre no celular */
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .micro-image {
+        width: 100%;
+        height: 250px; /* Imagem menor no celular */
+    }
+
+    .micro-text h2 {
+        font-size: 2rem;
+    }
+            /* =========================================
+   VARIÁVEIS E RESET
+   ========================================= */
+:root {
+    /* Paleta de Cores Atualizada */
+    --cor-preto-principal: #1D1F21;
+    --cor-preto-secundario: #1D1F21;
+    --cor-preto-card: #1D1F21;
+    --cor-laranja-destaque: #DD663F;
+    --cor-laranja-hover: #DD663F;
+    --cor-laranja-neon: #FC5E01;
+    --cor-amarelo-neon: #FC5E01; /* Substituindo Amarelo original pelo tom alaranjado */
+    --cor-branco-texto: #F3EDDD;
+    --cor-cinza-texto: #c9c3c2;
+    --cor-borda-sutil: #431c10;
+
+    /* Tipografia */
+    --fonte-titulo: 'Titillium Web', sans-serif;
+    --fonte-corpo: 'Titillium Web', sans-serif;
+
+    /* Efeitos e Animações */
+    --glow-shadow: 0 0 15px rgba(221, 102, 63);
+    --glow-shadow-intense: 0 0 25px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+    --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-preto-principal);
+    color: var(--cor-branco-texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   TIPOGRAFIA GERAL
+   ========================================= */
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5));
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5)); }
+    50% { filter: drop-shadow(0 0 40px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 60px rgba(208, 102, 61, 0.6)); }
+}
+
+h2 {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+}
+
+section.visible h2::after {
+    width: 200px;
+}
+
+h3 {
+    font-size: 2rem;
+    color: var(--cor-laranja-destaque);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h4 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+
+p {
+    color: var(--cor-cinza-texto);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+a {
+    color: var(--cor-laranja-destaque);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--cor-laranja-hover);
+    text-shadow: 0 0 10px var(--cor-laranja-hover);
+}
+
+section {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--cor-borda-sutil);
+    overflow: hidden;
+    position: relative;
+}
+
+/* =========================================
+   PARTÍCULAS & ANIMAÇÕES SCROLL
+   ========================================= */
+.particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--cor-laranja-destaque);
+    border-radius: 50%;
+    animation: float-particle 10s linear infinite;
+}
+
+@keyframes float-particle {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+}
+
+[data-animation] {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+[data-animation="fade-in"] { transform: translateY(40px); }
+[data-animation="slide-in-left"] { transform: translateX(-80px); }
+[data-animation="slide-in-right"] { transform: translateX(80px); }
+[data-animation="zoom-in"] { transform: scale(0.8); }
+
+.visible[data-animation] {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* =========================================
+   PRELOADER
+   ========================================= */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #151515;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-logo { margin-bottom: 30px; }
+.loading-logo img { animation: pulse-logo 1.5s ease-in-out infinite; }
+
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.loading-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#loading-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 4px;
+    transition: width 0.2s ease-out;
+}
+
+#loading-percentage {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-laranja-destaque);
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   HEADER & NAVBAR
+   ========================================= */
+.header {
+    background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7));
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all var(--transition-medium);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-bottom: 2px solid transparent;
+    height: 90px;
+}
+
+.header.scrolled {
+    background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95));
+    height: 75px;
+    border-bottom-color: var(--cor-laranja-destaque);
+    box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 5%;
+    gap: 2rem;
+}
+
+.logo {
+    height: 55px;
+    transition: all var(--transition-fast);
+    filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.5));
+}
+
+.header.scrolled .logo { height: 50px; }
+
+.logo:hover {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5));
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--cor-branco-texto);
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    padding: 8px 0;
+    transition: color var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 10px var(--cor-laranja-destaque);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--cor-laranja-destaque);
+    text-shadow: 0 0 10px rgba(208, 102, 61, 0.8);
+}
+
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.bar {
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: 6px auto;
+    transition: all var(--transition-medium);
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 2px;
+    box-shadow: 0 0 5px var(--cor-laranja-destaque);
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.footer {
+    background-color: #151515;
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 4px solid var(--cor-laranja-destaque);
+    box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3);
+}
+
+.social-links a {
+    color: var(--cor-branco-texto);
+    font-size: 2rem;
+    margin: 0 20px;
+    display: inline-block;
+    transition: all var(--transition-fast);
+}
+
+.social-links a:hover {
+    color: var(--cor-laranja-destaque);
+    transform: translateY(-8px) scale(1.2);
+    text-shadow: var(--glow-shadow);
+}
+
+.footer p { margin-top: 30px; }
+
+/* =========================================
+   BOTÃO VOLTAR AO TOPO
+   ========================================= */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon));
+    color: #fbfbfb;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.8rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    z-index: 999;
+    border: 2px solid var(--cor-amarelo-neon);
+}
+
+#back-to-top.show { opacity: 1; visibility: visible; }
+#back-to-top:hover {
+    transform: scale(1.15) rotate(360deg);
+    box-shadow: var(--glow-shadow-intense);
+}
+
+/* =========================================
+   ANIMAÇÕES GERAIS
+   ========================================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVIDADE)
+   ========================================= */
+@media (max-width: 992px) {
+    h1 { font-size: 4rem; letter-spacing: 4px; }
+    h2 { font-size: 2.8rem; }
+    .about-content, .car-entry, .car-entry:nth-child(even) { grid-template-columns: 1fr; }
+    .car-entry:nth-child(even) .car-image { order: 0; }
+    .values-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics-insights { grid-template-columns: 1fr; }
+    .immersive-layout { grid-template-columns: 1fr; }
+    .testimonial-layout { grid-template-columns: 1fr; }
+    .faq-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; letter-spacing: 2px; }
+    h2 { font-size: 2.2rem; }
+    section { padding: 80px 0; }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        gap: 0;
+        flex-direction: column;
+        background-color: rgba(21, 21, 21, 0.95);
+        backdrop-filter: blur(15px);
+        width: 100%;
+        text-align: center;
+        transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+        z-index: 1001;
+        justify-content: center;
+    }
+
+    .nav-menu.active { left: 0; }
+    .nav-item { padding: 20px 0; width: 100%; }
+    .hamburger { display: block; }
+    
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .metrics-header { margin-bottom: 40px; }
+    
+    .immersive-controls { padding: 24px; }
+    .immersive-tabs { grid-template-columns: 1fr; }
+    .immersive-specs li { padding: 16px 18px; }
+    .play-virtual-lab { bottom: 16px; right: 16px; }
+
+    .testimonial-nav.prev { left: 6px; }
+    .testimonial-nav.next { right: 6px; }
+    .testimonial-quote { font-size: 1.05rem; }
+
+    .faq-question { font-size: 0.9rem; padding: 18px 18px; }
+    .faq-answer { padding: 0 18px 18px 18px; }
+    
+    .modal-content { padding: 30px; }
+
+    .divisions-grid { grid-template-columns: 1fr; }
+}
+        }
+
+:root {
+
+    /* Paleta de Cores Atualizada */
+
+    --cor-preto-principal: #1D1F21;
+    /* Cinza-Escuro */
+
+    --cor-preto-secundario: #1D1F21;
+    /* Cinza-Escuro */
+
+    --cor-preto-card: #1D1F21;
+    /* Cinza-Escuro */
+
+    --cor-laranja-destaque: #DD663F;
+    /* Laranja */
+
+    --cor-laranja-hover: #DD663F;
+    /* Laranja (Hover mais claro) */
+
+    --cor-laranja-neon: #FC5E01;
+    /* Laranja */
+
+    --cor-amarelo-neon: #FC5E01;
+    /* Cinza (Substituindo Amarelo) */
+
+    --cor-branco-texto: #F3EDDD;
+    /* Branco */
+
+    --cor-cinza-texto: #c9c3c2;
+    /* Cinza */
+
+    --cor-borda-sutil: #431c10;
+    /* Marrom */
+
+    /* Tipografia */
+
+    --fonte-titulo: 'Titillium Web', sans-serif;
+
+    --fonte-corpo: 'Titillium Web', sans-serif;
+
+    /* Efeitos e Animações */
+
+    --glow-shadow: 0 0 15px rgba(221, 102, 63);
+    /* Sombra de brilho padrão. */
+
+    --glow-shadow-intense: 0 0 25px rgba(221, 102, 63), 0 0 100px rgba(208, 102, 61, 0.5);
+    /* Sombra de brilho mais intensa. */
+
+    --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Transição rápida para interações. */
+
+    --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Transição de velocidade média. */
+
+}
+
+/* Seletor universal para resetar estilos padrão do navegador. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Habilita a rolagem suave ao clicar em links de âncora (ex: <a href="#sobre">). */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos base para todo o corpo da página. */
+
+body {
+
+    background-color: var(--cor-preto-principal);
+    /* Cor de fundo principal. */
+
+    color: var(--cor-branco-texto);
+    /* Cor padrão do texto. */
+
+    font-family: var(--fonte-corpo);
+    /* Fonte padrão para o corpo do texto. */
+
+    line-height: 1.7;
+    /* Altura da linha para melhor legibilidade. */
+
+    overflow-x: hidden;
+    /* Impede a rolagem horizontal. */
+
+    /* Adiciona um efeito de scanline sutil ao fundo. */
+
+    background-image:
+
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(208, 102, 61, 0.03) 2px, rgba(208, 102, 61, 0.03) 4px);
+
+}
+
+/* Classe de container para centralizar o conteúdo e limitar sua largura máxima. */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estilos comuns para os títulos. */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Estilos específicos para o título principal (H1). */
+
+h1 {
+
+    font-size: 6rem;
+    /* Tamanho da fonte. */
+
+    font-weight: 900;
+    /* Espessura da fonte. */
+
+    letter-spacing: 8px;
+    /* Espaçamento entre as letras. */
+
+    text-transform: uppercase;
+    /* Converte o texto para maiúsculas. */
+
+    /* Cria um gradiente de cores para o texto. */
+
+    background: linear-gradient(45deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+
+    /* As duas linhas seguintes aplicam o gradiente como a cor do texto, tornando o fundo transparente. */
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+
+    filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5));
+    /* Adiciona uma sombra de brilho. */
+
+    animation: glow-pulse 3s ease-in-out infinite;
+    /* Aplica uma animação de pulsação. */
+
+}
+
+/* Define a animação 'glow-pulse' para o H1. */
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.5));
+    }
+
+    /* Estado inicial e final. */
+
+    50% {
+        filter: drop-shadow(0 0 40px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 60px rgba(208, 102, 61, 0.6));
+    }
+
+    /* Ponto médio da animação, com brilho máximo. */
+
+}
+
+/* Estilos para os títulos de seção (H2). */
+
+h2 {
+
+    font-size: 3.5rem;
+
+    text-align: center;
+    /* Centraliza o texto. */
+
+    margin-bottom: 60px;
+    /* Margem inferior. */
+
+    position: relative;
+    /* Necessário para posicionar o pseudo-elemento '::after'. */
+
+    /* Aplica um gradiente ao texto. */
+
+    background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon), var(--cor-branco-texto));
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.3));
+    /* Sombra de brilho sutil. */
+
+}
+
+/* Cria uma linha decorativa animada abaixo dos títulos H2. */
+
+h2::after {
+
+    content: '';
+    /* Conteúdo vazio, pois é um elemento puramente visual. */
+
+    position: absolute;
+    /* Posicionamento absoluto em relação ao H2. */
+
+    left: 50%;
+    /* Centraliza horizontalmente. */
+
+    transform: translateX(-50%);
+    /* Ajuste fino para centralização perfeita. */
+
+    bottom: -15px;
+    /* Posição abaixo do texto. */
+
+    width: 0px;
+    /* Largura inicial, para a animação. */
+
+    height: 4px;
+    /* Altura da linha. */
+
+    background: linear-gradient(90deg, transparent, var(--cor-laranja-destaque), transparent);
+    /* Gradiente da linha. */
+
+    box-shadow: 0 0 20px var(--cor-laranja-destaque);
+    /* Brilho na linha. */
+
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Transição suave para a largura. */
+
+}
+
+/* Quando a seção se torna visível (via JS), a linha abaixo do H2 se expande. */
+
+section.visible h2::after {
+    width: 200px;
+}
+
+/* Estilos para subtítulos (H3). */
+
+h3 {
+    font-size: 2rem;
+    color: var(--cor-laranja-destaque);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Estilos para outros títulos (H4). */
+
+h4 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+
+/* Estilos para parágrafos. */
+
+p {
+    color: var(--cor-cinza-texto);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+/* Estilos para links. */
+
+a {
+    color: var(--cor-laranja-destaque);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+/* Efeito hover para links. */
+
+a:hover {
+    color: var(--cor-laranja-hover);
+    text-shadow: 0 0 10px var(--cor-laranja-hover);
+}
+
+/* Estilos padrão para todas as seções principais da página. */
+
+section {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--cor-borda-sutil);
+    overflow: hidden;
+    position: relative;
+}
+
+
+
+/* Container para as partículas de fundo. Posicionado para cobrir toda a seção. */
+
+.particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* Estilo individual de cada partícula. */
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--cor-laranja-destaque);
+    border-radius: 50%;
+    animation: float-particle 10s linear infinite;
+}
+
+/* Animação para fazer as partículas flutuarem para cima. */
+
+@keyframes float-particle {
+
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+
+    /* Começa fora da tela, abaixo. */
+
+    10% {
+        opacity: 1;
+    }
+
+    /* Aparece. */
+
+    90% {
+        opacity: 1;
+    }
+
+    /* Permanece visível. */
+
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+
+    /* Desaparece fora da tela, acima. */
+
+}
+
+
+
+/* --- Sistema de Animação de Scroll --- */
+
+/* Estado inicial dos elementos que serão animados ao rolar a página. */
+
+[data-animation] {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Posição inicial para a animação 'fade-in'. */
+
+[data-animation="fade-in"] {
+    transform: translateY(40px);
+}
+
+/* Posição inicial para a animação 'slide-in-left'. */
+
+[data-animation="slide-in-left"] {
+    transform: translateX(-80px);
+}
+
+/* Posição inicial para a animação 'slide-in-right'. */
+
+[data-animation="slide-in-right"] {
+    transform: translateX(80px);
+}
+
+/* Posição inicial para a animação 'zoom-in'. */
+
+[data-animation="zoom-in"] {
+    transform: scale(0.8);
+}
+
+/* Estado final (visível) dos elementos animados. O JS adiciona a classe '.visible'. */
+
+.visible[data-animation] {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+
+
+/* Estilos para os botões principais de chamada para ação (Call to Action). */
+
+.cta-button {
+
+    background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon));
+
+    color: var(--cor-branco-texto);
+
+    padding: 18px 50px;
+    /* Preenchimento interno. */
+
+    text-decoration: none;
+
+    font-family: var(--fonte-titulo);
+
+    font-weight: 700;
+
+    border-radius: 50px;
+    /* Bordas arredondadas. */
+
+    transition: all var(--transition-fast);
+
+    font-size: 1.2rem;
+
+    border: 2px solid transparent;
+    /* Borda transparente inicial. */
+
+    display: inline-block;
+    /* Para aplicar padding e margem corretamente. */
+
+    position: relative;
+    /* Para posicionar o pseudo-elemento '::before'. */
+
+    overflow: hidden;
+    /* Esconde o que exceder os limites do botão. */
+
+    z-index: 1;
+    /* Garante que o texto fique acima do '::before'. */
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    box-shadow: 0 5px 20px rgba(208, 102, 61, 0.4);
+    /* Sombra suave. */
+
+}
+
+/* Pseudo-elemento para criar um efeito de 'ripple' (onda) no hover. */
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(251, 251, 251, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+/* Expande o círculo do 'ripple' quando o mouse passa por cima. */
+
+.cta-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Efeitos de hover no botão: eleva, aumenta e adiciona brilho. */
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--glow-shadow-intense);
+    border-color: var(--cor-amarelo-neon);
+}
+
+        /* --- Tela de Carregamento (Preloader) --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Um fundo sólido escuro é mais profissional */
+    background: #151515; 
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Transição de fade-out quando sumir */
+    transition: opacity 0.8s ease, visibility 0.8s ease; 
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-logo {
+    margin-bottom: 30px;
+}
+
+.loading-logo img {
+    /* Animação suave de pulsação no logo */
+    animation: pulse-logo 1.5s ease-in-out infinite;
+}
+
+/* Animação de pulsação suave para o logo */
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Container da barra de progresso (o trilho) */
+.loading-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background: #333; /* Cor do trilho */
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Barra de progresso interna (a que cresce) */
+#loading-bar {
+    width: 0%; /* Começa em 0% */
+    height: 100%;
+    /* Usa as cores do seu site para a barra */
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 4px;
+    /* Transição suave para o crescimento da barra */
+    transition: width 0.2s ease-out; 
+}
+
+/* Texto da porcentagem */
+#loading-percentage {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-laranja-destaque);
+    letter-spacing: 2px;
+}
+
+
+.header {
+    background: linear-gradient(180deg, rgba(21, 21, 21, 0.95), rgba(21, 21, 21, 0.7));
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all var(--transition-medium);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-bottom: 2px solid transparent;
+    height: 90px;
+}
+
+/* Estilo do cabeçalho quando a página é rolada. */
+
+.header.scrolled {
+    background: linear-gradient(180deg, rgba(21, 21, 21, 0.98), rgba(21, 21, 21, 0.95));
+    height: 75px;
+    border-bottom-color: var(--cor-laranja-destaque);
+    box-shadow: 0 5px 30px rgba(208, 102, 61, 0.3);
+}
+
+/* Container da barra de navegação (logo e menu). */
+
+.navbar {
+
+    display: flex;
+    /* Alinha os itens horizontalmente. */
+
+    justify-content: space-between;
+    /* Espaça a logo e o menu. */
+
+    align-items: center;
+    /* Centraliza verticalmente. */
+
+    height: 100%;
+    /* Ocupa toda a altura do header. */
+
+    padding: 0 5%;
+    /* Espaçamento lateral. */
+
+    gap: 2rem;
+    /* Adiciona um espaço mínimo entre a logo e o menu. */
+
+}
+
+/* Estilo da logo. */
+
+.logo {
+    height: 55px;
+    transition: all var(--transition-fast);
+    filter: drop-shadow(0 0 10px rgba(208, 102, 61, 0.5));
+}
+
+/* Diminui a logo quando a página é rolada. */
+
+.header.scrolled .logo {
+    height: 50px;
+}
+
+/* Efeito hover na logo. */
+
+.logo:hover {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 20px rgba(208, 102, 61, 0.9)) drop-shadow(0 0 30px rgba(255, 221, 0, 0.5));
+}
+
+/* Lista de links do menu de navegação. */
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+/* Estilo de cada link do menu. */
+
+.nav-link {
+    color: var(--cor-branco-texto);
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    padding: 8px 0;
+    transition: color var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Linha decorativa animada abaixo do link do menu. */
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 10px var(--cor-laranja-destaque);
+}
+
+/* Efeitos no link quando o mouse passa por cima ou quando está ativo. */
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--cor-laranja-destaque);
+    text-shadow: 0 0 10px rgba(208, 102, 61, 0.8);
+}
+
+/* Expande a linha abaixo do link no hover ou quando ativo. */
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Ícone do menu hamburguer para telas menores (inicialmente escondido). */
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+/* Barras que formam o ícone hamburguer. */
+
+.bar {
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: 6px auto;
+    transition: all var(--transition-medium);
+    background: linear-gradient(90deg, var(--cor-laranja-destaque), var(--cor-amarelo-neon));
+    border-radius: 2px;
+    box-shadow: 0 0 5px var(--cor-laranja-destaque);
+}
+/* Efeitos Visuais Adicionais para a Seção Home */
+
+/* --- Rodapé --- */
+
+.footer {
+    background-color: #151515;
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 4px solid var(--cor-laranja-destaque);
+    box-shadow: 0 -5px 30px rgba(208, 102, 61, 0.3);
+}
+
+/* Links para redes sociais. */
+
+.social-links a {
+    color: var(--cor-branco-texto);
+    font-size: 2rem;
+    margin: 0 20px;
+    display: inline-block;
+    transition: all var(--transition-fast);
+}
+
+/* Efeito de elevação e destaque no ícone social no hover. */
+
+.social-links a:hover {
+    color: var(--cor-laranja-destaque);
+    transform: translateY(-8px) scale(1.2);
+    text-shadow: var(--glow-shadow);
+}
+
+.footer p {
+    margin-top: 30px;
+}
+
+/* --- Botão Voltar ao Topo --- */
+
+/* Estilo do botão fixo no canto inferior direito. */
+
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, var(--cor-laranja-destaque), var(--cor-laranja-neon));
+    color: #fbfbfb;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.8rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    z-index: 999;
+    border: 2px solid var(--cor-amarelo-neon);
+}
+
+/* Estilo do botão quando visível (controlado por JS). */
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Efeito de rotação no botão no hover. */
+
+#back-to-top:hover {
+    transform: scale(1.15) rotate(360deg);
+    box-shadow: var(--glow-shadow-intense);
+}
+
+
+
+/* --- Animações Genéricas --- */
+
+/* Animação para elementos aparecerem de baixo para cima. */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* --- Media Queries (Responsividade) --- */
+
+/* Estilos para telas menores que 992px (tablets e desktops pequenos). */
+
+@media (max-width: 992px) {
+
+    h1 {
+        font-size: 4rem;
+        letter-spacing: 4px;
+    }
+
+    h2 {
+        font-size: 2.8rem;
+    }
+
+    /* Altera layouts de grid para uma única coluna. */
+
+    .about-content,
+    .car-entry,
+    .car-entry:nth-child(even) {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reseta a ordem da imagem para entradas pares. */
+
+    .car-entry:nth-child(even) .car-image {
+        order: 0;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Mantém 2 colunas se couber. */
+
+    .metrics-insights {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Estilos para telas menores que 768px (celulares). */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 3rem;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    /* Estilos para o menu de navegação móvel (hamburguer). */
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        gap: 0;
+        flex-direction: column;
+        background-color: rgba(21, 21, 21, 0.95);
+        backdrop-filter: blur(15px);
+        width: 100%;
+        text-align: center;
+        transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+        z-index: 1001;
+        justify-content: center;
+    }
+
+    /* Quando o menu está ativo, ele desliza para a tela. */
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-item {
+        padding: 20px 0;
+        width: 100%;
+    }
+
+    /* Mostra o ícone hamburguer. */
+
+    .hamburger {
+        display: block;
+    }
+
+    /* Animação do ícone hamburguer para se transformar em um 'X'. */
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Mais ajustes de layout de grid para uma única coluna. */
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics-header {
+        margin-bottom: 40px;
+    }
+
+    .immersive-controls {
+        padding: 24px;
+    }
+
+    .immersive-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-specs li {
+        padding: 16px 18px;
+    }
+
+    .play-virtual-lab {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .testimonial-nav.prev {
+        left: 6px;
+    }
+
+    .testimonial-nav.next {
+        right: 6px;
+    }
+
+    .testimonial-quote {
+        font-size: 1.05rem;
+    }
+
+    .faq-question {
+        font-size: 0.9rem;
+        padding: 18px 18px;
+    }
+
+    .faq-answer {
+        padding: 0 18px 18px 18px;
+    }
+
+    .modal-content {
+        padding: 30px;
+    }
+
+    .divisions-grid {
+        display: grid;               /* Ativa o modo de grade */
+        grid-template-columns: 1fr 1fr; /* Cria DUAS colunas de tamanho igual */
+        gap: 40px;                   /* Espaço entre os cards */
+        width: 100%;
+        max-width: 1100px;           /* Largura máxima para não esticar demais */
+        margin: 50px auto;           /* Centraliza o bloco na tela */
+        padding: 0 20px; /* Garante que não encoste nas bordas em telas menores */
+    }
+
+    @media (max-width: 768px) {
+        .divisions-grid {
+            grid-template-columns: 1fr; /* Muda para 1 coluna em telas pequenas */
+        }
+    }
+
+}
+
+/* --- Botão Voltar ao Topo --- */
+
+/* Estilo do botão fixo no canto inferior direito */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    /* Gradiente laranja do seu tema */
+    background: linear-gradient(135deg, var(--cor-laranja-destaque, #DD663F), var(--cor-laranja-neon, #FC5E01));
+    color: #fbfbfb;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.8rem;
+    
+    /* Começa invisível */
+    opacity: 0;
+    visibility: hidden;
+    
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    border: 2px solid var(--cor-amarelo-neon, #FC5E01);
+}
+
+/* Classe que o JavaScript adiciona para mostrar o botão */
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Efeito ao passar o mouse */
+#back-to-top:hover {
+    transform: scale(1.15) rotate(360deg);
+    box-shadow: 0 0 25px rgba(221, 102, 63, 0.6); /* Glow effect */
+}
+
+/* --- ESTILOS DOS CRÉDITOS (RODAPÉ) --- */
+
+.credits {
+    margin-top: 15px;
+    font-size: 0.85rem; /* Um pouco menor que o texto padrão para ficar sutil */
+    color: var(--cor-cinza-texto); /* Usa a cor cinza do seu tema */
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+/* O Link dos Nomes */
+.dev-link {
+    color: var(--cor-cinza-texto); /* Começa cinza (oculto) */
+    text-decoration: none;
+    font-weight: 700; /* Negrito para destacar levemente */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding-bottom: 2px;
+}
+
+/* Efeito Hover (Quando passa o mouse) */
+.dev-link:hover {
+    color: var(--cor-laranja-destaque); /* Vira laranja */
+    text-shadow: 0 0 10px rgba(221, 102, 63, 0.6); /* Brilho neon */
+    cursor: pointer;
+}
+
+/* Sublinhado animado que aparece no hover */
+.dev-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--cor-laranja-destaque);
+    transition: width 0.3s ease;
+}
+
+.dev-link:hover::after {
+    width: 100%;
+}
+
+/* Estilo do separador "| DevOps" */
+.division-tag {
+    font-size: 0.8rem;
+    color: #666; /* Um cinza mais escuro para dar menos destaque que os nomes */
+    margin-left: 5px;
+    font-weight: 400;
+}

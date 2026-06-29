@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Racing | Fórmula Student Team of the University of Campinas</title>
+    <meta name="description" content="Divisão Driverless da E-Racing. Navegação autônoma, inteligência artificial e controle robótico.">
+    <link rel="icon" href="imgss/image.png" type="image/png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/driverless.css">
+</head>
+
+<body>
+
+    <div id="preloader">
+        <div class="loading-logo"><img src="imgss/image.png" alt="Logo E-Racing" height="70"></div>
+        <div class="loading-bar-container"><div id="loading-bar"></div></div>
+        <div id="loading-percentage">0%</div>
+    </div>
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html#home" class="logo-container" aria-label="E-Racing Home">
+
+                <img src="imgss/image.png" alt="Logo E-Racing" class="logo">
+
+            </a>
+
+            <ul class="nav-menu">
+
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+
+                <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre</a></li>
+
+                <li class="nav-item"><a href="index.html#historia" class="nav-link">Trajetória</a></li>
+
+                <li class="nav-item"><a href="equipe.html" class="nav-link">Equipe</a></li>
+
+                <li class="nav-item"><a href="produtos.html" class="nav-link">Produtos</a></li>
+
+                <li class="nav-item"><a href="explore.html" class="nav-link">Explore o Carro</a></li>
+
+                <li class="nav-item"><a href="noticias.html" class="nav-link">Notícias</a></li>
+
+                <li class="nav-item"><a href="patrocinadores.html" class="nav-link">Patrocinadores</a></li>
+
+                <li class="nav-item"><a href="junte-se.html" class="nav-link">Junte-se</a></li>
+
+                <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+
+            </ul>
+
+            <div class="hamburger" aria-label="Menu" role="button" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <a href="#" id="back-to-top" aria-label="Voltar ao topo">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <main>
+        <section class="page-header">
+            <div class="particles-bg"></div> 
+            <div class="header-content">
+                <h1>Divisão Driverless</h1>
+                <p style="color: #ddd; max-width: 600px; margin: 10px auto;">
+                    Desenvolve os algoritmos de percepção, estimativa e controle para navegação autônoma.
+                </p>
+            </div>
+        </section>
+
+        <section class="micro-container">
+
+            <div class="micro-row">
+                <div class="micro-text">
+                    <h2><i class="fas fa-eye"></i>Percepção (Perception)</h2>
+                    <p>
+                        Divisão responsável pelo sensoriamento do ambiente, utilizando inteligência artificial para identificar os pontos chaves , como os cones que delimitam a pista, necessários para a locomoção. O sistema utiliza uma câmera ZED 2i e redes neurais YOLO para classificar objetos e gerar mapas de profundidade, permitindo estimar a posição 3D desses pontos em tempo real. Atualmente, a equipe trabalha na integração de sensores LiDAR para aumentar a precisão da detecção por meio de pulsos de luz laser.
+                    </p>
+                </div>
+                <div class="micro-image">
+                    <div class="img-box">
+                        <img src="imgss/perceptionmudeidesculpadone.png" alt="Visão computacional e detecção de cones" onerror="this.src='https://placehold.co/600x400/222/d0663d?text=FOTO+PERCEPCAO'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="micro-row">
+                <div class="micro-text">
+                    <h2><i class="fas fa-map-marked-alt"></i> Mapeamento (Mapping)</h2>
+                    <p>
+                        Divisão responsável por planejar a rota que o veículo irá percorrer, utilizando os pontos chaves obtidos pela percepção. Através do processo de SLAM (Localização e Mapeamento Simultâneo), o sistema refina os dados de sensores como GPS/GNSS e IMU para construir o mapa da pista enquanto determina a localização exata do carro dentro dela. A rota é estruturada por meio de algoritmos de Triangulação de Delaunay e Árvore Geradora Mínima para definir o traçado mais provável.
+                    </p>
+                </div>
+                <div class="micro-image">
+                    <div class="img-box">
+                        <img src="imgss/mapping.png" alt="Mapeamento" onerror="this.src='https://placehold.co/600x400/222/d0663d?text=FOTO+SLAM'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="micro-row">
+                <div class="micro-text">
+                    <h2><i class="fas fa-route"></i>Controle (Control)</h2>
+                    <p>
+                        Recebendo a rota traçada pelo mapeamento, a divisão de controle guia o carro de forma precisa para seguir o caminho, otimizando a velocidade e a precisão das manobras. O sistema utiliza o Algoritmo de Stanley e a Geometria de Ackermann para calcular o ângulo de esterçamento ideal, além de um Controle PID para gerenciar a aceleração e frenagem com base no raio das curvas. O processamento central de todos esses cálculos é realizado por uma Jetson AGX Xavier.
+                    </p>
+                </div>
+                <div class="micro-image">
+                    <div class="img-box">
+                        <img src="imgss/control.png" alt="Atuadores e planejamento de trajetória" onerror="this.src='https://placehold.co/600x400/222/d0663d?text=FOTO+CONTROLE+DV'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="micro-row">
+                <div class="micro-text">
+                    <h2><i class="fas fa-tachometer-alt"></i>Telemetria (Telemetry)</h2>
+                    <p>
+                        Responsável por enviar os dados do veículo para o meio externo, permitindo a visualização de métricas críticas que garantem a segurança e o desempenho do protótipo. A arquitetura utiliza protocolos como UDP, WebSocket e CAN Bus para transmitir informações em tempo real do carro para o box. Os dados são gerenciados por um backend em Docker com Redis e exibidos em dashboards no Grafana, possibilitando monitoramento e alertas imediatos.
+                    </p>
+                </div>
+                <div class="micro-image">
+                    <div class="img-box">
+                        <img src="imgss/IMG_1258.JPG" alt="Atuadores e planejamento" onerror="this.src='https://placehold.co/600x400/222/d0663d?text=FOTO+TELEMETRIA'">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/unicamperacing/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/unicamp-e-racing/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@UnicampERacing" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p>&copy; 2025 E-Racing. Todos os direitos reservados.</p>
+        
+        <div class="credits">
+            Desenvolvido por 
+            <a href="https://github.com/gideonesantos-tech" target="_blank" class="dev-link">Gideone Santos</a> 
+            & 
+            <a href="https://github.com/RafaelLevi8708" target="_blank" class="dev-link">Rafael Levi</a>
+            <span class="division-tag">| DevOps</span>
+        </div>
+    </footer>
+
+    <audio id="crash-sound" preload="auto" autoplay loop>
+    <source src="audio/Born.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        const App = {
+            init() {
+                this.cacheDOMElements();
+                this.initPreloader();
+                this.initNavbar();
+                this.initScrollAnimations();
+                this.createParticles(50);
+                this.initBackToTopButton(); // Chama a função
+            },
+
+            cacheDOMElements() {
+                this.preloader = document.getElementById('preloader');
+                this.header = document.querySelector('.header');
+                this.hamburger = document.querySelector('.hamburger');
+                this.navMenu = document.querySelector('.nav-menu');
+                this.navLinks = document.querySelectorAll('.nav-link');
+                // 1. ADICIONAMOS A REFERÊNCIA AQUI
+                this.backToTopButton = document.getElementById('back-to-top');
+            },
+
+            initPreloader() {
+                if (!this.preloader) return;
+                const loadingBar = document.getElementById('loading-bar');
+                const loadingPercentage = document.getElementById('loading-percentage');
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            this.preloader.style.opacity = '0';
+                            setTimeout(() => this.preloader.style.display = 'none', 500);
+                        }, 500);
+                    }
+                    if (loadingBar) loadingBar.style.width = progress + '%';
+                    if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
+                }, 100);
+            },
+
+            initNavbar() {
+                window.addEventListener('scroll', () => {
+                    if (this.header) {
+                        window.scrollY > 50 ? this.header.classList.add('scrolled') : this.header.classList.remove('scrolled');
+                    }
+                });
+                if (this.hamburger && this.navMenu) {
+                    this.hamburger.addEventListener('click', () => {
+                        this.hamburger.classList.toggle('active');
+                        this.navMenu.classList.toggle('active');
+                    });
+                }
+            },
+
+            initScrollAnimations() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.2
+                });
+
+                document.querySelectorAll('.micro-row').forEach(el => observer.observe(el));
+            },
+
+            createParticles(count) {
+                document.querySelectorAll('.particles-bg').forEach(container => {
+                    for (let i = 0; i < count; i++) {
+                        const p = document.createElement('div');
+                        p.classList.add('particle');
+                        p.style.left = Math.random() * 100 + '%';
+                        p.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                        p.style.animationDelay = Math.random() * 5 + 's';
+                        container.appendChild(p);
+                    }
+                });
+            },
+
+            // 2. AQUI ESTÁ A NOVA FUNÇÃO DO BOTÃO
+            initBackToTopButton() {
+                if (!this.backToTopButton) return;
+                
+                window.addEventListener('scroll', () => {
+                    // Se rolar mais de 300px, adiciona a classe 'show'
+                    window.scrollY > 300 ? this.backToTopButton.classList.add('show') : this.backToTopButton.classList.remove('show');
+                });
+            }
+        };
+
+        App.init();
+
+    });
+</script>
+
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+    
+</body>
+</html>
