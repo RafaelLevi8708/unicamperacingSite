@@ -377,6 +377,54 @@
             font-weight: 400;
         }
         
+        /* -------------------------------------------
+           OVERLAY DO LINKEDIN (PERFIL DA EQUIPE)
+        ------------------------------------------- */
+        
+        /* Estado inicial do Overlay (Invisível) */
+        .linkedin-overlay {
+            position: absolute;
+            top: 5px; /* Compensa a borda de 5px da imagem */
+            left: 5px; /* Compensa a borda de 5px da imagem */
+            width: calc(100% - 10px); /* Ajusta a largura para caber dentro da borda */
+            height: calc(100% - 10px); /* Ajusta a altura para caber dentro da borda */
+            border-radius: 50%; /* Mantém o formato perfeitamente circular */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            backdrop-filter: blur(3px); /* Efeito de vidro/desfoque moderno */
+            transition: all var(--transition-medium);
+            z-index: 2;
+        }
+        
+        /* Estado inicial do Ícone */
+        .linkedin-overlay i {
+            color: var(--cor-branco-texto);
+            font-size: 2.2rem;
+            transform: translateY(20px); /* Começa ligeiramente deslocado para baixo */
+            transition: all var(--transition-medium);
+        }
+        
+        /* Efeito ao passar o mouse no Card do Membro */
+        .team-member:hover .linkedin-overlay {
+            opacity: 1; /* Torna o overlay visível */
+            transform: scale(1.08); /* Acompanha o zoom de 1.08 que você já tem na imagem */
+        }
+        
+        /* Animação do ícone ao passar o mouse */
+        .team-member:hover .linkedin-overlay i {
+            transform: translateY(0); /* Ícone desliza para a posição central */
+            color: var(--cor-laranja-destaque);
+            text-shadow: var(--glow-shadow);
+        }
+        
+        /* Efeito extra se o usuário colocar o mouse exatamente em cima do ícone */
+        .linkedin-overlay:hover i {
+            color: var(--cor-amarelo-neon);
+            transform: scale(1.15); /* Dá um pequeno pulo extra no ícone */
+        }
+        
     </style>
 
 </head>
@@ -430,83 +478,139 @@
         <h2 data-animation="fade-in">Nossa Equipe</h2>
 
         <div class="division-title" data-animation="fade-in">
-            <h3>CHEFIA</h3>
+            <h3>CHEFIA & Diretoria</h3>
         </div>
         <div class="team-grid">
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/andre patricio sorrindo.png" alt="Foto André Patrício" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/andre patricio sorrindo.png" alt="Foto André Patrício" class="member-photo">
+                    <a href="https://www.linkedin.com/in/andr%C3%A9-patricio-de-sousa-59a1512a7/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">André Patrício</h4>
                 <p class="member-role">Capitão da Equipe</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/livia reis sorrindo.jpg" alt="Foto Lívia Reis" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/livia reis sorrindo.jpg" alt="Foto Lívia Reis" class="member-photo">
+                    <a href="https://www.linkedin.com/in/l%C3%ADvia-maciel-reis/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Lívia Reis</h4>
                 <p class="member-role">Diretora Geral - Administrativo</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/capovilla sorrindo.jpg" alt="Foto Felipe Capovilla" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/capovilla sorrindo.jpg" alt="Foto Felipe Capovilla" class="member-photo">
+                </div>
                 <h4 class="member-name">Felipe Capovilla</h4>
                 <p class="member-role">Diretor Técnico - Driverless</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/thailon sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/thailon sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                    <a href="https://www.linkedin.com/in/thailon-mendes-de-oliveira-860b94337/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Thailon Mendes</h4>
                 <p class="member-role">Diretor Administrativo - Driverless</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/pipoca sorrindo.jpg" alt="Foto Isabelle Lau" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pipoca sorrindo.jpg" alt="Foto Isabelle Lau" class="member-photo">
+                    <a href="https://www.linkedin.com/in/isabelle-antunes-506955218/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Isabelle Antunes</h4>
                 <p class="member-role">Diretora Técnica - Mecânica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/matheus sorrindo.jpg" alt="Foto Matheus Rodrigues" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/matheus sorrindo.jpg" alt="Foto Matheus Rodrigues" class="member-photo">
+                </div>
                 <h4 class="member-name">Matheus Rodrigues</h4>
                 <p class="member-role">Diretor Administrativo da Mecânica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/rodolfo sorrindo.jpg" alt="Foto Rodolfo Yoon" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/rodolfo sorrindo.jpg" alt="Foto Rodolfo Yoon" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rodolfo-yoon-sang-joo-572ba6302/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Rodolfo Joo</h4>
                 <p class="member-role">Diretoria - Estrutura e Ergonomia</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/pezzoli sorrindo.jpg" alt="Foto Arthur Pezzoli" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pezzoli sorrindo.jpg" alt="Foto Arthur Pezzoli" class="member-photo">
+                    <a href="https://www.linkedin.com/in/arthurqpezzoli/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Arthur Pezzoli</h4>
                 <p class="member-role">Diretoria - Suspensão e Direção</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/salsicha sorrindo.jpg" alt="Foto Gabriel Buiocchi" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/salsicha sorrindo.jpg" alt="Foto Gabriel Buiocchi" class="member-photo">
+                </div>
                 <h4 class="member-name">Gabriel Buiocchi</h4>
                 <p class="member-role">Diretoria - Aerodinâmica e Arrefecimento</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/valadao sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/valadao sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/pedro-valad%C3%A3o-33266731a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Pedro Valadão</h4>
                 <p class="member-role">Diretoria - Freios e Transmissão</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/padilha sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/padilha sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/mateus-david-072564233/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Matheus Padilha</h4>
                 <p class="member-role">Diretor Técnico da Elétrica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/fernandinha sorrindo.jpg" alt="Foto Fernanda Matsumoto" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/fernandinha sorrindo.jpg" alt="Foto Fernanda Matsumoto" class="member-photo">
+                    <a href="https://www.linkedin.com/in/fernanda-matsumoto-a962072ab/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Fernanda Matsumoto</h4>
                 <p class="member-role">Diretoria Elétrica - Eletrônica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/montenegro sorrindo.jpg" alt="Foto Lucas Montenegro" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/montenegro sorrindo.jpg" alt="Foto Lucas Montenegro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/lucas-montenegro-a77b7423a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Lucas Montenegro</h4>
                 <p class="member-role">Diretoria Elétrica - Controle</p>
             </div>
@@ -517,106 +621,109 @@
             <h3>Mecânica</h3>
         </div>
         <div class="team-grid">
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/ale sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
-                <h4 class="member-name">Alexandre Dias</h4>
-                <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
-            </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/ana chico seria.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/ana chico seria.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                </div>
                 <h4 class="member-name">Ana Luísa Marzinotti</h4>
                 <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/breno sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
-                <h4 class="member-name">Breno Sertori</h4>
-                <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/bruno freios sorrindo.jpg" alt="Foto bruno" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/bruno freios sorrindo.jpg" alt="Foto bruno" class="member-photo">
+                    <a href="https://www.linkedin.com/in/bruno-soares-alves-3bb3a5352?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Bruno Alves</h4>
                 <p class="member-role">Membro - Freios e Transmissão</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/enrico sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/enrico sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                </div>
                 <h4 class="member-name">Enrico Miraldo</h4>
                 <p class="member-role">Membro - Aerodinâmica e Arrefecimento</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/felipe sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/felipe sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/felipe-santos-mendon%C3%A7a-274782379/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Felipe Mendonça</h4>
                 <p class="member-role">Membro - Estrutura e Ergonomia</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/gi sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/gi sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/giovana-dioz-recio-041513390?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Giovana Dioz</h4>
                 <p class="member-role">Membro - Estrutura e Ergonomia</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/lubito sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/lubito sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/gguilherme-lubito-dutra/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Guilherme Lubito</h4>
                 <p class="member-role">Membro - Estrutura e Ergonomia</p>
             </div>
 
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/bini sorrindo.jpg" alt="Foto bini" class="member-photo"></div>
-                <h4 class="member-name">Gustavo Araujo</h4>
-                <p class="member-role">Membro - Suspensão e Direção</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/leite sorrindo.png" alt="Foto leite" class="member-photo"></div>
-                <h4 class="member-name">João Leite</h4>
-                <p class="member-role">Membro - Freios e Transmissão</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/kweco sorrindo.jpg" alt="Foto kweco" class="member-photo"></div>
+           <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/kweco sorrindo.jpg" alt="Foto kweco" class="member-photo">
+                    <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-guimar%C3%A3es-60b88a345/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">João Kwecko</h4>
                 <p class="member-role">Membro - Suspensão e Direção</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/lucas serio.jpg" alt="Foto chuchu" class="member-photo"></div>
-                <h4 class="member-name">Lucas Rodrigues</h4>
-                <p class="member-role">Membro - Suspensão e Direção</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/chuchu sorrindo.jpg" alt="Foto chuchu" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/chuchu sorrindo.jpg" alt="Foto chuchu" class="member-photo">
+                    <a href="https://www.linkedin.com/in/pedro-viveiros-lopes-25aa83241?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Pedro Lopes</h4>
                 <p class="member-role">Membro - Freios e Transmissão</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/batarce sorrindo.jpg" alt="Foto chuchu" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/batarce sorrindo.jpg" alt="Foto chuchu" class="member-photo">
+                    <a href="https://www.linkedin.com/in/raphael-moment%C3%A9-6a7a72353/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Raphael Batarce</h4>
                 <p class="member-role">Membro - Suspensão e Direção</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/araujo sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/araujo sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rodrigo-panazzo-de-araujo-89b03627b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Rodrigo Araujo</h4>
                 <p class="member-role">Membro - Freios e Transmissão</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/rodolfo sorrindo.jpg" alt="Foto Pedro Valadão" class="member-photo"></div>
-                <h4 class="member-name">Rodolfo Joo</h4>
-                <p class="member-role">Membro - Estrutura e Ergonomia</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/zoehler sorrindo.jpg" alt="Foto chuchu" class="member-photo"></div>
-                <h4 class="member-name">Vitor zoehler</h4>
-                <p class="member-role">Membro - Suspensão e Direção</p>
             </div>
         </div>
 
@@ -625,61 +732,94 @@
         </div>
         <div class="team-grid">
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/adriana sorrindo.jpg" alt="Foto José Pedro" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/adriana sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                </div>
+                <a href="https://pe.linkedin.com/in/adriana-luisa-mamani-huaracallo-8b5119231" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
                 <h4 class="member-name">Adriana Huaracallo</h4>
                 <p class="member-role">Membro - Controle</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/bia sorrindo.jpg" alt="Foto José Pedro" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/bia sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/beatriz-aimi-umetsu-733a9538a/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Beatriz Umetsu</h4>
                 <p class="member-role">Membro - Controle</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/daniel sorrindo.jpg" alt="Foto daniel" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/daniel sorrindo.jpg" alt="Foto daniel" class="member-photo">
+                    <a href="https://www.linkedin.com/in/daniel-braga-melo?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Daniel Braga</h4>
                 <p class="member-role">Membro - Controle</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/davi sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/davi sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/davi-rold%C3%A3o-siqueira-06394b334?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Davi Siqueira</h4>
                 <p class="member-role">Membro - Powertrain</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/fici sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/fici sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                    <a href="https://www.linkedin.com/in/felipe-zackiewicz-b0846a2bb/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Felipe Zackiewicz</h4>
                 <p class="member-role">Membro - Powertrain</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/hamada serio.jpg" alt="Foto José Pedro" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/hamada serio.jpg" alt="Foto José Pedro" class="member-photo">
+                    <a href="https://www.linkedin.com/in/leonardo-tetsuo-1b6b0835b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Leonardo Hamada</h4>
                 <p class="member-role">Membro - Eletrônica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/isa hirata sorrindo.jpg" alt="Foto José Pedro" class="member-photo"></div>
-                <h4 class="member-name">Isabeli Hirata</h4>
-                <p class="member-role">Membro - Eletrônica</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/eusebio sorrindo.jpg" alt="Foto José Pedro" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/eusebio sorrindo.jpg" alt="Foto José Pedro" class="member-photo">
+                </div>
                 <h4 class="member-name">Pedro Euzébio</h4>
                 <p class="member-role">Membro - Eletrônica</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/sophia sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/sophia sorrindo.jpg" alt="Foto Matheus Padilha" class="member-photo">
+                </div>
                 <h4 class="member-name">Sophia Garcia</h4>
                 <p class="member-role">Membro - Powertrain</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/pimenta sorrindo.jpg" alt="Foto victor" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/pimenta sorrindo.jpg" alt="Foto victor" class="member-photo">
+                    <a href="https://www.linkedin.com/in/victor-pimenta-6659a023b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Victor Pimenta</h4>
                 <p class="member-role">Membro - Eletrônica</p>
             </div>
@@ -689,56 +829,44 @@
             <h3>Driverless</h3>
         </div>
         <div class="team-grid">
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/andrei serio.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
-                <h4 class="member-name">Andrei Pinto</h4>
-                <p class="member-role">Membro - Driverless</p>
-            </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/caire sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/caire sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                    <a href="https://www.linkedin.com/in/caireb/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Cairê Belo</h4>
                 <p class="member-role">Membro - Driverless</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/eduardo kobata sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
-                <h4 class="member-name">Eduardo Moreira</h4>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/eduardo kobata sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                </div>
+                <h4 class="member-name">Eduardo Kobata</h4>
                 <p class="member-role">Membro - Driverless</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/gustavo sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
-                <h4 class="member-name">Gustavo Ribeiro</h4>
-                <p class="member-role">Membro - Driverless</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/helena sorrindo.jpg" alt="Foto helena" class="member-photo"></div>
-                <h4 class="member-name">Helena Prandini</h4>
-                <p class="member-role">Membro - Driverless</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/joao gabriel sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/joao gabriel sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo">
+                </div>
+                    <a href="https://www.linkedin.com/in/joaogabrieliuzviakmantagute/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                    </a>
                 <h4 class="member-name">João Gabriel</h4>
                 <p class="member-role">Membro - Driverless</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/pedro romero serio.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
-                <h4 class="member-name">Pedro Santos</h4>
-                <p class="member-role">Membro - Driverless</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/thomas sorrindo.jpg" alt="Foto Thailon Mendes" class="member-photo"></div>
-                <h4 class="member-name">Thomas Hillermann</h4>
-                <p class="member-role">Membro - Driverless</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/wallace sorrindo.jpg" alt="Foto Wallace" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/wallace sorrindo.jpg" alt="Foto Wallace" class="member-photo">
+                    <a href="http://www.linkedin.com/in/wallace-teixeira" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Wallace Teixeira</h4>
                 <p class="member-role">Membro - Driverless</p>
             </div>
@@ -749,55 +877,88 @@
         </div>
         <div class="team-grid">
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/ana chammas sorrindo.jpg" alt="Foto ana" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/ana chammas sorrindo.jpg" alt="Foto ana" class="member-photo">
+                </div>
                 <h4 class="member-name">Ana Beatriz Chammas</h4>
                 <p class="member-role">Membro - Business</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/gideone serio.jpeg" alt="Foto Gideone" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/gideone serio.jpeg" alt="Foto Gideone" class="member-photo">
+                    <a href="https://www.linkedin.com/in/gideone-carvalho-dos-santos-68479025b/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Gideone Santos</h4>
                 <p class="member-role">Membro - DevOps</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/leticia sorrindo.jpg" alt="Foto Leticia" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/helena sorrindo.jpg" alt="Foto helena" class="member-photo">
+                    <a href="https://www.linkedin.com/in/helena-prandini-mandl-524a8a370?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <h4 class="member-name">Helena Prandini</h4>
+                <p class="member-role">Membro - Business</p>
+            </div>
+
+            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
+                <div class="member-photo-wrapper">
+                    <img src="equipe/leticia sorrindo.jpg" alt="Foto Leticia" class="member-photo">
+                    <a href="https://www.linkedin.com/in/let%C3%ADcia-venancio-732303356/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Leticia Venancio</h4>
                 <p class="member-role">Membro - Marketing</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/liz sorrindo.jpg" alt="Foto Liz" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/liz sorrindo.jpg" alt="Foto Liz" class="member-photo">
+                </div>
                 <h4 class="member-name">Liz Castagnolli</h4>
                 <p class="member-role">Membro - Marketing</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/maria clara sorrindo.jpg" alt="Foto maria" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/maria clara sorrindo.jpg" alt="Foto maria" class="member-photo">
+                    <a href="https://www.linkedin.com/in/maria-clara-de-araujo-bianchi-34335b3a7/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Maria Bianchi</h4>
                 <p class="member-role">Membro - Business</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/marine sorrindo.jpg" alt="Foto marine" class="member-photo"></div>
-                <h4 class="member-name">Marine Alves</h4>
-                <p class="member-role">Membro - Business</p>
-            </div>
-
-            <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/teteu sorrindo.jpg" alt="Foto teteu" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/teteu sorrindo.jpg" alt="Foto teteu" class="member-photo">
+                </div>
                 <h4 class="member-name">Mateus Cirino</h4>
                 <p class="member-role">Membro - Business</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/mis sorrindo.jpg" alt="Foto Mislleny" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/mis sorrindo.jpg" alt="Foto Mislleny" class="member-photo">
+                </div>
                 <h4 class="member-name">Mislleny Cristina</h4>
                 <p class="member-role">Membro - Marketing</p>
             </div>
 
             <div class="team-member" data-animation="fade-in" style="transition-delay: 0.2s;">
-                <div class="member-photo-wrapper"><img src="equipe/levi serio.jpg" alt="Foto Rafael Levi" class="member-photo"></div>
+                <div class="member-photo-wrapper">
+                    <img src="equipe/levi serio.jpg" alt="Foto Rafael Levi" class="member-photo">
+                    <a href="https://www.linkedin.com/in/rafael-levi-siqueira-de-andrade-4b9032352/" target="_blank" class="linkedin-overlay" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
                 <h4 class="member-name">Rafael Levi</h4>
                 <p class="member-role">Membro - DevOps</p>
             </div>
@@ -819,9 +980,9 @@
         
         <div class="credits">
             Desenvolvido por 
-            <a href="https://www.instagram.com/doneh_santoz/" target="_blank" class="dev-link">Gideone Santos</a> 
+            <a href="https://github.com/gideonesantos-tech" target="_blank" class="dev-link">Gideone Santos</a> 
             & 
-            <a href="https://www.instagram.com/levi_8708/" target="_blank" class="dev-link">Rafael Levi</a>
+            <a href="https://github.com/RafaelLevi8708" target="_blank" class="dev-link">Rafael Levi</a>
             <span class="division-tag">| DevOps</span>
         </div>
     </footer>
@@ -1058,5 +1219,17 @@
             Game.init();
         });
     </script>
+    
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    
 </body>
 </html>

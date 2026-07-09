@@ -1,32 +1,16 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>E-Racing | Formula Student Team of the University of Campinas</title>
-
-    <meta name="description"
-        content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
-
-    <meta name="keywords"
-        content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
-
+    <meta name="description" content="Website oficial da E-Racing. Conheça nossa tecnologia de ponta, projetos inovadores, membros da equipe, explore nosso carro em 3D e jogue nosso simulador interativo.">
+    <meta name="keywords" content="Fórmula SAE, E-Racing, Carro Elétrico, Engenharia Automotiva, Inovação, 3D Interativo, Simulador de Corrida">
     <link rel="icon" href="imgss/image.png" type="image/png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
-        rel="stylesheet">
-
-
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
@@ -39,9 +23,9 @@
             overflow-x: hidden;
         }
     </style>
-
 </head>
 
+<body>
 <section id="ps-status-2026" class="section-ps-closed">
     
     <div class="particles-bg"></div>
@@ -51,23 +35,39 @@
             
             <div class="status-icon-wrapper">
                 <div class="icon-glow"></div>
-                <i class="fas fa-hourglass-half status-icon"></i>
+                <img src="imgss/image.png" alt="Formiga E-Racing" class="status-icon-img">
             </div>
 
             <h2 class="ps-title">Processo Seletivo <span class="text-orange">2026</span></h2>
-            <h3 class="ps-subtitle">Preparando...</h3>
+            <h3 class="ps-subtitle">FECHAMOS AS PORTAS DE RECRUTAMENTO...</h3>
 
             <div class="ps-description">
                 <p>
-                    O ciclo de recrutamento para o início de 2026 ainda não foi oficialmente aberto. 
-                    Estamos finalizando o cronograma para receber a próxima geração da <strong>E-Racing</strong>.
+                    O ciclo de recrutamento para o início de 2026 foi oficialmente ENCERRADO. 
+                    Agradeçemos a colaboração de todos e aguardamos a próxima geração da <strong>E-Racing</strong>.
                 </p>
             </div>
             
+            <div class="instagram-post-container">
+                <a href="https://www.instagram.com/p/DYpZ4zalhDF" target="_blank" class="instagram-link">
+                    <div class="image-overlay">
+                        <i class="fas fa-play play-icon"></i>
+                    </div>
+                    <img src="imgss/aprovados2026.jpg" alt="Aprovados 2026 E-Racing" class="aprovados-img">
+                </a>
+                <p class="click-hint">Clique na imagem para ver o post completo</p>
+            </div>
+
+            <div class="action-buttons">
+                <a href="#" target="_blank" class="ps-btn ps-btn-primary">
+                    <i class="fas fa-flag-checkered"></i> Encerrado o PS da E-Racing em 2026
+                </a>
+            </div>
+            
             <div class="social-reinforcement">
-                <p>Acompanhe os editais no Instagram:</p>
+                <p>Veja os detalhes no Instagram:</p>
                 <a href="https://www.instagram.com/unicamperacing/" target="_blank" class="social-pill">
-                    <i class="fab fa-instagram"></i> @unicamperacing
+                    @unicamperacing
                 </a>
             </div>
 
@@ -160,6 +160,27 @@
         filter: drop-shadow(0 0 10px rgba(221, 102, 63, 0.6));
         animation: float-icon 4s ease-in-out infinite;
     }
+    
+    /* Estilo para a nova imagem da formiga */
+    .status-icon-img {
+        width: 100px; /* Ajuste o tamanho conforme preferir */
+        height: auto;
+        z-index: 2;
+        filter: drop-shadow(0 0 10px rgba(221, 102, 63, 0.8)); /* Mantém o brilho laranja */
+        animation: float-icon 4s ease-in-out infinite; /* Mantém a animação de flutuar */
+        position: relative;
+    }
+    
+    /* Ajuste opcional no wrapper para imagens maiores */
+    .status-icon-wrapper {
+        position: relative;
+        width: 100px; 
+        height: 100px;
+        margin: 0 auto 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
     .icon-glow {
         position: absolute;
@@ -207,7 +228,7 @@
         font-size: 1.1rem;
         color: #b0b0b0;
         line-height: 1.6;
-        margin-bottom: 50px;
+        margin-bottom: 30px; /* Reduzido levemente para encaixar os botões */
         max-width: 90%; /* Garante margem interna de segurança */
         margin-left: auto;
         margin-right: auto;
@@ -216,6 +237,59 @@
     .ps-description strong {
         color: #fff;
         font-weight: 700;
+    }
+
+    /* --- NOVOS ESTILOS: BOTÕES DE LINKS --- */
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 40px;
+        align-items: center;
+    }
+
+    .ps-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 350px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-family: var(--fonte-principal);
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .ps-btn-primary {
+        background-color: var(--cor-laranja);
+        color: #fff;
+        border: 2px solid var(--cor-laranja);
+        box-shadow: 0 0 15px rgba(221, 102, 63, 0.3);
+    }
+
+    .ps-btn-primary:hover {
+        background-color: var(--cor-laranja-brilho);
+        border-color: var(--cor-laranja-brilho);
+        box-shadow: 0 0 25px rgba(252, 94, 1, 0.5);
+        transform: translateY(-3px);
+    }
+
+    .ps-btn-secondary {
+        background-color: transparent;
+        color: var(--cor-texto-branco);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .ps-btn-secondary:hover {
+        border-color: var(--cor-texto-branco);
+        background-color: rgba(255, 255, 255, 0.05);
+        transform: translateY(-3px);
     }
 
     /* --- Redes Sociais --- */
@@ -264,6 +338,76 @@
     }
 
     /* --- RESPONSIVIDADE MOBILE (AJUSTADA) --- */
+    
+    .instagram-post-container {
+        margin: 30px auto;
+        max-width: 450px; /* Controla a largura no PC */
+        width: 90%;      /* Garante que não estoure em telas pequenas */
+        position: relative;
+        z-index: 5;
+    }
+    
+    .instagram-link {
+        display: block;
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid rgba(221, 102, 63, 0.4);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        transition: all 0.3s ease;
+    }
+    
+    .instagram-link:hover {
+        transform: translateY(-5px) scale(1.02);
+        border-color: var(--cor-laranja);
+        box-shadow: 0 15px 40px rgba(221, 102, 63, 0.2);
+    }
+    
+    .aprovados-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+    }
+    
+    .instagram-link:hover .image-overlay {
+        background: rgba(0, 0, 0, 0.5);
+    }
+    
+    .play-icon {
+        font-size: 5rem;
+        color: #fff;
+        opacity: 0.8;
+        filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+        transition: all 0.3s ease;
+    }
+    
+    .instagram-link:hover .play-icon {
+        opacity: 1;
+        transform: scale(1.1);
+        color: var(--cor-laranja);
+    }
+    
+    .click-hint {
+        font-size: 0.9rem;
+        color: #888;
+        margin-top: 12px;
+        font-style: italic;
+        text-align: center;
+    }
+    
     @media (max-width: 768px) {
         /* Reduzir padding da seção principal para caber mais conteúdo */
         .section-ps-closed {
@@ -293,7 +437,7 @@
         /* Descrição mais legível */
         .ps-description {
             font-size: 1rem;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         /* Formulário Responsivo */
@@ -309,6 +453,70 @@
         
         .input-icon {
             left: 15px;
+        }
+        
+        /* --- Estilos para o Post do Instagram --- */
+        .instagram-post-container {
+            margin: 20px auto 40px;
+            max-width: 400px; /* Tamanho para parecer um post de celular */
+            position: relative;
+        }
+        
+        .instagram-link {
+            display: block;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(221, 102, 63, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .instagram-link:hover {
+            transform: scale(1.02);
+            border-color: var(--cor-laranja);
+        }
+        
+        .aprovados-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Camada escura e Botão Play */
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .instagram-link:hover .image-overlay {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .play-icon {
+            font-size: 4rem;
+            color: #fff;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-link:hover .play-icon {
+            transform: scale(1.2);
+        }
+        
+        .click-hint {
+            font-size: 0.8rem;
+            color: var(--cor-texto-cinza);
+            margin-top: 10px;
+            font-style: italic;
         }
 
         /* Ajuste do botão social */
@@ -382,3 +590,17 @@
         }
     }
 </script>
+
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+    
+</body>
+</html>

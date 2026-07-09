@@ -2519,6 +2519,50 @@
     max-height: 80px; /* Aumente ou diminua este número conforme necessário */
 }
 
+/* Força o controle do logo da FEF direto pelo nome do arquivo de imagem */
+img[src*="fef.png"] {
+    max-height: 75px !important; /* Ajuste o valor se ainda achar grande ou pequeno */
+    width: auto !important;
+    display: inline-block !important;
+}
+
+/* Equilibra o peso visual do logo da VTech na categoria Bronze */
+img[src*="VTECH.png"] {
+    max-height: 45px !important; /* Diminui a altura padrão de 115px para metade */
+    width: auto !important;
+    display: inline-block !important;
+}
+
+/* GasAir: Geralmente é uma marca mais cheia/quadrada, reduzimos para não dominar a linha */
+img[src*="GasAir.png"] {
+    max-height: 35px !important;
+    width: auto !important;
+}
+
+/* Circuibras: Se o logo deles tiver um formato mais vertical ou quadrado */
+img[src*="circuibras.png"] {
+    max-height: 85px !important;
+    width: auto !important;
+}
+
+/* Stireflex: Ajuste caso ela tenha ficado pequena demais (aumente o valor) ou grande demais (diminua) */
+img[src*="stireflex.png"] {
+    max-height: 65px !important; 
+    width: auto !important;
+}
+
+/* Mega Global: Se a proporção estiver muito esticada ou muito compacta */
+img[src*="megaglobal.png"] {
+    max-height: 55px !important;
+    width: auto !important;
+}
+
+/* PLE: Costuma ser uma sigla mais compacta */
+img[src*="ple.png"] {
+    max-height: 70px !important;
+    width: auto !important;
+}
+
 /* Master (O maior) */
 .sponsor-tier.master .sponsor-logo {
     max-height: 200px; /* Bem maior */
@@ -2561,21 +2605,20 @@
     opacity: 1;
 }
 
-/* --- DESTAQUE ELDORADO --- */
-/* Classe especial para forçar destaque total */
-.sponsor-logo.destaque-eldorado {
-    max-height: 220px !important; /* Mantém ela bem maior que as outras */
+/* --- DESTAQUE MASTER (Eldorado e Anexo) --- */
+/* Classe especial para forçar destaque total na categoria Master */
+.sponsor-logo.destaque-master {
+    max-height: 200px !important; /* Mantém elas bem maiores que as outras */
     opacity: 1; /* Mantém opacidade total para destaque de presença */
-    /* Removemos o 'filter: none' daqui para ela herdar o efeito cinza/branco padrão da classe .sponsor-logo */
 }
 
-.sponsor-logo.destaque-eldorado:hover {
+.sponsor-logo.destaque-master:hover {
     transform: scale(1.8); /* Cresce um pouco mais que as outras */
     
     /* Aqui está o segredo: ao aplicar o drop-shadow, removemos automaticamente o grayscale */
     filter: drop-shadow(0 0 30px rgba(221, 102, 63, 0.6)); 
     
-    /* Isso garante que ela fique colorida E com brilho ao passar o mouse */
+    /* Isso garante que a logo fique colorida E com brilho ao passar o mouse */
 }
 
 
@@ -2947,12 +2990,12 @@
                 }
 
                 .sponsor-tier.master .sponsor-logo {
-                    max-height: 100px !important; /* Master ainda ganha destaque */
+                    max-height: 160px !important; /* Master ainda ganha destaque */
                     margin: 0 !important;
                 }
 
-                .sponsor-logo.destaque-eldorado {
-                    max-height: 140px !important;
+                .sponsor-logo.destaque-master {
+                    max-height: 160px !important;
                 }
 
                 .sponsor-tier.platina .sponsor-logo {
@@ -2985,7 +3028,7 @@
                 
                     /* 1. Ajuste Institucional: Diminuir Unicamp, Aumentar FEM/FEEC */
                     .sponsor-tier.institucional .sponsor-logo {
-                        max-height: 70px !important; /* Tamanho padrão para FEM e FEEC */
+                        max-height: 75px !important; /* Tamanho padrão para FEM e FEEC */
                     }
                     
                     .sponsor-tier.institucional .logo-unicamp {
